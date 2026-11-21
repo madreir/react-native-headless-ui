@@ -1,0 +1,163 @@
+{
+  "name": "react-native-headless-ui",
+  "version": "0.1.0",
+  "description": "Unstyled React Native controls, motion and gestures",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist/*.js",
+    "dist/*.d.ts",
+    "dist/internal",
+    "README.md"
+  ],
+  "exports": {
+    "./pressable": {
+      "types": "./dist/pressable.d.ts",
+      "default": "./dist/pressable.js"
+    },
+    "./field": {
+      "types": "./dist/field.d.ts",
+      "default": "./dist/field.js"
+    },
+    "./checkbox": {
+      "types": "./dist/checkbox.d.ts",
+      "default": "./dist/checkbox.js"
+    },
+    "./switch": {
+      "types": "./dist/switch.d.ts",
+      "default": "./dist/switch.js"
+    },
+    "./radio-group": {
+      "types": "./dist/radio-group.d.ts",
+      "default": "./dist/radio-group.js"
+    },
+    "./toggle-group": {
+      "types": "./dist/toggle-group.d.ts",
+      "default": "./dist/toggle-group.js"
+    },
+    "./select": {
+      "types": "./dist/select.d.ts",
+      "default": "./dist/select.js"
+    },
+    "./combobox": {
+      "types": "./dist/combobox.d.ts",
+      "default": "./dist/combobox.js"
+    },
+    "./slider": {
+      "types": "./dist/slider.d.ts",
+      "default": "./dist/slider.js"
+    },
+    "./tabs": {
+      "types": "./dist/tabs.d.ts",
+      "default": "./dist/tabs.js"
+    },
+    "./segmented-control": {
+      "types": "./dist/segmented-control.d.ts",
+      "default": "./dist/segmented-control.js"
+    },
+    "./accordion": {
+      "types": "./dist/accordion.d.ts",
+      "default": "./dist/accordion.js"
+    },
+    "./dialog": {
+      "types": "./dist/dialog.d.ts",
+      "default": "./dist/dialog.js"
+    },
+    "./bottom-sheet": {
+      "types": "./dist/bottom-sheet.d.ts",
+      "default": "./dist/bottom-sheet.js"
+    },
+    "./action-sheet": {
+      "types": "./dist/action-sheet.d.ts",
+      "default": "./dist/action-sheet.js"
+    },
+    "./carousel": {
+      "types": "./dist/carousel.d.ts",
+      "default": "./dist/carousel.js"
+    },
+    "./swipeable": {
+      "types": "./dist/swipeable.d.ts",
+      "default": "./dist/swipeable.js"
+    },
+    "./animated-number": {
+      "types": "./dist/animated-number.d.ts",
+      "default": "./dist/animated-number.js"
+    },
+    "./press-feedback": {
+      "types": "./dist/press-feedback.d.ts",
+      "default": "./dist/press-feedback.js"
+    },
+    "./presence": {
+      "types": "./dist/presence.d.ts",
+      "default": "./dist/presence.js"
+    },
+    "./collapse": {
+      "types": "./dist/collapse.d.ts",
+      "default": "./dist/collapse.js"
+    },
+    "./drag-to-snap": {
+      "types": "./dist/drag-to-snap.d.ts",
+      "default": "./dist/drag-to-snap.js"
+    },
+    "./parallax": {
+      "types": "./dist/parallax.d.ts",
+      "default": "./dist/parallax.js"
+    },
+    "./scroll-progress": {
+      "types": "./dist/scroll-progress.d.ts",
+      "default": "./dist/scroll-progress.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b tsconfig.json packages/liquid-glass/tsconfig.json",
+    "typecheck": "npm run build && tsc -p docs/tsconfig.json --noEmit && tsc -p example/tsconfig.json --noEmit",
+    "prepack": "npm run build",
+    "docs:dev": "npm run build && vite --config docs/vite.config.ts",
+    "docs:build": "npm run build && vite build --config docs/vite.config.ts",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "test:bundle": "npm run build && node scripts/verify-metro.mjs",
+    "test:web": "node scripts/check-web.mjs",
+    "demo:start": "npm run build && npm run start --workspace example",
+    "demo:ios": "npm run build && npm run ios --workspace example --",
+    "demo:android": "npm run build && npm run android --workspace example --"
+  },
+  "workspaces": [
+    "packages/liquid-glass",
+    "example"
+  ],
+  "peerDependencies": {
+    "react": ">=19",
+    "react-native": ">=0.79",
+    "react-native-reanimated": "^4.0.0",
+    "react-native-worklets": ">=0.4.0 <1",
+    "react-native-gesture-handler": "^2.28.0"
+  },
+  "peerDependenciesMeta": {
+    "react-native-reanimated": {
+      "optional": true
+    },
+    "react-native-worklets": {
+      "optional": true
+    },
+    "react-native-gesture-handler": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@react-native/metro-config": "0.88.1",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-gesture-handler": "2.33.1",
+    "react-native-reanimated": "4.7.1",
+    "react-native-worklets": "0.13.1",
+    "react-native-web": "^0.21.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.0.0",
+    "@babel/core": "^7.0.0"
+  },
+  "license": "MIT"
+}

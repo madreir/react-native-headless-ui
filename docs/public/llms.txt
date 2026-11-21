@@ -1,0 +1,11 @@
+# react-native-headless-ui
+
+> Unstyled React Native controls, sheets, animations, and gestures. Each feature has its own ESM import path.
+
+Use the exact public subpath from the API reference. React Native Web runs the live demos. The iOS tab bar is provided by a separate Fabric package.
+
+## Documentation
+
+- [API and integration guide](./api.md)
+- [Interactive examples](./#examples)
+- [Combobox](./api.md#combobox)

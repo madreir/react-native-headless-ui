@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "Headless UI Demo",
+    "slug": "headless-ui-demo",
+    "version": "0.1.0",
+    "scheme": "headless-ui-demo",
+    "orientation": "portrait",
+    "ios": {
+      "bundleIdentifier": "dev.headlessui.demo",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "dev.headlessui.demo"
+    }
+  }
+}

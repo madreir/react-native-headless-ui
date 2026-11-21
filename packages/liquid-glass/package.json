@@ -1,0 +1,43 @@
+{
+  "name": "react-native-headless-ui-liquid-glass",
+  "version": "0.1.0",
+  "description": "Native iOS tab navigation for react-native-headless-ui",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist/*.js",
+    "dist/*.d.ts",
+    "ios",
+    "src",
+    "*.podspec",
+    "react-native.config.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "react-native": "./src/index.tsx",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=19",
+    "react-native": ">=0.82"
+  },
+  "codegenConfig": {
+    "name": "HeadlessLiquidGlassSpec",
+    "type": "components",
+    "jsSrcsDir": "src",
+    "ios": {
+      "componentProvider": {
+        "HeadlessLiquidGlassTabBar": "HeadlessLiquidGlassTabBarComponentView"
+      }
+    }
+  },
+  "license": "MIT"
+}
