@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://madreir.github.io/react-native-headless-ui/sitemap-index.xml

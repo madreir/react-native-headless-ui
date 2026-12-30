@@ -1,0 +1,104 @@
+# react-native-headless-ui
+
+> Unstyled React Native components for iOS and Android. Use named imports from the exact package subpath. No global theme or umbrella import.
+
+- [API and integration guide](./api.md)
+- [Interactive examples](./playground/#examples)
+- [Consumer recipes](./components.md)
+- [MCP configuration](./mcp.md)
+
+## Inputs
+
+- [Field](./components.md#field) — react-native-headless-ui/field. Pair an input with a label, hint and validation error.
+- [Form](./components.md#form) — react-native-headless-ui/form. Validate and submit a group of native fields.
+- [TextArea](./components.md#textarea) — react-native-headless-ui/text-area. Grow a multiline input with its content.
+- [MaskedInput](./components.md#maskedinput) — react-native-headless-ui/masked-input. Format a raw value as the user types or pastes.
+- [SearchField](./components.md#searchfield) — react-native-headless-ui/search-field. Filter as you type or wait for a pause.
+- [PasswordField](./components.md#passwordfield) — react-native-headless-ui/password-field. Reveal and mask a password in one native field.
+- [OtpInput](./components.md#otpinput) — react-native-headless-ui/otp-input. Enter or paste a verification code into separate slots.
+- [PinPad](./components.md#pinpad) — react-native-headless-ui/pin-pad. Collect a fixed-length PIN without opening the keyboard.
+- [NumberField](./components.md#numberfield) — react-native-headless-ui/number-field. Edit a number or step through a bounded range.
+- [TagsInput](./components.md#tagsinput) — react-native-headless-ui/tags-input. Turn text and pasted lists into removable tags.
+- [EditableText](./components.md#editabletext) — react-native-headless-ui/editable-text. Rename an item in place with validation and cancellation.
+- [Combobox](./components.md#combobox) — react-native-headless-ui/combobox. Search suggestions and commit one option.
+
+## Choices
+
+- [Checkbox](./components.md#checkbox) — react-native-headless-ui/checkbox. Toggle a choice with a mixed state.
+- [Switch](./components.md#switch) — react-native-headless-ui/switch. Flip a binary preference with a custom track and thumb.
+- [RadioGroup](./components.md#radiogroup) — react-native-headless-ui/radio-group. Pick exactly one available option from a group.
+- [ToggleGroup](./components.md#togglegroup) — react-native-headless-ui/toggle-group. Select one or several independent toggles.
+- [Select](./components.md#select) — react-native-headless-ui/select. Choose an option from a scrollable modal list.
+- [MultiSelect](./components.md#multiselect) — react-native-headless-ui/multi-select. Filter options and keep a set of selections.
+- [Rating](./components.md#rating) — react-native-headless-ui/rating. Set a score by touch or accessibility adjustment.
+- [ColorPicker](./components.md#colorpicker) — react-native-headless-ui/color-picker. Compose a palette and edit individual color channels.
+- [Slider](./components.md#slider) — react-native-headless-ui/slider. Tap or drag to choose one stepped value.
+- [RangeSlider](./components.md#rangeslider) — react-native-headless-ui/range-slider. Choose a lower and upper bound with two thumbs.
+- [WheelPicker](./components.md#wheelpicker) — react-native-headless-ui/wheel-picker. Snap a scrolling column to the nearest enabled item.
+
+## Dates
+
+- [Calendar](./components.md#calendar) — react-native-headless-ui/calendar. Browse months and select a calendar day.
+- [DatePicker](./components.md#datepicker) — react-native-headless-ui/date-picker. Preview a date in a modal before applying it.
+- [DateRangePicker](./components.md#daterangepicker) — react-native-headless-ui/date-range-picker. Select an inclusive interval without crossing blocked days.
+- [TimePicker](./components.md#timepicker) — react-native-headless-ui/time-picker. Choose hours and minutes on synchronized wheels.
+
+## Overlays
+
+- [Dialog](./components.md#dialog) — react-native-headless-ui/dialog. Open modal content with an optional trigger.
+- [AlertDialog](./components.md#alertdialog) — react-native-headless-ui/alert-dialog. Confirm an action and wait for an asynchronous result.
+- [Menu](./components.md#menu) — react-native-headless-ui/menu. Offer contextual actions, including checkable items.
+- [Popover](./components.md#popover) — react-native-headless-ui/popover. Position floating content relative to a trigger.
+- [Tooltip](./components.md#tooltip) — react-native-headless-ui/tooltip. Show a timed hint on long press or tap.
+- [Drawer](./components.md#drawer) — react-native-headless-ui/drawer. Present a side panel with a draggable edge.
+- [Toast](./components.md#toast) — react-native-headless-ui/toast. Queue dismissible messages with pause and resume.
+- [BottomSheet](./components.md#bottomsheet) — react-native-headless-ui/bottom-sheet. Snap a panel between heights and scroll its content.
+- [ActionSheet](./components.md#actionsheet) — react-native-headless-ui/action-sheet. Run an action from a sheet and handle failure.
+- [Command](./components.md#command) — react-native-headless-ui/command. Run a grouped action by name or keyboard search.
+- [ImageViewer](./components.md#imageviewer) — react-native-headless-ui/image-viewer. Browse media with swipe, zoom and dismissal.
+
+## Navigation
+
+- [Tabs](./components.md#tabs) — react-native-headless-ui/tabs. Switch panels and keep optional inactive content mounted.
+- [SegmentedControl](./components.md#segmentedcontrol) — react-native-headless-ui/segmented-control. Switch modes using mutually exclusive segments.
+- [Accordion](./components.md#accordion) — react-native-headless-ui/accordion. Expand or collapse one or several sections.
+- [Breadcrumb](./components.md#breadcrumb) — react-native-headless-ui/breadcrumb. Navigate a path and expand hidden ancestors.
+- [Pagination](./components.md#pagination) — react-native-headless-ui/pagination. Jump through large datasets using a bounded page window.
+- [Stepper](./components.md#stepper) — react-native-headless-ui/stepper. Move through a flow with optional asynchronous checks.
+- [Carousel](./components.md#carousel) — react-native-headless-ui/carousel. Swipe through snapping cards with optional looping.
+- [CollapsibleHeader](./components.md#collapsibleheader) — react-native-headless-ui/collapsible-header. Collapse a scrolling header into a pinned strip.
+
+## Data
+
+- [DataTable](./components.md#datatable) — react-native-headless-ui/data-table. Sort rows and track selection by stable identifiers.
+- [InfiniteList](./components.md#infinitelist) — react-native-headless-ui/infinite-list. Load pages on demand and refresh a virtualized list.
+- [Tree](./components.md#tree) — react-native-headless-ui/tree. Expand a nested hierarchy and select a leaf.
+- [Avatar](./components.md#avatar) — react-native-headless-ui/avatar. Fall back to initials while a portrait loads or fails.
+- [Highlight](./components.md#highlight) — react-native-headless-ui/highlight. Emphasize text matches without changing the source label.
+- [Progress](./components.md#progress) — react-native-headless-ui/progress. Present a bounded value or indeterminate activity.
+- [Skeleton](./components.md#skeleton) — react-native-headless-ui/skeleton. Reserve space while hiding content that is still loading.
+- [Countdown](./components.md#countdown) — react-native-headless-ui/countdown. Count down to a deadline with pause and restart.
+
+## Gestures
+
+- [Pressable](./components.md#pressable) — react-native-headless-ui/pressable. Style a touch target from its interaction state.
+- [AsyncButton](./components.md#asyncbutton) — react-native-headless-ui/async-button. Run an action once and expose its pending and error states.
+- [HoldToConfirm](./components.md#holdtoconfirm) — react-native-headless-ui/hold-to-confirm. Commit only after a sustained press.
+- [Swipeable](./components.md#swipeable) — react-native-headless-ui/swipeable. Reveal row actions by dragging sideways.
+- [ReorderableList](./components.md#reorderablelist) — react-native-headless-ui/reorderable-list. Rearrange fixed-height rows with a long press.
+- [SplitView](./components.md#splitview) — react-native-headless-ui/split-view. Resize two panels while preserving their minimum sizes.
+- [ZoomView](./components.md#zoomview) — react-native-headless-ui/zoom-view. Zoom around a pinch point and pan inside bounds.
+- [useDragToSnap](./components.md#usedragtosnap) — react-native-headless-ui/drag-to-snap. Snap a gesture-driven view to custom stops.
+
+## Motion
+
+- [AnimatedNumber](./components.md#animatednumber) — react-native-headless-ui/animated-number. Animate changes to localized numeric labels.
+- [PressFeedback](./components.md#pressfeedback) — react-native-headless-ui/press-feedback. Animate the scale of a pressed control.
+- [Presence](./components.md#presence) — react-native-headless-ui/presence. Animate entry and exit without leaving an invisible target.
+- [Collapse](./components.md#collapse) — react-native-headless-ui/collapse. Animate content to its measured height.
+- [Parallax](./components.md#parallax) — react-native-headless-ui/parallax. Offset a layer using animated scroll progress.
+- [useScrollProgress](./components.md#usescrollprogress) — react-native-headless-ui/scroll-progress. Measure normalized scroll progress without JS frame updates.
+- [Parts](./components.md#parts) — react-native-headless-ui/parts. Style or replace named native parts inside a subtree.
+- [useAnimatedState](./components.md#useanimatedstate) — react-native-headless-ui/reanimated. Expose ordinary component state to Reanimated worklets.
+- [ReanimatedDrawer](./components.md#reanimateddrawer) — react-native-headless-ui/reanimated/drawer. Drag a modal drawer on the UI thread and share its progress.
+- [ReanimatedPresence](./components.md#reanimatedpresence) — react-native-headless-ui/reanimated/motion. Drive scroll and transitions with Reanimated.
