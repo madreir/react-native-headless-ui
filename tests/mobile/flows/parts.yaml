@@ -30,3 +30,20 @@ appId: dev.headlessui.demo
     duration: 300
 - assertNotVisible: Close drawer
 - assertVisible: Guide · Osaka
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - openLink: headless-ui-demo://classic
+      - tapOn: Liquid Glass
+      - assertVisible: Color studies
+      - tapOn: Settings
+      - assertVisible: 'This tab uses an SF Symbol and the system material.'
+      - tapOn: 'Saved.*'
+      - assertVisible: Orchid
+      - assertNotVisible: 'This tab uses an SF Symbol and the system material.'
+      - assertNotVisible: Color studies
+      - tapOn: Today
+      - assertVisible: Color studies
+      - tapOn: Today
+      - assertVisible: Color studies
