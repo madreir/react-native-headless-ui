@@ -2,6 +2,17 @@
   "name": "@madreir/react-native-headless-ui-liquid-glass",
   "version": "2.0.0",
   "description": "Native iOS tab navigation for React Native Headless UI",
+  "keywords": [
+    "react-native",
+    "liquid-glass",
+    "ios",
+    "ios-26",
+    "tab-bar",
+    "uitabbarcontroller",
+    "uikit",
+    "fabric",
+    "react-native-headless-ui"
+  ],
   "type": "module",
   "sideEffects": false,
   "files": [

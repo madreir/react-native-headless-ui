@@ -2,6 +2,23 @@
   "name": "@madreir/react-native-headless-ui",
   "version": "2.0.0",
   "description": "Unstyled React Native controls, motion and gestures",
+  "keywords": [
+    "react-native",
+    "headless-ui",
+    "headless",
+    "react-native-components",
+    "ui-primitives",
+    "unstyled-components",
+    "react-hooks",
+    "accessibility",
+    "reanimated",
+    "react-native-reanimated",
+    "react-native-gesture-handler",
+    "expo",
+    "typescript",
+    "ios",
+    "android"
+  ],
   "type": "module",
   "sideEffects": false,
   "files": [

@@ -2,6 +2,17 @@
   "name": "@madreir/react-native-headless-ui-mcp",
   "version": "2.0.0",
   "description": "Local React Native Headless UI component reference and recipes for MCP clients",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "react-native",
+    "react-native-headless-ui",
+    "headless-ui",
+    "component-library",
+    "code-examples",
+    "typescript"
+  ],
   "type": "module",
   "files": [
     "src",
