@@ -93,6 +93,11 @@ try {
   try {
     await retry(() => evaluate("Boolean(document.querySelector('#animated-number [aria-label=\"$1,234.50\"]'))"), 'Animated Number did not render')
     await evaluate('document.fonts.ready.then(() => true)')
+    const packageName = '@madreir/react-native-headless-ui'
+    assert.equal(await evaluate("document.querySelector('#setup pre').textContent"), 'npm install ' + packageName)
+    const glass = await evaluate("Array.from(document.querySelectorAll('#liquid-glass pre'), el => el.textContent)")
+    assert.equal(glass[0], 'npm install ' + packageName + '-liquid-glass')
+    assert.ok(glass[1].includes("from '" + packageName + "-liquid-glass'"))
     await click('Add $18.25')
     await retry(() => evaluate("Boolean(document.querySelector('#animated-number [aria-label=\"$1,252.75\"]'))"), 'Animated Number did not update')
     await evaluate("Array.from(document.querySelectorAll('#animated-number [role=radio]')).find((element) => element.textContent === 'Count')?.click()")

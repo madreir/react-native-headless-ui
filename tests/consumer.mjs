@@ -66,7 +66,7 @@ try {
   })
   assert.ok(quickStarts.length >= 2, 'Expected both component and hook quick starts in the archive')
   const client = new Client({ name: 'consumer', version: '1' })
-  const server = join(installed, 'react-native-headless-ui-mcp/src/server.mjs')
+  const server = join(installed, packed[1].name, 'src/server.mjs')
   const bin = join(installed, '.bin', 'headless-ui-mcp')
   const command = process.platform === 'win32' ? { command: process.execPath, args: [server] } : { command: bin }
   if (process.platform !== 'win32') assert.equal(realpathSync(bin), realpathSync(server))

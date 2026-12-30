@@ -17,7 +17,6 @@ const list = (items) => items.map(code).join(', ')
 const ref = (id) => registry.items.find((item) => item.id === id)
 const routes = new Set()
 const sourceAt = repository + '/blob/v' + registry.version + '/'
-const release = repository + '/releases/tag/v' + registry.version
 const variants = {
   presence: 'reanimated/motion', 'press-feedback': 'reanimated/motion',
   skeleton: 'reanimated/motion', 'hold-to-confirm': 'reanimated/motion',
@@ -65,7 +64,7 @@ for (const [language, prefix] of ['', 'ru/', 'de/'].entries()) {
       }
       await write(id, title, description, body)
     } else {
-      const body = buildGuide(id, { t, code, fence, link, url, guideLink, component, ref, sourceAt, release, base, registry })
+      const body = buildGuide(id, { t, code, fence, link, url, guideLink, component, ref, sourceAt, base, registry })
       await write(id, title, body.description, body.content, id === '')
     }
   }

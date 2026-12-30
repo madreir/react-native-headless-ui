@@ -5,13 +5,13 @@ import Reanimated from 'react-native-reanimated'
 import {
   BottomSheetBackdrop, BottomSheetFlatList, BottomSheetModal, BottomSheetModalProvider,
   BottomSheetSectionList, BottomSheetTextInput, BottomSheetView,
-} from 'react-native-headless-ui/bottom-sheet'
-import type { BottomSheetBackdropProps, BottomSheetModalMethods } from 'react-native-headless-ui/bottom-sheet'
-import { Collapse } from 'react-native-headless-ui/collapse'
-import { useDragToSnap } from 'react-native-headless-ui/drag-to-snap'
-import { Presence } from 'react-native-headless-ui/presence'
-import { PressFeedback } from 'react-native-headless-ui/press-feedback'
-import { useScrollProgress } from 'react-native-headless-ui/scroll-progress'
+} from '@madreir/react-native-headless-ui/bottom-sheet'
+import type { BottomSheetBackdropProps, BottomSheetModalMethods } from '@madreir/react-native-headless-ui/bottom-sheet'
+import { Collapse } from '@madreir/react-native-headless-ui/collapse'
+import { useDragToSnap } from '@madreir/react-native-headless-ui/drag-to-snap'
+import { Presence } from '@madreir/react-native-headless-ui/presence'
+import { PressFeedback } from '@madreir/react-native-headless-ui/press-feedback'
+import { useScrollProgress } from '@madreir/react-native-headless-ui/scroll-progress'
 
 const stops = [0, 94, 188]
 const shades = ['#553d66', '#695343', '#3b5650', '#4a5079', '#5e475d']

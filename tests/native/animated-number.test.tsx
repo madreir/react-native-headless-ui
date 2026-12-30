@@ -1,7 +1,7 @@
 import { StyleSheet, useWindowDimensions } from 'react-native'
 import { render, renderHook, screen } from '@testing-library/react-native'
 import { useSharedValue } from 'react-native-reanimated'
-import { AnimatedNumber } from 'react-native-headless-ui/animated-number'
+import { AnimatedNumber } from '@madreir/react-native-headless-ui/animated-number'
 
 jest.mock('react-native-worklets', () => require('react-native-worklets/src/mock'))
 jest.mock('react-native-reanimated', () => require('react-native-reanimated/mock'))

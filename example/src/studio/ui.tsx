@@ -2,8 +2,8 @@ import { createContext, useContext } from 'react'
 import type { ComponentProps, ReactNode } from 'react'
 import { Platform, StyleSheet, Text, View, useWindowDimensions } from 'react-native'
 import type { StyleProp, ViewStyle } from 'react-native'
-import { Pressable } from 'react-native-headless-ui/pressable'
-import { SearchField } from 'react-native-headless-ui/search-field'
+import { Pressable } from '@madreir/react-native-headless-ui/pressable'
+import { SearchField } from '@madreir/react-native-headless-ui/search-field'
 import { Check, CircleX, Search } from './icons'
 
 export const light = {

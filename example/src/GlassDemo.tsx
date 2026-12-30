@@ -1,5 +1,5 @@
 import { ScrollView, StyleSheet, Text, View } from 'react-native'
-import { LiquidGlassTabBar, isLiquidGlassTabBarSupported } from 'react-native-headless-ui-liquid-glass'
+import { LiquidGlassTabBar, isLiquidGlassTabBarSupported } from '@madreir/react-native-headless-ui-liquid-glass'
 
 const tabs = [
   { key: 'today', title: 'Today', systemImage: 'sparkles' },

@@ -1,6 +1,6 @@
 import { Text } from 'react-native'
-import { Tabs, TabList, Tab, TabPanel } from 'react-native-headless-ui/tabs'
-import { ReanimatedTabIndicator } from 'react-native-headless-ui/reanimated/motion'
+import { Tabs, TabList, Tab, TabPanel } from '@madreir/react-native-headless-ui/tabs'
+import { ReanimatedTabIndicator } from '@madreir/react-native-headless-ui/reanimated/motion'
 
 export function Routes() {
   return (

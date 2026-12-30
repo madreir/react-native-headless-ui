@@ -1,7 +1,7 @@
 import { Text } from 'react-native'
 import { act, fireEvent, render, renderHook, screen } from '@testing-library/react-native'
-import { InfiniteList, useInfiniteList } from 'react-native-headless-ui/infinite-list'
-import { Pressable } from 'react-native-headless-ui/pressable'
+import { InfiniteList, useInfiniteList } from '@madreir/react-native-headless-ui/infinite-list'
+import { Pressable } from '@madreir/react-native-headless-ui/pressable'
 
 test('infinite list merges by key, accepts zero cursors and terminates cyclic pagination', async () => {
   const calls: (number | null)[] = []

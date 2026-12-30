@@ -1,19 +1,19 @@
-import { ReanimatedDrawer } from 'react-native-headless-ui/reanimated/drawer'
+import { ReanimatedDrawer } from '@madreir/react-native-headless-ui/reanimated/drawer'
 import { Animated, Text } from 'react-native'
 import type { LayoutChangeEvent } from 'react-native'
 import { act, fireEvent, render, renderHook, screen } from '@testing-library/react-native'
 import { useScrollOffset, useSharedValue, withTiming } from 'react-native-reanimated'
-import { Tab, TabList, Tabs } from 'react-native-headless-ui/tabs'
-import { PressFeedback } from 'react-native-headless-ui/press-feedback'
-import { Collapse } from 'react-native-headless-ui/collapse'
-import { Parallax } from 'react-native-headless-ui/parallax'
-import { Presence } from 'react-native-headless-ui/presence'
-import { useAnimatedState } from 'react-native-headless-ui/reanimated'
-import { useScrollProgress } from 'react-native-headless-ui/scroll-progress'
+import { Tab, TabList, Tabs } from '@madreir/react-native-headless-ui/tabs'
+import { PressFeedback } from '@madreir/react-native-headless-ui/press-feedback'
+import { Collapse } from '@madreir/react-native-headless-ui/collapse'
+import { Parallax } from '@madreir/react-native-headless-ui/parallax'
+import { Presence } from '@madreir/react-native-headless-ui/presence'
+import { useAnimatedState } from '@madreir/react-native-headless-ui/reanimated'
+import { useScrollProgress } from '@madreir/react-native-headless-ui/scroll-progress'
 import {
   ReanimatedCollapsibleHeader, type ReanimatedCollapsibleHeaderProps,
   ReanimatedParallax, ReanimatedPresence, ReanimatedTabIndicator, useReanimatedCarousel, useReanimatedScrollProgress,
-} from 'react-native-headless-ui/reanimated/motion'
+} from '@madreir/react-native-headless-ui/reanimated/motion'
 
 jest.mock('react-native-worklets', () => require('react-native-worklets/src/mock'))
 jest.mock('react-native-reanimated', () => {

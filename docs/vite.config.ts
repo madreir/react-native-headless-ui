@@ -14,7 +14,7 @@ export default defineConfig({
   define: { __DEV__: 'false' },
   optimizeDeps: {
     esbuildOptions: { resolveExtensions: webExtensions },
-    exclude: ['react-native-headless-ui'],
+    exclude: ['@madreir/react-native-headless-ui'],
     include: ['react', 'react-dom/client', 'react-native-web', 'react-native-reanimated', 'react-native-gesture-handler'],
   },
   plugins: [{

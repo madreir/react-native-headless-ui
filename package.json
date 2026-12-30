@@ -1,6 +1,6 @@
 {
-  "name": "react-native-headless-ui",
-  "version": "2.0.0-rc.1",
+  "name": "@madreir/react-native-headless-ui",
+  "version": "2.0.0",
   "description": "Unstyled React Native controls, motion and gestures",
   "type": "module",
   "sideEffects": false,
@@ -382,5 +382,8 @@
     "react-native-svg": {
       "css-select": "7.0.0"
     }
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

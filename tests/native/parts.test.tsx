@@ -1,14 +1,14 @@
 import { createRef } from 'react'
 import { Text, TextInput, View } from 'react-native'
 import { act, fireEvent, render, renderHook, screen } from '@testing-library/react-native'
-import { Parts, usePressableState, type PartProps, type PartStyles } from 'react-native-headless-ui/parts'
-import { AnimatedParts } from 'react-native-headless-ui/reanimated'
-import { ReanimatedSkeleton, useReanimatedHold } from 'react-native-headless-ui/reanimated/motion'
-import { HoldToConfirm } from 'react-native-headless-ui/hold-to-confirm'
-import { Field } from 'react-native-headless-ui/field'
-import { Progress } from 'react-native-headless-ui/progress'
-import { Rating } from 'react-native-headless-ui/rating'
-import { Checkbox } from 'react-native-headless-ui/checkbox'
+import { Parts, usePressableState, type PartProps, type PartStyles } from '@madreir/react-native-headless-ui/parts'
+import { AnimatedParts } from '@madreir/react-native-headless-ui/reanimated'
+import { ReanimatedSkeleton, useReanimatedHold } from '@madreir/react-native-headless-ui/reanimated/motion'
+import { HoldToConfirm } from '@madreir/react-native-headless-ui/hold-to-confirm'
+import { Field } from '@madreir/react-native-headless-ui/field'
+import { Progress } from '@madreir/react-native-headless-ui/progress'
+import { Rating } from '@madreir/react-native-headless-ui/rating'
+import { Checkbox } from '@madreir/react-native-headless-ui/checkbox'
 
 jest.mock('react-native-worklets', () => require('react-native-worklets/src/mock'))
 jest.mock('react-native-reanimated', () => require('react-native-reanimated/mock'))

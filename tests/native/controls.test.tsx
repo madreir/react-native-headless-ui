@@ -1,14 +1,14 @@
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native'
 import { fireEvent, render, screen } from '@testing-library/react-native'
-import { Checkbox } from 'react-native-headless-ui/checkbox'
-import { Switch } from 'react-native-headless-ui/switch'
-import { ToggleGroup, ToggleGroupItem } from 'react-native-headless-ui/toggle-group'
-import { Radio, RadioGroup } from 'react-native-headless-ui/radio-group'
-import { Tab, TabIndicator, TabList, TabPanel, Tabs, useTabIndicatorLayout } from 'react-native-headless-ui/tabs'
-import { Segment, SegmentList, SegmentedControl } from 'react-native-headless-ui/segmented-control'
-import { Field } from 'react-native-headless-ui/field'
-import { Select } from 'react-native-headless-ui/select'
-import { Combobox } from 'react-native-headless-ui/combobox'
+import { Checkbox } from '@madreir/react-native-headless-ui/checkbox'
+import { Switch } from '@madreir/react-native-headless-ui/switch'
+import { ToggleGroup, ToggleGroupItem } from '@madreir/react-native-headless-ui/toggle-group'
+import { Radio, RadioGroup } from '@madreir/react-native-headless-ui/radio-group'
+import { Tab, TabIndicator, TabList, TabPanel, Tabs, useTabIndicatorLayout } from '@madreir/react-native-headless-ui/tabs'
+import { Segment, SegmentList, SegmentedControl } from '@madreir/react-native-headless-ui/segmented-control'
+import { Field } from '@madreir/react-native-headless-ui/field'
+import { Select } from '@madreir/react-native-headless-ui/select'
+import { Combobox } from '@madreir/react-native-headless-ui/combobox'
 
 test('mixed checkboxes become checked then unchecked', async () => {
   const change = jest.fn()

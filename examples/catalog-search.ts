@@ -35,7 +35,7 @@ export function createCatalogSearch<T extends Searchable>(items: readonly T[]) {
     }
   })
   return (input: string) => {
-    const query = input.trim().replace(/^react-native-headless-ui\//i, '')
+    const query = input.trim().replace(/^(?:@madreir\/)?react-native-headless-ui\//i, '')
     if (!query) return [...items]
     const joined = compact(query)
     const terms = [...new Set(split(query))]

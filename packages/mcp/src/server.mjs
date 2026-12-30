@@ -21,7 +21,7 @@ const unknown = (name) => ({
 })
 
 function createServer() {
-  const server = new McpServer({ name: 'react-native-headless-ui-mcp', version: registry.version })
+  const server = new McpServer({ name: registry.name + '-mcp', version: registry.version })
   function tool(name, description, schema, run) {
     server.registerTool(name, { description, annotations, inputSchema: z.strictObject(schema) }, run)
   }

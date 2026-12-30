@@ -1,12 +1,12 @@
 import { AppState, Text } from 'react-native'
 import type { AppStateStatus } from 'react-native'
 import { act, fireEvent, render, screen } from '@testing-library/react-native'
-import { Avatar, initialsFor } from 'react-native-headless-ui/avatar'
-import { Countdown } from 'react-native-headless-ui/countdown'
-import { HoldToConfirm } from 'react-native-headless-ui/hold-to-confirm'
-import { Pressable } from 'react-native-headless-ui/pressable'
-import { Progress } from 'react-native-headless-ui/progress'
-import { Skeleton } from 'react-native-headless-ui/skeleton'
+import { Avatar, initialsFor } from '@madreir/react-native-headless-ui/avatar'
+import { Countdown } from '@madreir/react-native-headless-ui/countdown'
+import { HoldToConfirm } from '@madreir/react-native-headless-ui/hold-to-confirm'
+import { Pressable } from '@madreir/react-native-headless-ui/pressable'
+import { Progress } from '@madreir/react-native-headless-ui/progress'
+import { Skeleton } from '@madreir/react-native-headless-ui/skeleton'
 
 afterEach(() => { jest.useRealTimers(); jest.restoreAllMocks() })
 

@@ -1,9 +1,9 @@
 import { Text, TextInput } from 'react-native'
 import { act, fireEvent, render, renderHook, screen } from '@testing-library/react-native'
-import { Form, useForm } from 'react-native-headless-ui/form'
-import { AsyncButton } from 'react-native-headless-ui/async-button'
+import { Form, useForm } from '@madreir/react-native-headless-ui/form'
+import { AsyncButton } from '@madreir/react-native-headless-ui/async-button'
 import { PassengerForm } from '../../examples/PassengerForm'
-import { Pressable } from 'react-native-headless-ui/pressable'
+import { Pressable } from '@madreir/react-native-headless-ui/pressable'
 
 function pending<T>() {
   let resolve!: (value: T) => void

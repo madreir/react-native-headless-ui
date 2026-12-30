@@ -1,12 +1,12 @@
 import { act, renderHook } from '@testing-library/react-native'
-import { useDataTable } from 'react-native-headless-ui/data-table'
-import { useTree } from 'react-native-headless-ui/tree'
-import { useColorPicker } from 'react-native-headless-ui/color-picker'
-import { useCombobox } from 'react-native-headless-ui/combobox'
-import { useSelect } from 'react-native-headless-ui/select'
-import { useMultiSelect } from 'react-native-headless-ui/multi-select'
-import { useCalendar } from 'react-native-headless-ui/calendar'
-import { useStepper } from 'react-native-headless-ui/stepper'
+import { useDataTable } from '@madreir/react-native-headless-ui/data-table'
+import { useTree } from '@madreir/react-native-headless-ui/tree'
+import { useColorPicker } from '@madreir/react-native-headless-ui/color-picker'
+import { useCombobox } from '@madreir/react-native-headless-ui/combobox'
+import { useSelect } from '@madreir/react-native-headless-ui/select'
+import { useMultiSelect } from '@madreir/react-native-headless-ui/multi-select'
+import { useCalendar } from '@madreir/react-native-headless-ui/calendar'
+import { useStepper } from '@madreir/react-native-headless-ui/stepper'
 
 const cities = [
   { value: 'ber', label: 'Berlin', zone: 1 },

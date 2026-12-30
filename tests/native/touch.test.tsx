@@ -3,15 +3,15 @@ import { act, fireEvent, render, renderHook, screen } from '@testing-library/rea
 import { Gesture, GestureDetector, State } from 'react-native-gesture-handler'
 import { fireGestureHandler } from 'react-native-gesture-handler/jest-utils'
 import { useSharedValue } from 'react-native-reanimated'
-import { RangeSlider, type RangeValue } from 'react-native-headless-ui/range-slider'
-import { useDragToSnap } from 'react-native-headless-ui/drag-to-snap'
+import { RangeSlider, type RangeValue } from '@madreir/react-native-headless-ui/range-slider'
+import { useDragToSnap } from '@madreir/react-native-headless-ui/drag-to-snap'
 import {
   BottomSheet, BottomSheetBackdrop, BottomSheetFlatList, BottomSheetScrollView, BottomSheetSectionList,
-} from 'react-native-headless-ui/bottom-sheet'
-import { ZoomView } from 'react-native-headless-ui/zoom-view'
-import { ReorderableList } from 'react-native-headless-ui/reorderable-list'
-import { SplitView } from 'react-native-headless-ui/split-view'
-import { Slider } from 'react-native-headless-ui/slider'
+} from '@madreir/react-native-headless-ui/bottom-sheet'
+import { ZoomView } from '@madreir/react-native-headless-ui/zoom-view'
+import { ReorderableList } from '@madreir/react-native-headless-ui/reorderable-list'
+import { SplitView } from '@madreir/react-native-headless-ui/split-view'
+import { Slider } from '@madreir/react-native-headless-ui/slider'
 
 jest.mock('react-native-worklets', () => require('react-native-worklets/src/mock'))
 jest.mock('react-native-reanimated', () => {

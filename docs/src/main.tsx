@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import entries from '../../examples/catalog.json'
+import { name as packageName, version } from '../../package.json'
 import { AnimatedCheckboxDemo, CarouselDemo, ComboboxDemo, ControlsDemo, NumberDemo, OverlayDemo, SelectDemo, SheetsDemo, ToggleGroupDemo } from '../../examples/showcase'
 import './styles.css'
 
@@ -103,7 +104,7 @@ function App() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <header className="top">
         <a href="#" className="wordmark"><span aria-hidden="true" className="mark"><i /><i /><i /></span>Headless UI<span className="rn-label">React Native</span></a>
-        <div className="top-links"><a href="#examples">Playground</a><a href="#reference">API</a><a href="https://madreir.github.io/react-native-headless-ui/">Guide</a><a href="./llms.txt">LLM docs</a><span>v2.0.0-rc.1</span></div>
+        <div className="top-links"><a href="#examples">Playground</a><a href="#reference">API</a><a href="https://madreir.github.io/react-native-headless-ui/">Guide</a><a href="./llms.txt">LLM docs</a><span>v{version}</span></div>
       </header>
       <div className="layout">
         <aside aria-label="Documentation navigation">
@@ -125,8 +126,8 @@ function App() {
             <p className="eyebrow">React Native component library</p>
             <h1>Headless UI for<br /><em>native interactions.</em></h1>
             <p>Controls, sheets, and motion with flexible styling. Try the components on the web and import each one by its own package path.</p>
-            <p>Download the core package from <a href="https://github.com/madreir/react-native-headless-ui/releases/tag/v2.0.0-rc.1">GitHub Releases</a>, then install it in your app.</p>
-            <Code>{'npm install ./react-native-headless-ui-2.0.0-rc.1.tgz'}</Code>
+            <p>Install the <a href={'https://www.npmjs.com/package/' + packageName}>npm package</a> in your React Native app.</p>
+            <Code>{'npm install ' + packageName}</Code>
           </section>
           <section id="examples" className="section">
             <h2>Playground</h2>
@@ -153,12 +154,14 @@ function App() {
           <section id="liquid-glass" className="section prose">
             <h2>Liquid Glass Tab Bar <small className="native">iOS</small></h2>
             <p>The optional native package mounts a UIKit tab controller. iOS 26 and Xcode 26 enable its system glass appearance. Give it one child view per tab and configure icons with SF Symbol names. The web playground covers the headless <code>Tabs</code> controls.</p>
+            <Code>{'npm install ' + packageName + '-liquid-glass'}</Code>
+            <p>Use React Native 0.82 or later and rebuild your native app after installation.</p>
             <Code>{glassExample}</Code>
             <p className="source-links"><a href="https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass">Apple’s Liquid Glass guide</a><a href="https://github.com/callstack/liquid-glass">Callstack’s Liquid Glass reference</a></p>
           </section>
           <section id="reference" className="section">
             <h2>Public imports</h2>
-            <p className="intro">Use <code>react-native-headless-ui/</code> followed by the path in the first column. See the <a href="./components.md">React Native recipes</a> and <a href="./mcp.md">MCP setup</a>.</p>
+            <p className="intro">Use <code>{packageName}/</code> followed by the path in the first column. See the <a href="./components.md">React Native recipes</a> and <a href="./mcp.md">MCP setup</a>.</p>
             <div className="table-wrap">
               <table><thead><tr><th>Subpath</th><th>Exports</th><th>Behavior</th></tr></thead>
               <tbody>{reference.map(([path, name, details]) => <tr key={path}><th scope="row"><a href={'https://madreir.github.io/react-native-headless-ui/components/' + path.replaceAll('/', '-') + '/'}><code>{path}</code></a></th><td>{name}</td><td>{details}</td></tr>)}</tbody></table>
@@ -187,19 +190,19 @@ function App() {
               {upcoming.map((name) => <li key={name}><span aria-disabled="true">{name}<small>Soon</small></span></li>)}
             </ul>
           </section>
-          <footer>react-native-headless-ui · v2.0.0-rc.1</footer>
+          <footer>{packageName} · v{version}</footer>
         </main>
       </div>
     </GestureHandlerRootView>
   )
 }
 
-const importExample = "import { Checkbox } from 'react-native-headless-ui/checkbox'\nimport { Carousel } from 'react-native-headless-ui/carousel'"
-const numberExample = "import { AnimatedNumber } from 'react-native-headless-ui/animated-number'\n\n<AnimatedNumber\n  value={balance}\n  mode=\"roll\"\n  locale=\"en-US\"\n  formatOptions={{ style: 'currency', currency: 'USD' }}\n  lineHeight={62}\n  textStyle={{ fontSize: 53 }}\n/>"
-const carouselExample = "import { Carousel } from 'react-native-headless-ui/carousel'\n\n<Carousel\n  data={swatches}\n  itemWidth={275}\n  gap={12}\n  renderItem={({ item }) => <Swatch {...item} />}\n  onIndexChange={setIndex}\n/>"
-const controlsExample = "import { Checkbox } from 'react-native-headless-ui/checkbox'\n\n<Checkbox style={({ pressed }) => [styles.row, pressed && styles.pressed]}>\n  {({ checked }) => <Label checked={checked}>Email alerts</Label>}\n</Checkbox>"
-const animatedCheckboxExample = `import { Checkbox, type CheckboxState } from 'react-native-headless-ui/checkbox'
-import { useAnimatedState, useAnimatedStyle } from 'react-native-headless-ui/reanimated'
+const importExample = "import { Checkbox } from '@madreir/react-native-headless-ui/checkbox'\nimport { Carousel } from '@madreir/react-native-headless-ui/carousel'"
+const numberExample = "import { AnimatedNumber } from '@madreir/react-native-headless-ui/animated-number'\n\n<AnimatedNumber\n  value={balance}\n  mode=\"roll\"\n  locale=\"en-US\"\n  formatOptions={{ style: 'currency', currency: 'USD' }}\n  lineHeight={62}\n  textStyle={{ fontSize: 53 }}\n/>"
+const carouselExample = "import { Carousel } from '@madreir/react-native-headless-ui/carousel'\n\n<Carousel\n  data={swatches}\n  itemWidth={275}\n  gap={12}\n  renderItem={({ item }) => <Swatch {...item} />}\n  onIndexChange={setIndex}\n/>"
+const controlsExample = "import { Checkbox } from '@madreir/react-native-headless-ui/checkbox'\n\n<Checkbox style={({ pressed }) => [styles.row, pressed && styles.pressed]}>\n  {({ checked }) => <Label checked={checked}>Email alerts</Label>}\n</Checkbox>"
+const animatedCheckboxExample = `import { Checkbox, type CheckboxState } from '@madreir/react-native-headless-ui/checkbox'
+import { useAnimatedState, useAnimatedStyle } from '@madreir/react-native-headless-ui/reanimated'
 import { interpolateColor, useDerivedValue, withTiming } from 'react-native-reanimated'
 
 const animation = useAnimatedState<CheckboxState>({
@@ -214,7 +217,7 @@ const motion = useAnimatedStyle(() => ({
 <Checkbox accessibilityLabel="Email alerts" animation={animation} style={[styles.checkbox, motion]}>
   {({ checked }) => <Text>Email alerts {checked === true ? 'on' : 'off'}</Text>}
 </Checkbox>`
-const toggleExample = `import { ToggleGroup, ToggleGroupItem } from 'react-native-headless-ui/toggle-group'
+const toggleExample = `import { ToggleGroup, ToggleGroupItem } from '@madreir/react-native-headless-ui/toggle-group'
 
 <ToggleGroup multiple defaultValue={['bold']} accessibilityLabel="Text formatting">
   <ToggleGroupItem value="bold" style={({ selected }) => [styles.item, selected && styles.active]}>
@@ -224,7 +227,7 @@ const toggleExample = `import { ToggleGroup, ToggleGroupItem } from 'react-nativ
     <Text>Italic</Text>
   </ToggleGroupItem>
 </ToggleGroup>`
-const selectExample = `import { Select } from 'react-native-headless-ui/select'
+const selectExample = `import { Select } from '@madreir/react-native-headless-ui/select'
 
 <Select
   accessibilityLabel="Meeting time zone"
@@ -241,7 +244,7 @@ const selectExample = `import { Select } from 'react-native-headless-ui/select'
     styles.option, selected && styles.selected, active && styles.focused,
   ]}
 />`
-const comboboxExample = `import { Combobox } from 'react-native-headless-ui/combobox'
+const comboboxExample = `import { Combobox } from '@madreir/react-native-headless-ui/combobox'
 
 <Combobox
   accessibilityLabel="Search time zones"
@@ -258,8 +261,8 @@ const comboboxExample = `import { Combobox } from 'react-native-headless-ui/comb
     styles.option, selected && styles.selected, active && styles.focused,
   ]}
 />`
-const sheetExample = "import BottomSheet, { BottomSheetScrollView } from 'react-native-headless-ui/bottom-sheet'\n\n<BottomSheet ref={sheet} index={-1} snapPoints={[120, 250]}\n  enableDynamicSizing={false} enablePanDownToClose>\n  <BottomSheetScrollView>{content}</BottomSheetScrollView>\n</BottomSheet>\n\n// Open at the second snap point.\nsheet.current?.snapToIndex(1)"
-const overlayExample = "import { Dialog, DialogBackdrop, DialogContent } from 'react-native-headless-ui/dialog'\n\n<Dialog open={open} onOpenChange={setOpen}>\n  <DialogBackdrop style={styles.backdrop} />\n  <DialogContent>{content}</DialogContent>\n</Dialog>"
-const glassExample = "import { LiquidGlassTabBar } from 'react-native-headless-ui-liquid-glass'\n\n<LiquidGlassTabBar\n  tabs={[\n    { key: 'home', title: 'Home', systemImage: 'house' },\n    { key: 'profile', title: 'Profile', systemImage: 'person' },\n  ]}\n  minimizeBehavior=\"onScrollDown\"\n>\n  <Home />\n  <Profile />\n</LiquidGlassTabBar>"
+const sheetExample = "import BottomSheet, { BottomSheetScrollView } from '@madreir/react-native-headless-ui/bottom-sheet'\n\n<BottomSheet ref={sheet} index={-1} snapPoints={[120, 250]}\n  enableDynamicSizing={false} enablePanDownToClose>\n  <BottomSheetScrollView>{content}</BottomSheetScrollView>\n</BottomSheet>\n\n// Open at the second snap point.\nsheet.current?.snapToIndex(1)"
+const overlayExample = "import { Dialog, DialogBackdrop, DialogContent } from '@madreir/react-native-headless-ui/dialog'\n\n<Dialog open={open} onOpenChange={setOpen}>\n  <DialogBackdrop style={styles.backdrop} />\n  <DialogContent>{content}</DialogContent>\n</Dialog>"
+const glassExample = "import { LiquidGlassTabBar } from '@madreir/react-native-headless-ui-liquid-glass'\n\n<LiquidGlassTabBar\n  tabs={[\n    { key: 'home', title: 'Home', systemImage: 'house' },\n    { key: 'profile', title: 'Profile', systemImage: 'person' },\n  ]}\n  minimizeBehavior=\"onScrollDown\"\n>\n  <Home />\n  <Profile />\n</LiquidGlassTabBar>"
 
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>)

@@ -1,7 +1,7 @@
 import { createRef } from 'react'
 import { AccessibilityInfo, Text, type FlatList } from 'react-native'
 import { act, fireEvent, render, screen } from '@testing-library/react-native'
-import { Carousel, type CarouselHandle } from 'react-native-headless-ui/carousel'
+import { Carousel, type CarouselHandle } from '@madreir/react-native-headless-ui/carousel'
 
 afterEach(() => { jest.useRealTimers(); jest.restoreAllMocks() })
 

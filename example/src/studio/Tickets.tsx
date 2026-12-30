@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { FlatList, Pressable, View, useWindowDimensions } from 'react-native'
-import { useDataTable } from 'react-native-headless-ui/data-table'
-import { Dialog, DialogBackdrop, DialogContent } from 'react-native-headless-ui/dialog'
+import { useDataTable } from '@madreir/react-native-headless-ui/data-table'
+import { Dialog, DialogBackdrop, DialogContent } from '@madreir/react-native-headless-ui/dialog'
 import { Check, X } from './icons'
 import { Action, Hint, IconButton, mono, styles, Txt, useColors } from './ui'
 

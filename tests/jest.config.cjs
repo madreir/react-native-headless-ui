@@ -22,8 +22,8 @@ module.exports = {
     '^react-native-gesture-handler$': '<rootDir>/node_modules/react-native-gesture-handler/src/index',
     '^react-native-gesture-handler/jest-utils$': '<rootDir>/node_modules/react-native-gesture-handler/src/jestUtils/index',
     '^react-native-gesture-handler/ReanimatedSwipeable$': '<rootDir>/node_modules/react-native-gesture-handler/src/components/ReanimatedSwipeable',
-    '^react-native-headless-ui/reanimated/drawer$': '<rootDir>/dist/reanimated-drawer.js',
-    '^react-native-headless-ui/reanimated/motion$': '<rootDir>/dist/internal/reanimated-motion.js',
-    '^react-native-headless-ui/(.+)$': '<rootDir>/dist/$1.js',
+    '^@madreir/react-native-headless-ui/reanimated/drawer$': '<rootDir>/dist/reanimated-drawer.js',
+    '^@madreir/react-native-headless-ui/reanimated/motion$': '<rootDir>/dist/internal/reanimated-motion.js',
+    '^@madreir/react-native-headless-ui/(.+)$': '<rootDir>/dist/$1.js',
   },
 }

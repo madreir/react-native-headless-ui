@@ -10,7 +10,7 @@ import { registry } from '../packages/mcp/src/catalog.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const fixture = realpathSync(mkdtempSync(join(tmpdir(), 'headless-ui-metro-')))
-const name = 'react-native-headless-ui'
+const { name } = registry
 const installed = join(fixture, 'node_modules', name)
 const mapSources = (map) => map.sources ?? map.sections.flatMap(({ map }) => mapSources(map))
 
@@ -36,7 +36,7 @@ try {
     reporter: { update() {} },
   })
 
-  const excluded = ['react-native-svg', 'react-native-headless-ui-liquid-glass', 'react-native-web',
+  const excluded = ['react-native-svg', '@madreir/react-native-headless-ui-liquid-glass', 'react-native-web',
     '@modelcontextprotocol', 'lucide-react-native', 'expo-clipboard']
   async function build(filename, code, platform) {
     const entry = join(fixture, filename)

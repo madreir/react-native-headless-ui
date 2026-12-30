@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { ScrollView, StyleSheet, Text, View } from 'react-native'
 import * as Clipboard from 'expo-clipboard'
-import { Pressable } from 'react-native-headless-ui/pressable'
-import { Segment, SegmentList, SegmentedControl } from 'react-native-headless-ui/segmented-control'
+import { Pressable } from '@madreir/react-native-headless-ui/pressable'
+import { Segment, SegmentList, SegmentedControl } from '@madreir/react-native-headless-ui/segmented-control'
 import { catalog } from './library'
 import type { EntryId, Mode } from './library'
 import { demos } from './demos'
@@ -94,7 +94,7 @@ export function Detail({ id, initialMode = 'Preview' }: { id: EntryId; initialMo
       </View>
       <View style={{ gap: 9, padding: 3, borderTopColor: c.line, borderTopWidth: StyleSheet.hairlineWidth, paddingTop: 18 }}>
         <Hint style={styles.kicker}>IMPORT PATH</Hint>
-        <Txt selectable tone="accent" style={{ fontFamily: mono, fontSize: 13 }}>react-native-headless-ui/{id}</Txt>
+        <Txt selectable tone="accent" style={{ fontFamily: mono, fontSize: 13 }}>@madreir/react-native-headless-ui/{id}</Txt>
       </View>
     </ScrollView>
   )

@@ -4,36 +4,34 @@ A read-only MCP server for React Native developers. It runs locally on stdio and
 
 ## Connect a client
 
-Download the MCP archive from [GitHub Releases](https://github.com/madreir/react-native-headless-ui/releases/tag/v2.0.0-rc.1), install it in a tools directory and point your client at the absolute path to `node_modules/.bin/headless-ui-mcp`. For a registry installation use `npx -y react-native-headless-ui-mcp@2.0.0-rc.1`. [Configuration guide](https://madreir.github.io/react-native-headless-ui/mcp/)
-
-## Run from the checkout
-
-Use Node.js 22.13 or a later 22.x release. From the repository root, run `npm ci` and `npm run build`. Point an MCP client at the server’s absolute path. Use the actual path of your checkout.
+With Node.js 22.13 or later, add this configuration to your MCP client. The first run uses `npx` to fetch the [server from npm](https://www.npmjs.com/package/@madreir/react-native-headless-ui-mcp). Match the server version to the core library version in your app.
 
 ```json
 {
   "mcpServers": {
     "headless-ui": {
-      "command": "node",
-      "args": ["/absolute/path/react-native-headless-ui/packages/mcp/src/server.mjs"]
+      "command": "npx",
+      "args": ["-y", "@madreir/react-native-headless-ui-mcp@2.0.0"]
     }
   }
 }
 ```
 
-Clients using TOML can use the equivalent entry.
+For clients using TOML, use the same command and arguments.
 
 ```toml
 [mcp_servers.headless-ui]
-command = "node"
-args = ["/absolute/path/react-native-headless-ui/packages/mcp/src/server.mjs"]
+command = "npx"
+args = ["-y", "@madreir/react-native-headless-ui-mcp@2.0.0"]
 ```
 
-The server waits for JSON-RPC on stdin. When testing it with npm, use `npm run --silent mcp` so npm banners stay off stdout. From the root, `node --test tests/mcp.test.mjs` exercises a real client connection after the build.
+To keep a local installation, run this command in a separate tools directory.
 
-## Install from a local archive
+```sh
+npm install @madreir/react-native-headless-ui-mcp
+```
 
-Build with `npm pack --workspace packages/mcp` at the repository root. In a separate Node project, install the resulting `react-native-headless-ui-mcp-2.0.0-rc.1.tgz` and use the absolute path to `node_modules/.bin/headless-ui-mcp` as the MCP command. A packed server contains a fixed copy of the registry. Rebuild and restart it after changing library APIs.
+Set the client command to the absolute path of `node_modules/.bin/headless-ui-mcp` and leave the arguments empty. The server waits for JSON-RPC on stdin. [Configuration guide](https://madreir.github.io/react-native-headless-ui/mcp/)
 
 ## Ask the server
 
@@ -43,7 +41,7 @@ Build with `npm pack --workspace packages/mcp` at the repository root. In a sepa
 | `search_components` | `{"query":"одноразовый код","limit":3}` | Ranked matches for names, exports or English and Russian keywords |
 | `get_component` | `{"name":"DialogClose"}` | Public symbols, declarations, related types, guidance and a copyable example |
 | `get_setup` | `{"names":["Dialog","DialogClose","DialogProps","RangeSlider"]}` | Combined imports, peer ranges and setup steps |
-| `validate_imports` | `{"imports":[{"path":"react-native-headless-ui/dialog","symbols":["Dialog"],"types":["DialogProps"]}]}` | Per-path diagnostics and suggested paths |
+| `validate_imports` | `{"imports":[{"path":"@madreir/react-native-headless-ui/dialog","symbols":["Dialog"],"types":["DialogProps"]}]}` | Per-path diagnostics and suggested paths |
 
 Set `includeTypes` or `includeExample` to `false` for a shorter `get_component` response. `coreOnly` selects paths that need just React and React Native. Pass names with their exact case to `validate_imports`. Its `types` field checks named type declarations, while `symbols` checks runtime exports. It does not parse a source file or evaluate JavaScript.
 

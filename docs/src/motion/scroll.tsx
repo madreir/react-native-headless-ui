@@ -1,6 +1,6 @@
 import { Text } from 'react-native'
 import Animated from 'react-native-reanimated'
-import { ReanimatedParallax, useReanimatedScrollProgress } from 'react-native-headless-ui/reanimated/motion'
+import { ReanimatedParallax, useReanimatedScrollProgress } from '@madreir/react-native-headless-ui/reanimated/motion'
 
 export function Itinerary() {
   const { scrollProps, progress } = useReanimatedScrollProgress()

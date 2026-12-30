@@ -1,5 +1,5 @@
 import { Text, View } from 'react-native'
-import { ReanimatedCollapsibleHeader } from 'react-native-headless-ui/reanimated/motion'
+import { ReanimatedCollapsibleHeader } from '@madreir/react-native-headless-ui/reanimated/motion'
 
 export function TrainTimes() {
   return (

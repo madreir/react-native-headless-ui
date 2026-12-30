@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Text, View } from 'react-native'
-import { ReanimatedPressFeedback, ReanimatedSkeleton } from 'react-native-headless-ui/reanimated/motion'
+import { ReanimatedPressFeedback, ReanimatedSkeleton } from '@madreir/react-native-headless-ui/reanimated/motion'
 
 export function LoadingCard() {
   const [loading, setLoading] = useState(true)

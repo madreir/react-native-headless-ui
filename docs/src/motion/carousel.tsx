@@ -1,7 +1,7 @@
 import { Text, View } from 'react-native'
 import Animated, { useAnimatedStyle } from 'react-native-reanimated'
-import { Carousel } from 'react-native-headless-ui/carousel'
-import { useReanimatedCarousel } from 'react-native-headless-ui/reanimated/motion'
+import { Carousel } from '@madreir/react-native-headless-ui/carousel'
+import { useReanimatedCarousel } from '@madreir/react-native-headless-ui/reanimated/motion'
 
 export function Destinations() {
   const { animation, scrollRef, progress } = useReanimatedCarousel<string>()

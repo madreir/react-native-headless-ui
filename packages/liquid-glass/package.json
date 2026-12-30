@@ -1,7 +1,7 @@
 {
-  "name": "react-native-headless-ui-liquid-glass",
-  "version": "2.0.0-rc.1",
-  "description": "Native iOS tab navigation for react-native-headless-ui",
+  "name": "@madreir/react-native-headless-ui-liquid-glass",
+  "version": "2.0.0",
+  "description": "Native iOS tab navigation for React Native Headless UI",
   "type": "module",
   "sideEffects": false,
   "files": [
@@ -45,5 +45,8 @@
     "url": "git+https://github.com/madreir/react-native-headless-ui.git",
     "directory": "packages/liquid-glass"
   },
-  "homepage": "https://madreir.github.io/react-native-headless-ui/"
+  "homepage": "https://madreir.github.io/react-native-headless-ui/",
+  "publishConfig": {
+    "access": "public"
+  }
 }

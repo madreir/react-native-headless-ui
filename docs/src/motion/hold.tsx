@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Text } from 'react-native'
 import Animated, { useAnimatedStyle, useReducedMotion } from 'react-native-reanimated'
-import { HoldToConfirm } from 'react-native-headless-ui/hold-to-confirm'
-import { useReanimatedHold } from 'react-native-headless-ui/reanimated/motion'
+import { HoldToConfirm } from '@madreir/react-native-headless-ui/hold-to-confirm'
+import { useReanimatedHold } from '@madreir/react-native-headless-ui/reanimated/motion'
 
 export function ConfirmBooking() {
   const [booked, setBooked] = useState(false)

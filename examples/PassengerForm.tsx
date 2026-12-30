@@ -1,8 +1,8 @@
 import { Pressable, Text, TextInput, View } from 'react-native'
-import { useCheckbox } from 'react-native-headless-ui/checkbox'
-import { useField } from 'react-native-headless-ui/field'
-import { useForm } from 'react-native-headless-ui/form'
-import type { FormOptions } from 'react-native-headless-ui/form'
+import { useCheckbox } from '@madreir/react-native-headless-ui/checkbox'
+import { useField } from '@madreir/react-native-headless-ui/field'
+import { useForm } from '@madreir/react-native-headless-ui/form'
+import type { FormOptions } from '@madreir/react-native-headless-ui/form'
 
 export type Passenger = { name: string; windowSeat: boolean }
 

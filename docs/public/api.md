@@ -2,7 +2,11 @@
 
 ## Setup
 
-Use React 19 and React Native 0.79 or newer. Import public features by subpath, such as `react-native-headless-ui/checkbox`. Each subpath resolves directly to an ESM module. Only install animation and gesture peer dependencies if your chosen components require them.
+```sh
+npm install @madreir/react-native-headless-ui
+```
+
+Use React 19 and React Native 0.79 or newer. Import public features by subpath, such as `@madreir/react-native-headless-ui/checkbox`. Each subpath resolves directly to an ESM module. Only install animation and gesture peer dependencies if your chosen components require them.
 
 `Slider`, `RangeSlider`, `BottomSheet`, `ActionSheet`, `Swipeable`, `ReorderableList`, `SplitView`, `ZoomView`, `ImageViewer`, `ReanimatedDrawer` and `useDragToSnap` use React Native Gesture Handler. Wrap the app in `GestureHandlerRootView`, including the content of any native modals that host your gestures. They use Reanimated and Worklets for gesture-linked motion. `Accordion`, `Collapse`, `AnimatedNumber`, `reanimated` and `reanimated/motion` also need Reanimated and Worklets. The remaining paths need only React and React Native.
 
@@ -127,9 +131,9 @@ For a remote collection, [InfiniteList](components.md#infinitelist) renders a `F
 
 ## Styling and native replacements
 
-Use `Parts` from `react-native-headless-ui/parts` to apply `styles` or `components` to named elements. The [catalog](components.md) lists keys for each module. Type a replacement with `PartProps<'Rating.item'>`. Forward the complete props, including the ref, style, events and accessibility actions. Keep a replacement stable across renders so the native view retains focus. A nested provider overrides the nearest matching key, leaving other keys available.
+Use `Parts` from `@madreir/react-native-headless-ui/parts` to apply `styles` or `components` to named elements. The [catalog](components.md) lists keys for each module. Type a replacement with `PartProps<'Rating.item'>`. Forward the complete props, including the ref, style, events and accessibility actions. Keep a replacement stable across renders so the native view retains focus. A nested provider overrides the nearest matching key, leaving other keys available.
 
-Use `AnimatedParts` from `react-native-headless-ui/reanimated` to apply animated styles. A custom component takes precedence over the animated host. Render an appropriate Reanimated view inside your replacement and pass the animated style through unchanged. For render-only controls such as Form, Countdown and ColorPicker, animate your own view. [Examples and type-safe replacement](https://madreir.github.io/react-native-headless-ui/parts/)
+Use `AnimatedParts` from `@madreir/react-native-headless-ui/reanimated` to apply animated styles. A custom component takes precedence over the animated host. Render an appropriate Reanimated view inside your replacement and pass the animated style through unchanged. For render-only controls such as Form, Countdown and ColorPicker, animate your own view. [Examples and type-safe replacement](https://madreir.github.io/@madreir/react-native-headless-ui/parts/)
 
 ## Reanimated
 
@@ -137,8 +141,8 @@ Use `useAnimatedState` to opt a component into Reanimated. Initialize it with th
 
 ```tsx
 import { Text } from 'react-native'
-import { Checkbox, type CheckboxState } from 'react-native-headless-ui/checkbox'
-import { useAnimatedState, useAnimatedStyle } from 'react-native-headless-ui/reanimated'
+import { Checkbox, type CheckboxState } from '@madreir/react-native-headless-ui/checkbox'
+import { useAnimatedState, useAnimatedStyle } from '@madreir/react-native-headless-ui/reanimated'
 import { interpolateColor, useDerivedValue, withTiming } from 'react-native-reanimated'
 
 export function EmailAlerts() {
@@ -237,7 +241,7 @@ For a drawer containing horizontal gestures, `swipeToClose={false}` reserves the
 Snap points are visible heights expressed in pixels or percentages. Index `-1` closes the sheet. The sheet overlays its nearest positioned parent. Dynamic sizing adds a measured snap point based on `BottomSheetView` or a `BottomSheet` scrollable. Set `enableDynamicSizing={false}` to keep snap point indices fixed.
 
 ```tsx
-import BottomSheet, { BottomSheetScrollView } from 'react-native-headless-ui/bottom-sheet'
+import BottomSheet, { BottomSheetScrollView } from '@madreir/react-native-headless-ui/bottom-sheet'
 
 <BottomSheet
   ref={sheet}
@@ -258,10 +262,10 @@ This implementation covers the documented subset of Gorhom-style props and metho
 
 ## Liquid Glass Tab Bar
 
-Install the separate `react-native-headless-ui-liquid-glass` package. It requires the React Native New Architecture on iOS. Build with Xcode 26 or later for Liquid Glass on iOS 26. The package gives older iOS versions the system tab bar available on those versions.
+Install the separate `@madreir/react-native-headless-ui-liquid-glass` package. It requires the React Native New Architecture on iOS. Build with Xcode 26 or later for Liquid Glass on iOS 26. The package gives older iOS versions the system tab bar available on those versions.
 
 ```tsx
-import { LiquidGlassTabBar } from 'react-native-headless-ui-liquid-glass'
+import { LiquidGlassTabBar } from '@madreir/react-native-headless-ui-liquid-glass'
 
 <LiquidGlassTabBar
   tabs={[

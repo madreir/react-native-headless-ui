@@ -56,8 +56,8 @@ export function setup(entries, requested) {
     imports.set(entry.path, parts)
   })
   const steps = [
-    'Use React Native on iOS or Android. Build the core tarball in the checkout with npm ci and npm pack.',
-    'Install the resulting ' + name + '-' + registry.version + '.tgz from your app. Use the exact subpath for each feature.',
+    'npm install ' + name,
+    'Use React Native on iOS or Android. Import each feature from its exact package subpath.',
     'Supply styles, icons, localized text and safe area insets in your app.',
   ]
   if (peers.includes('react-native-reanimated')) {

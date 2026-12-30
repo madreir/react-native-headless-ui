@@ -1,4 +1,4 @@
-import { AnimatedParts } from 'react-native-headless-ui/reanimated'
+import { AnimatedParts } from '@madreir/react-native-headless-ui/reanimated'
 import { render } from '@testing-library/react-native'
 import * as recipes from '../../examples/recipes'
 

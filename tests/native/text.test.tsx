@@ -1,7 +1,7 @@
 import { Platform, Text } from 'react-native'
 import { fireEvent, render, screen } from '@testing-library/react-native'
-import { formatMaskedValue, MaskedInput } from 'react-native-headless-ui/masked-input'
-import { TextArea } from 'react-native-headless-ui/text-area'
+import { formatMaskedValue, MaskedInput } from '@madreir/react-native-headless-ui/masked-input'
+import { TextArea } from '@madreir/react-native-headless-ui/text-area'
 
 test('mask binds raw data to the owner, formatted data to native listeners and completes once per edit', async () => {
   const value = jest.fn()

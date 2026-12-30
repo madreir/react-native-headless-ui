@@ -1,13 +1,21 @@
-# react-native-headless-ui-liquid-glass
+# @madreir/react-native-headless-ui-liquid-glass
 
-[Documentation](https://madreir.github.io/react-native-headless-ui/) · [Release archives](https://github.com/madreir/react-native-headless-ui/releases/tag/v2.0.0-rc.1)
+[Documentation](https://madreir.github.io/react-native-headless-ui/) · [npm](https://www.npmjs.com/package/@madreir/react-native-headless-ui-liquid-glass)
 
 An optional Fabric component that hosts `UITabBarController`. Requires React Native 0.82 or later. Build with Xcode 26 or later to get the system Liquid Glass appearance on iOS 26 and an ordinary system tab bar on older iOS versions. Expo apps use a development build.
 
-Install the release archive with `npm install ./react-native-headless-ui-liquid-glass-2.0.0-rc.1.tgz` or pin `react-native-headless-ui-liquid-glass@2.0.0-rc.1` for a registry installation. Rebuild the native app after installation.
+## Installation
+
+```sh
+npm install @madreir/react-native-headless-ui-liquid-glass
+```
+
+Rebuild the native app after installation.
+
+## Usage
 
 ```tsx
-import { LiquidGlassTabBar } from 'react-native-headless-ui-liquid-glass'
+import { LiquidGlassTabBar } from '@madreir/react-native-headless-ui-liquid-glass'
 
 <LiquidGlassTabBar
   tabs={[

@@ -95,11 +95,11 @@ test('English and Russian task queries find the intended entry first over stdio'
 })
 
 test('entry lookup accepts a part name, a subpath and a full import', async () => {
-  for (const name of ['DialogClose', 'dialog', 'react-native-headless-ui/dialog']) {
+  for (const name of ['DialogClose', 'dialog', '@madreir/react-native-headless-ui/dialog']) {
     const entry = await run('get_component', { name })
     assert.ok(entry.exports.includes('DialogContent'))
     assert.match(entry.types, /interface DialogProps/)
-    assert.match(entry.example, /from 'react-native-headless-ui\/dialog'/)
+    assert.match(entry.example, /from '@madreir\/react-native-headless-ui\/dialog'/)
   }
   assert.ok((await run('get_component', { name: 'BottomSheet' })).relatedTypes['internal/sheet'])
 })
@@ -168,6 +168,8 @@ test('every named export is the first search result and resolves to its owner ov
 test('setup resolves optional dependencies once across several features', async () => {
   const simple = await run('get_setup', { names: ['checkbox', 'tags-input'] })
   assert.deepEqual(Object.keys(simple.peers), ['react', 'react-native'])
+  assert.equal(simple.steps[0], 'npm install @madreir/react-native-headless-ui')
+  assert.doesNotMatch(simple.steps.join(' '), /\.tgz|npm (ci|pack)\b/)
   const gesture = await run('get_setup', { names: ['slider', 'Slider', 'reorderable-list'] })
   assert.equal(gesture.imports.length, 2)
   assert.equal(Object.keys(gesture.peers).length, 5)
@@ -176,14 +178,17 @@ test('setup resolves optional dependencies once across several features', async 
 
 test('runtime import validation catches invented subpaths and suggests the correct owner', async () => {
   const { valid, results } = await run('validate_imports', { imports: [
-    { path: 'react-native-headless-ui/tabs', symbols: ['Tabs', 'TabPanel'] },
-    { path: 'react-native-headless-ui', symbols: ['Calendar'] },
-    { path: 'react-native-headless-ui/accordion', symbols: ['TabPanel', 'Missing'] },
+    { path: '@madreir/react-native-headless-ui/tabs', symbols: ['Tabs', 'TabPanel'] },
+    { path: '@madreir/react-native-headless-ui', symbols: ['Calendar'] },
+    { path: '@madreir/react-native-headless-ui/accordion', symbols: ['TabPanel', 'Missing'] },
+    { path: 'react-native-headless-ui/tabs', symbols: ['Tabs'] },
   ] })
   assert.equal(valid, false)
   assert.equal(results[0].valid, true)
-  assert.deepEqual(results[1].suggestions, ['react-native-headless-ui/calendar'])
+  assert.deepEqual(results[1].suggestions, ['@madreir/react-native-headless-ui/calendar'])
   assert.deepEqual(results[2].unknown, ['TabPanel', 'Missing'])
+  assert.equal(results[3].valid, false)
+  assert.deepEqual(results[3].suggestions, ['@madreir/react-native-headless-ui/tabs'])
 })
 
 test('invalid requests are rejected and a fresh request still works', async () => {
@@ -252,8 +257,8 @@ for (const protocolVersion of ['2024-11-05', '2025-03-26', '2025-06-18', '2025-1
 
 test('setup preserves requested component parts and named types without duplicate imports', async () => {
   const request = await run('get_setup', { names: ['dialog', 'DialogClose', 'DialogProps', 'Dialog'] })
-  assert.deepEqual(request.imports, ["import { Dialog, DialogClose, type DialogProps } from 'react-native-headless-ui/dialog'"])
-  const match = await run('search_components', { query: 'react-native-headless-ui/reanimated/motion' })
+  assert.deepEqual(request.imports, ["import { Dialog, DialogClose, type DialogProps } from '@madreir/react-native-headless-ui/dialog'"])
+  const match = await run('search_components', { query: '@madreir/react-native-headless-ui/reanimated/motion' })
   assert.equal(match.items[0].id, 'reanimated/motion')
 })
 
@@ -271,7 +276,7 @@ test('the registry distinguishes declarations from runtime exports and follows t
   assert.equal(check.results[0].valid, true)
   assert.deepEqual(check.results[1].unknown, ['MenuProps'])
   assert.deepEqual(check.results[2].unknownTypes, ['DialogProps'])
-  assert.deepEqual(check.results[2].suggestions, ['react-native-headless-ui/dialog'])
+  assert.deepEqual(check.results[2].suggestions, ['@madreir/react-native-headless-ui/dialog'])
   assert.equal((await call('validate_imports', { imports: [{ path: menu.path }] })).isError, true)
 })
 

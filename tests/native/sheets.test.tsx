@@ -1,11 +1,11 @@
 import { createRef } from 'react'
 import { Text } from 'react-native'
 import { act, fireEvent, render, screen } from '@testing-library/react-native'
-import { ActionSheet } from 'react-native-headless-ui/action-sheet'
+import { ActionSheet } from '@madreir/react-native-headless-ui/action-sheet'
 import {
   BottomSheetModal, BottomSheetModalProvider, BottomSheetView, useBottomSheetModal,
   type BottomSheetModalMethods,
-} from 'react-native-headless-ui/bottom-sheet'
+} from '@madreir/react-native-headless-ui/bottom-sheet'
 
 jest.mock('react-native-worklets', () => require('react-native-worklets/src/mock'))
 jest.mock('react-native-reanimated', () => require('react-native-reanimated/mock'))

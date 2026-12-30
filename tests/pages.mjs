@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
-import { base, guides, registry, repository, slug } from '../docs/guide/catalog.mjs'
+import { base, guides, registry, slug } from '../docs/guide/catalog.mjs'
 
 const root = new URL('../docs/guide/dist/', import.meta.url)
 const host = 'https://madreir.github.io'
@@ -10,7 +10,7 @@ const paths = [...guides.map(([id]) => id), ...registry.items.map(({ id }) => sl
 const seen = new Set()
 const ids = new Map()
 const sections = new Map()
-const downloads = new Map([['', ''], ['mcp', '-mcp'], ['migration', '-liquid-glass']])
+const packages = new Map([['', ''], ['mcp', '-mcp'], ['migration', '-liquid-glass']])
 const problems = new Set()
 const links = []
 for (const language of ['en', 'ru', 'de']) {
@@ -32,10 +32,13 @@ for (const language of ['en', 'ru', 'de']) {
         assert.equal(labels[key.replace('pagefind.', '')], label, key + ' on ' + path)
       }
     }
-    if (downloads.has(id)) {
-      const archive = 'react-native-headless-ui' + downloads.get(id) + '-' + registry.version + '.tgz'
-      const command = 'npm install ' + repository + '/releases/download/v' + registry.version + '/' + archive
-      assert.ok(source.replace(/<[^>]+>/g, '').includes(command), 'GitHub install command on ' + path)
+    const visible = source.replace(/<[^>]+>/g, '')
+    assert.doesNotMatch(visible, /\.tgz|npm (ci|pack)\b|\/releases\/download\/|\d+\.\d+\.\d+-rc\.|from ['"]react-native-headless-ui/, path)
+    if (packages.has(id)) {
+      const name = registry.name + packages.get(id)
+      assert.ok(visible.includes('npm install ' + name), 'npm install command on ' + path)
+      assert.ok(source.includes('https://www.npmjs.com/package/' + name), 'npm link on ' + path)
+      if (id === 'mcp') assert.ok(visible.includes(name + '@' + registry.version), 'npx version on ' + path)
     }
     const translated = Array.from(source.matchAll(/<h2 id="(?!starlight__)([^"]+)">([\s\S]*?)<\/h2>/g), match =>
       [match[1], ...Array.from(match[2].matchAll(/class="section-alias" id="([^"]+)"/g), alias => alias[1])].sort())

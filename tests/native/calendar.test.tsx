@@ -1,9 +1,9 @@
 import { fireEvent, render, screen } from '@testing-library/react-native'
-import { Calendar } from 'react-native-headless-ui/calendar'
-import { DatePicker } from 'react-native-headless-ui/date-picker'
-import { DateRangePicker } from 'react-native-headless-ui/date-range-picker'
-import { TimePicker } from 'react-native-headless-ui/time-picker'
-import { WheelPicker } from 'react-native-headless-ui/wheel-picker'
+import { Calendar } from '@madreir/react-native-headless-ui/calendar'
+import { DatePicker } from '@madreir/react-native-headless-ui/date-picker'
+import { DateRangePicker } from '@madreir/react-native-headless-ui/date-range-picker'
+import { TimePicker } from '@madreir/react-native-headless-ui/time-picker'
+import { WheelPicker } from '@madreir/react-native-headless-ui/wheel-picker'
 
 const dates = {
   testID: 'month', defaultMonth: '2024-02', min: '2024-02-04', max: '2024-03-13', locale: 'en-US',

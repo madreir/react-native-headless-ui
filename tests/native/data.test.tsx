@@ -1,11 +1,11 @@
 import { Text } from 'react-native'
 import { act, fireEvent, render, screen } from '@testing-library/react-native'
-import { DataTable } from 'react-native-headless-ui/data-table'
-import { Pagination } from 'react-native-headless-ui/pagination'
-import { Breadcrumb } from 'react-native-headless-ui/breadcrumb'
-import { Tree } from 'react-native-headless-ui/tree'
-import { Stepper } from 'react-native-headless-ui/stepper'
-import { Pressable } from 'react-native-headless-ui/pressable'
+import { DataTable } from '@madreir/react-native-headless-ui/data-table'
+import { Pagination } from '@madreir/react-native-headless-ui/pagination'
+import { Breadcrumb } from '@madreir/react-native-headless-ui/breadcrumb'
+import { Tree } from '@madreir/react-native-headless-ui/tree'
+import { Stepper } from '@madreir/react-native-headless-ui/stepper'
+import { Pressable } from '@madreir/react-native-headless-ui/pressable'
 
 test('table cycles three sort states and selection follows a row id across reordering', async () => {
   const change = jest.fn()

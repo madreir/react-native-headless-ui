@@ -43,7 +43,7 @@ Open Drawer, Collapse or Data Table from the catalog to try these states. Swipe 
 Use Node 22.13 or a later 22.x release. Install Xcode and CocoaPods for iOS or the Android SDK and a compatible JDK for Android. Start a simulator or emulator and run the matching command.
 
 ```sh
-npm ci
+npm install
 npm run demo:ios
 # or
 npm run demo:android

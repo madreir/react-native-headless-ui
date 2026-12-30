@@ -4,12 +4,12 @@ import { motionExamples } from './motion.mjs'
 const ratingPart = readFileSync(new URL('../src/rating-part.tsx', import.meta.url), 'utf8')
 
 export function buildGuide(id, ctx) {
-  const { t, code, fence, link, url, guideLink, component, ref, sourceAt, release, base, registry } = ctx
+  const { t, code, fence, link, url, guideLink, component, ref, sourceAt, base, registry } = ctx
   const heading = (...text) => '## ' + t(...text)
   const version = registry.version
-  const pkg = 'react-native-headless-ui'
-  const installFromGitHub = (suffix = '') => fence('sh',
-    'npm install ' + release.replace('/releases/tag/', '/releases/download/') + '/' + pkg + suffix + '-' + version + '.tgz')
+  const pkg = registry.name
+  const install = (suffix = '') => fence('sh', 'npm install ' + pkg + suffix)
+  const npm = (suffix = '') => link('npm', 'https://www.npmjs.com/package/' + pkg + suffix)
   const demo = link(t('Run the mobile app', 'Запустить мобильное демо', 'Mobile App starten'), sourceAt + 'example/README.md')
   const example = (key) => fence('tsx', ref(key).example)
   const learn = (...ids) => ids.map(guideLink).join(' · ')
@@ -23,13 +23,13 @@ export function buildGuide(id, ctx) {
     return { description, content: [
       "import { CardGrid, LinkCard } from '@astrojs/starlight/components'",
       description,
-      heading('Install the release candidate', 'Установка релиз-кандидата', 'Release Candidate installieren'),
-      t('Use **React 19 and React Native 0.79+**. Run this command in your app directory to install the core package from ',
-        'Нужны **React 19 и React Native 0.79+**. Выполните команду в каталоге приложения, чтобы установить ядро из ',
-        'Verwende **React 19 und React Native ab 0.79**. Installiere das Hauptpaket im App-Verzeichnis direkt von ') + link('GitHub Releases', release) + '.',
-      installFromGitHub(),
-      t('After this version appears in the npm registry, you can install it by exact version. An unversioned install may resolve to v1.', 'После появления кандидата в npm его можно установить по точной версии. Без указания версии npm может установить v1.', 'Sobald diese Version im npm-Register vorliegt, kannst du sie mit der genauen Versionsnummer installieren. Ohne Versionsangabe kann npm v1 installieren.'),
-      fence('sh', 'npm install ' + pkg + '@' + version),
+      heading('Installation', 'Установка', 'Installation'),
+      t('Use **React 19 and React Native 0.79+**. In the app directory, install the core package from ',
+        'Нужны **React 19 и React Native 0.79+**. В каталоге приложения установите основной пакет из ',
+        'Verwende **React 19 und React Native ab 0.79**. Installiere das Hauptpaket im App-Verzeichnis von ') + npm() + '.',
+      install(),
+      t('Already using v1? See ', 'Используете v1? Откройте раздел «', 'Du verwendest v1? Siehe ') +
+        guideLink('migration') + t('.', '».', '.'),
       heading('Add a switch', 'Первый переключатель', 'Erster Schalter'),
       t('Import one subpath per feature. The app owns the value and accepts each change with ', 'Импортируйте каждый модуль по отдельному пути. Приложение хранит значение и принимает изменение через ', 'Importiere jede Funktion über ihren eigenen Pfad. Die App verwaltet den Wert und bestätigt Änderungen über ') + code('onCheckedChange') + '.',
       example('switch'),
@@ -89,7 +89,7 @@ export function buildGuide(id, ctx) {
     t('Keep the component mounted while visible changes. For custom motion respect the system’s reduced motion setting. Use the Reanimated variants for these effects.',
       'Сохраняйте компонент в дереве при смене visible. В своей анимации учитывайте системное сокращение движения. Для готовых эффектов доступны варианты на Reanimated.',
       'Lass die Komponente bei einer Änderung von visible montiert. Berücksichtige bei eigenen Animationen die Systemeinstellung für reduzierte Bewegung. Für diese Effekte gibt es Reanimated-Varianten.'),
-    component('reanimated/motion', 'react-native-headless-ui/reanimated/motion'),
+    component('reanimated/motion', pkg + '/reanimated/motion'),
     ...motionExamples(ctx),
     heading('Gesture progress', 'Прогресс жеста', 'Fortschritt einer Geste'),
     example('reanimated/drawer'),
@@ -123,21 +123,21 @@ export function buildGuide(id, ctx) {
       'Сервер MCP работает по stdio со встроенным каталогом. Нужен Node.js 22.13+. Доступ к каталогу приложения не требуется.',
       'Der MCP-Server nutzt einen eingebetteten Katalog über stdio. Er benötigt Node.js ab 22.13 und keinen Zugriff auf das App-Verzeichnis.'),
     heading('Connect an editor', 'Подключение редактора', 'Editor verbinden'),
-    t('Install the server in a separate directory. Match the library version.',
-      'Установите сервер в отдельном каталоге. Версия должна совпадать с версией библиотеки.',
-      'Installiere den Server in einem eigenen Verzeichnis. Verwende dieselbe Version wie die Bibliothek.'),
-    installFromGitHub('-mcp'),
+    t('Add this configuration to your editor. The first run downloads the matching server version from ',
+      'Добавьте конфигурацию в редактор. При первом запуске npx загрузит нужную версию сервера из ',
+      'Füge diese Konfiguration im Editor ein. Beim ersten Start lädt npx die passende Serverversion von ') + npm('-mcp') + '.',
+    fence('json', JSON.stringify({ mcpServers: { 'headless-ui': { command: 'npx', args: ['-y', pkg + '-mcp@' + version] } } }, null, 2)),
+    t('For a local installation, run this command in a separate tools directory.',
+      'Для локальной установки выполните команду в отдельном каталоге для инструментов.',
+      'Für eine lokale Installation führe diesen Befehl in einem separaten Werkzeugverzeichnis aus.'),
+    install('-mcp'),
     t('Set the editor’s server command to the absolute path of ', 'В команде запуска сервера укажите абсолютный путь к ', 'Setze den Serverbefehl im Editor auf den absoluten Pfad zu ') +
       code('node_modules/.bin/headless-ui-mcp') + '.',
-    t('Once the package is on npm, clients that support JSON can also use this configuration.',
-      'Когда пакет появится в npm, для клиентов с поддержкой JSON подойдёт и такая конфигурация.',
-      'Sobald das Paket auf npm verfügbar ist, können Clients mit JSON-Unterstützung auch diese Konfiguration verwenden.'),
-    fence('json', JSON.stringify({mcpServers:{'headless-ui':{command:'npx',args:['-y',pkg + '-mcp@' + version]}}}, null, 2)),
     heading('Find a recipe', 'Поиск примера', 'Beispiel suchen'),
-    t('Run the following commands in the repository checkout. The client prints a complete TSX file for a native switch.',
-      'Выполните команды в клоне репозитория. Клиент выведет готовый TSX для переключателя с собственной разметкой.',
-      'Führe die Befehle im geklonten Repository aus. Der Client gibt eine vollständige TSX-Datei für einen eigenen Schalter aus.'),
-    fence('sh', 'npm ci\nnpm run build\nnode examples/recipe.mjs useSwitch'),
+    t('Call get_component with these arguments to get a complete TSX example of a switch using your own native views.',
+      'Передайте эти параметры в get_component, чтобы получить пример TSX для переключателя с собственной разметкой.',
+      'Rufe get_component mit diesen Parametern auf, um ein vollständiges TSX-Beispiel für einen Schalter mit eigenen Ansichten zu erhalten.'),
+    fence('json', JSON.stringify({ name: 'useSwitch' }, null, 2)),
     heading('Check imports', 'Проверка импортов', 'Importe prüfen'),
     t('Pass the following object to validate_imports. It checks named symbols and types against the registry. Use get_component for declarations and get_setup for dependencies.',
       'Передайте объект в validate_imports. Инструмент сверит имена экспортов и типы с реестром. get_component вернёт объявления, а get_setup подскажет зависимости.',
@@ -145,15 +145,19 @@ export function buildGuide(id, ctx) {
     fence('json', JSON.stringify({imports:[{path:ref('switch').path,symbols:['Switch','useSwitch'],types:['SwitchProps']}]}, null, 2)),
     [link('MCP README', sourceAt + 'packages/mcp/README.md'),link('llms.txt', base + '/llms.txt'),link('Markdown', base + '/components.md')].join(' · '))
   if (id === 'migration') return page(
-    t('Version 2 changes the public import contract. Migrate one screen at a time and pin the release candidate while testing.',
-      'В версии 2 изменились публичные импорты. Переносите экраны по одному и зафиксируйте версию кандидата на время проверки.',
-      'Version 2 ändert die öffentlichen Importe. Stelle jeweils eine Ansicht um und fixiere beim Testen die Version des Release Candidate.'),
+    t('Version 2 uses the @madreir scope. Install it alongside v1 and migrate one screen at a time.',
+      'Версия 2 выходит под именем @madreir. Установите её рядом с v1 и переносите экраны по одному.',
+      'Version 2 verwendet den Geltungsbereich @madreir. Installiere sie neben v1 und stelle jeweils eine Ansicht um.'),
     heading('Check existing imports', 'Проверка импортов', 'Bisherige Importe prüfen'),
-    fence('sh', 'npm ls react-native react react-native-headless-ui'),
+    install(),
     t('Find imports that refer to the package root. Locate each component in the index and use its exact named export. Check its props in the declaration before reusing v1 code.',
       'Найдите импорты из корня пакета. Для каждого элемента выберите путь и именованный экспорт в справочнике. Перед переносом кода v1 сверьте свойства с объявлением TypeScript.',
       'Suche Importe vom Paketstamm. Wähle im Verzeichnis für jede Komponente Pfad und benannten Export. Vergleiche die Eigenschaften vor dem Übernehmen von v1-Code mit der Typdeklaration.'),
-    fence('ts', "import { Switch } from 'react-native-headless-ui/switch'\nimport { Parts } from 'react-native-headless-ui/parts'"),
+    fence('ts', "import { Switch } from '" + pkg + "/switch'\nimport { Parts } from '" + pkg + "/parts'"),
+    t('After replacing all v1 imports and testing the app, remove the old dependency.',
+      'Когда замените все импорты v1 и проверите приложение, удалите старую зависимость.',
+      'Entferne die alte Abhängigkeit, sobald du alle v1-Importe ersetzt und die App getestet hast.'),
+    fence('sh', 'npm uninstall react-native-headless-ui'),
     learn('', 'components'),
     heading('Verify state and layout', 'Состояние и разметка', 'Zustand und Layout prüfen'),
     t('Pair each controlled value with its change handler. For local state use its default prop. Move colors, type and icons to your app. Verify that disabled and rejected changes leave the previous value visible.',
@@ -163,8 +167,8 @@ export function buildGuide(id, ctx) {
     t('Install the gesture dependencies only for the paths that use them. Liquid Glass is a separate Fabric package for React Native 0.82+. UIKit owns the iOS transition. A shared animatedIndex exposes the selected tab.',
       'Подключайте зависимости жестов для тех путей, где они нужны. Liquid Glass поставляется отдельным пакетом Fabric для React Native 0.82+. Переход на iOS рисует UIKit. Индекс выбранной вкладки доступен через animatedIndex.',
       'Installiere Gestenpakete nur für die betroffenen Pfade. Liquid Glass ist ein separates Fabric-Paket für React Native ab 0.82. UIKit steuert den iOS-Übergang. animatedIndex liefert den ausgewählten Reiter.'),
-    installFromGitHub('-liquid-glass'),
+    install('-liquid-glass'),
     t('Rebuild the native app after adding Liquid Glass.', 'После установки Liquid Glass пересоберите нативное приложение.', 'Erstelle die native App nach der Installation von Liquid Glass neu.'),
-    [link('Liquid Glass', sourceAt + 'packages/liquid-glass/README.md'), learn('motion','accessibility','mcp')].join(' · '))
+    [npm('-liquid-glass'), link('Liquid Glass', sourceAt + 'packages/liquid-glass/README.md'), learn('motion','accessibility','mcp')].join(' · '))
   throw new Error('Unknown guide ' + id)
 }

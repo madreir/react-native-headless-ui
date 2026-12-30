@@ -1,7 +1,7 @@
 import { Text } from 'react-native'
 import { fireEvent, render, screen } from '@testing-library/react-native'
-import { ColorPicker } from 'react-native-headless-ui/color-picker'
-import { Pressable } from 'react-native-headless-ui/pressable'
+import { ColorPicker } from '@madreir/react-native-headless-ui/color-picker'
+import { Pressable } from '@madreir/react-native-headless-ui/pressable'
 
 test('gray colors remember the chosen hue until saturation returns', async () => {
   const change = jest.fn()
