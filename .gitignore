@@ -6,3 +6,13 @@ dist/
 /example/.expo/
 /example/ios/
 /example/android/
+
+# Derived from the typed examples by npm run build
+/packages/mcp/registry.json
+/packages/mcp/src/search.generated.mjs
+/example/src/recipes.generated.json
+
+/docs/guide/.astro/
+/docs/guide/src/content/docs/
+/docs/guide/node_modules/
+/releases/*/SHA256SUMS

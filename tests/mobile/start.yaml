@@ -1,0 +1,9 @@
+appId: dev.headlessui.demo
+---
+- launchApp:
+    permissions: {}
+# SpringBoard can still be animating the previous app out when XCTest reports a launch.
+- waitForAnimationToEnd:
+    timeout: 4000
+- assertVisible:
+    id: catalog-search

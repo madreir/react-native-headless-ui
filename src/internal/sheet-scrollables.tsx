@@ -7,6 +7,9 @@ import Animated, { useAnimatedScrollHandler, useSharedValue } from 'react-native
 import type { AnimatedProps } from 'react-native-reanimated'
 import { runOnJS } from 'react-native-worklets'
 import { SheetContext } from './sheet-context.js'
+import { createPart } from './parts.js'
+
+const ViewPart = createPart('BottomSheet.view', 'View', View)
 
 const AnimatedFlatList = Animated.createAnimatedComponent(FlatList) as unknown as
   <Item>(props: AnimatedProps<FlatListProps<Item>> & { ref?: Ref<FlatList<Item>> }) => ReactNode
@@ -48,7 +51,7 @@ function useScrollable({ onScroll, onContentSizeChange, scrollEnabled }: ScrollV
 export function BottomSheetView({ onLayout, ...props }: ViewProps) {
   const sheet = useContext(SheetContext)
   return (
-    <View {...props} onLayout={(event) => {
+    <ViewPart {...props} onLayout={(event) => {
       sheet?.setContentHeight(event.nativeEvent.layout.height)
       onLayout?.(event)
     }} />
@@ -82,4 +85,5 @@ export function BottomSheetSectionList<Item, Section>(props: SectionListProps<It
   )
 }
 
-export { TextInput as BottomSheetTextInput }
+export const BottomSheetTextInput: React.ComponentType<React.ComponentProps<typeof TextInput>> =
+  createPart('BottomSheet.input', 'TextInput', TextInput)

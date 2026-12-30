@@ -1,0 +1,22 @@
+appId: dev.headlessui.demo
+---
+- runFlow: ../start.yaml
+- runFlow:
+    file: ../open.yaml
+    env:
+      ID: zoom-view
+- assertVisible: 'Reset zoom, 100%'
+- doubleTapOn:
+    id: zoom
+- assertVisible: 'Reset zoom, 200%'
+- swipe:
+    from:
+      id: zoom
+    direction: RIGHT
+    duration: 540
+- assertVisible: 'Reset zoom, 200%'
+- tapOn: Zoom in
+- assertVisible: 'Reset zoom, 250%'
+- tapOn: Zoom out
+- tapOn: 'Reset zoom, 200%'
+- assertVisible: 'Reset zoom, 100%'

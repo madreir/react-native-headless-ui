@@ -1,8 +1,9 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { Gesture } from 'react-native-gesture-handler'
 import {
   cancelAnimation, ReduceMotion, useAnimatedStyle, useSharedValue, withSpring,
 } from 'react-native-reanimated'
+import type { SharedValue } from 'react-native-reanimated'
 import { runOnJS } from 'react-native-worklets'
 import { clamp, nearestPoint } from './internal/geometry.js'
 
@@ -14,21 +15,42 @@ export interface DragToSnapOptions {
   onSnap?: (position: number) => void
 }
 
+type DragStyle = {
+  transform: { translateX: number }[] | { translateY: number }[]
+}
+
+// Bind to the installed peer's public API. The inferred declaration would
+// name internal gesture and style types that changed between 4.x releases.
+export interface DragToSnapResult {
+  gesture: ReturnType<typeof Gesture.Pan>
+  animatedStyle: ReturnType<typeof useAnimatedStyle<DragStyle>>
+  position: SharedValue<number>
+  snapTo: (next: number, animated?: boolean) => void
+}
+
 export function useDragToSnap({
   points, axis = 'x', initialPoint = points[0] ?? 0, disabled = false, onSnap,
-}: DragToSnapOptions) {
+}: DragToSnapOptions): DragToSnapResult {
   const stops = [...new Set(points.filter(Number.isFinite))].sort((a, b) => a - b)
   const first = stops[0] ?? 0
   const last = stops.at(-1) ?? 0
-  const position = useSharedValue(nearestPoint(stops, initialPoint))
-  const start = useSharedValue(initialPoint)
+  const initial = nearestPoint(stops, Number.isFinite(initialPoint) ? initialPoint : first)
+  const position = useSharedValue(initial)
+  const start = useSharedValue(initial)
+  const previous = useRef(stops)
   const horizontal = axis === 'x'
 
   useEffect(() => {
-    if (disabled) cancelAnimation(position)
-  }, [disabled, position])
+    const changed = previous.current.length !== stops.length || stops.some((point, i) => point !== previous.current[i])
+    previous.current = stops
+    if (disabled || changed) {
+      cancelAnimation(position)
+      position.set(stops.length ? nearestPoint(stops, position.get()) : 0)
+    }
+  }, [disabled, position, stops])
 
   const snapTo = (next: number, animated = true) => {
+    if (!stops.length || !Number.isFinite(next)) return
     const target = nearestPoint(stops, next)
     position.set(animated ? withSpring(target, { overshootClamping: true, reduceMotion: ReduceMotion.System }) : target)
     onSnap?.(target)
@@ -39,7 +61,7 @@ export function useDragToSnap({
     position.set(withSpring(target, { velocity, overshootClamping: true, reduceMotion: ReduceMotion.System }))
     if (onSnap) runOnJS(onSnap)(target)
   }
-  const gesture = Gesture.Pan().enabled(!disabled && stops.length > 0)
+  const gesture = Gesture.Pan().enabled(!disabled && stops.length > 1)
     .onStart(() => {
       'worklet'
       cancelAnimation(position)
@@ -54,7 +76,7 @@ export function useDragToSnap({
       settle(success ? (horizontal ? event.velocityX : event.velocityY) : 0)
     })
 
-  const animatedStyle = useAnimatedStyle(() => {
+  const animatedStyle = useAnimatedStyle<DragStyle>(() => {
     'worklet'
     return { transform: horizontal ? [{ translateX: position.get() }] : [{ translateY: position.get() }] }
   })

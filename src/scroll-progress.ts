@@ -1,9 +1,15 @@
 import { useMemo, useRef, useState } from 'react'
 import { Animated } from 'react-native'
-import type { LayoutChangeEvent } from 'react-native'
+import type { LayoutChangeEvent, ScrollViewProps } from 'react-native'
 import { useNativeDriver } from './internal/motion.js'
 
-export function useScrollProgress(horizontal = false) {
+export interface ScrollProgressResult {
+  offset: Animated.Value
+  progress: Animated.AnimatedInterpolation<number>
+  scrollProps: Required<Pick<ScrollViewProps, 'onScroll' | 'scrollEventThrottle' | 'onLayout' | 'onContentSizeChange'>>
+}
+
+export function useScrollProgress(horizontal = false): ScrollProgressResult {
   const offset = useRef(new Animated.Value(0)).current
   const [extent, setExtent] = useState(0)
   const [viewport, setViewport] = useState(0)

@@ -1,123 +1,164 @@
-import { createContext, useCallback, useContext, useEffect, useId, useRef, useState } from 'react'
-import type { ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { Animated, Platform, View } from 'react-native'
-import type { LayoutRectangle, StyleProp, ViewProps, ViewStyle } from 'react-native'
-import { Pressable } from './pressable.js'
+import type { LayoutRectangle, ViewProps } from 'react-native'
+import { StatefulPressable } from './pressable.js'
 import type { PressableProps, PressState } from './pressable.js'
-import { useControllableState } from './internal/state.js'
+import { isDisabled, useControllableState } from './internal/state.js'
 import { useNativeDriver, useSystemReducedMotion } from './internal/motion.js'
+import { useAnimationState } from './internal/animation.js'
+import type { StateAnimation } from './internal/animation.js'
+import { createPart } from './internal/parts.js'
 
-const TabsContext = createContext<{
-  value: string
-  select: (value: string) => void
-  id: string
-  segmented: boolean
-} | null>(null)
+const RootPart = createPart('Tabs.root', 'View', View)
+const ListPart = createPart('Tabs.list', 'View', View)
+const PanelPart = createPart('Tabs.panel', 'View', View)
+
+const TabsContext = createContext<ReturnType<typeof useTabs> | null>(null)
 const LayoutContext = createContext<{
-  layouts: Record<string, LayoutRectangle>
+  layouts: ReadonlyMap<string, LayoutRectangle>
   updateLayout: (value: string, layout?: LayoutRectangle) => void
 } | null>(null)
 
-function useTabs() {
+function useTabsContext() {
   const context = useContext(TabsContext)
   if (!context) throw new Error('Tab controls must be inside Tabs or SegmentedControl')
   return context
 }
 
-export interface TabsProps extends ViewProps {
+export interface TabsState {
+  value: string
+}
+
+export interface TabsOptions {
   value?: string
   defaultValue?: string
   onValueChange?: (value: string) => void
   variant?: 'tabs' | 'segmented'
 }
 
-export function Tabs({ value, defaultValue = '', onValueChange, variant = 'tabs', ...props }: TabsProps) {
+export interface TabsProps extends ViewProps, TabsOptions {
+  animation?: StateAnimation<TabsState>
+}
+
+export function useTabs({ value, defaultValue = '', onValueChange, variant = 'tabs' }: TabsOptions = {}) {
   const [selected, select] = useControllableState(value, defaultValue, onValueChange)
   const id = useId()
+  const segmented = variant === 'segmented'
+  const listProps = { accessibilityRole: segmented ? 'radiogroup' : 'tablist' } as const
+  const tabProps = (item: string, disabled = false) => {
+    const suffix = encodeURIComponent(item)
+    return {
+      ...(Platform.OS === 'web' && !segmented ? { 'aria-controls': id + '-panel-' + suffix } : {}),
+      nativeID: id + '-tab-' + suffix,
+      accessibilityRole: segmented ? 'radio' : 'tab',
+      accessibilityState: segmented ? { checked: selected === item } : { selected: selected === item },
+      disabled,
+      onPress: () => { if (!disabled) select(item) },
+    } as const
+  }
+  const panelProps = (item: string) => {
+    const suffix = encodeURIComponent(item)
+    const active = selected === item
+    return {
+      ...(Platform.OS === 'web' ? { role: 'tabpanel' as const, 'aria-labelledby': id + '-tab-' + suffix } : {}),
+      nativeID: id + '-panel-' + suffix,
+      accessibilityElementsHidden: !active,
+      importantForAccessibility: active ? 'auto' : 'no-hide-descendants',
+      style: active ? undefined : { display: 'none' as const },
+    } as const
+  }
+  return { value: selected, listProps, tabProps, panelProps }
+}
+
+export function Tabs({ value, defaultValue, onValueChange, variant, animation, ...props }: TabsProps) {
+  const tabs = useTabs({ value, defaultValue, onValueChange, variant })
+  useAnimationState(animation, { value: tabs.value })
+  const Root = animation?.hosts.View ?? View
   return (
-    <TabsContext.Provider value={{ value: selected, select, id, segmented: variant === 'segmented' }}>
-      <View {...props} />
+    <TabsContext.Provider value={tabs}>
+      <RootPart host={Root} {...props} />
     </TabsContext.Provider>
   )
 }
 
-export function TabList({ style, ...props }: ViewProps) {
-  const { segmented } = useTabs()
-  const [layouts, setLayouts] = useState<Record<string, LayoutRectangle>>({})
+export function TabList({ style, animation, ...props }: ViewProps & { animation?: StateAnimation<TabsState> }) {
+  const { listProps, value } = useTabsContext()
+  useAnimationState(animation, { value })
+  const Root = animation?.hosts.View ?? View
+  const [layouts, setLayouts] = useState(() => new Map<string, LayoutRectangle>())
   const updateLayout = useCallback((value: string, layout?: LayoutRectangle) => {
     setLayouts((current) => {
-      if (layout) return { ...current, [value]: layout }
-      if (!Object.hasOwn(current, value)) return current
-      const next = { ...current }
-      delete next[value]
+      if (current.get(value) === layout) return current
+      const next = new Map(current)
+      if (layout) next.set(value, layout)
+      else next.delete(value)
       return next
     })
   }, [])
 
   return (
     <LayoutContext.Provider value={{ layouts, updateLayout }}>
-      <View {...props} accessibilityRole={segmented ? 'radiogroup' : 'tablist'} style={[{ flexDirection: 'row' }, style]} />
+      <ListPart host={Root} {...props} {...listProps} style={[{ flexDirection: 'row' }, style]} />
     </LayoutContext.Provider>
   )
 }
 
 export type TabState = PressState & { selected: boolean }
-export interface TabProps extends Omit<PressableProps, 'children' | 'style'> {
+export interface TabProps extends PressableProps<TabState> {
   value: string
-  children?: ReactNode | ((state: TabState) => ReactNode)
-  style?: StyleProp<ViewStyle> | ((state: TabState) => StyleProp<ViewStyle>)
 }
 
-export function Tab({ value, children, style, onPress, onLayout, accessibilityState, ...props }: TabProps) {
-  const { value: active, select, id, segmented } = useTabs()
+export function Tab({ value, ...props }: TabProps) {
+  const { value: active, tabProps } = useTabsContext()
   const updateLayout = useContext(LayoutContext)?.updateLayout
+  const frame = useRef<LayoutRectangle | undefined>(undefined)
   const selected = value === active
-  const suffix = encodeURIComponent(value)
+  const button = tabProps(value, isDisabled(props))
 
-  useEffect(() => () => updateLayout?.(value), [updateLayout, value])
+  // Renaming a tab does not trigger onLayout when the native frame is unchanged.
+  useLayoutEffect(() => {
+    if (frame.current) updateLayout?.(value, frame.current)
+    return () => updateLayout?.(value)
+  }, [updateLayout, value])
 
   return (
-    <Pressable
-      {...props}
-      {...(Platform.OS === 'web' && !segmented ? { 'aria-controls': id + '-panel-' + suffix } : {})}
-      nativeID={id + '-tab-' + suffix}
-      accessibilityRole={segmented ? 'radio' : 'tab'}
-      accessibilityState={{ ...accessibilityState, ...(segmented ? { checked: selected } : { selected }) }}
-      onPress={(event) => { select(value); onPress?.(event) }}
-      onLayout={(event) => { updateLayout?.(value, event.nativeEvent.layout); onLayout?.(event) }}
-      style={(state) => typeof style === 'function' ? style({ ...state, selected }) : style}
-    >
-      {(state) => typeof children === 'function' ? children({ ...state, selected }) : children}
-    </Pressable>
-  )
-}
-
-export interface TabPanelProps extends ViewProps {
-  value: string
-  keepMounted?: boolean
-}
-
-export function TabPanel({ value, keepMounted = false, style, ...props }: TabPanelProps) {
-  const { value: active, id } = useTabs()
-  const selected = value === active
-  if (!selected && !keepMounted) return null
-  const suffix = encodeURIComponent(value)
-  const webProps = Platform.OS === 'web' ? { role: 'tabpanel' as const, 'aria-labelledby': id + '-tab-' + suffix } : {}
-  return (
-    <View
-      {...props}
-      {...webProps}
-      nativeID={id + '-panel-' + suffix}
-      style={[style, !selected && { display: 'none' }]}
-      accessibilityElementsHidden={!selected}
-      importantForAccessibility={selected ? 'auto' : 'no-hide-descendants'}
+    <StatefulPressable part="Tabs.tab"
+      {...props} {...button}
+      getState={(state) => ({ ...state, selected })}
+      accessibilityState={{ ...props.accessibilityState, ...button.accessibilityState }}
+      onPress={(event) => { button.onPress(); props.onPress?.(event) }}
+      onLayout={(event) => {
+        frame.current = event.nativeEvent.layout
+        updateLayout?.(value, frame.current)
+        props.onLayout?.(event)
+      }}
     />
   )
 }
 
+export interface TabPanelProps extends ViewProps {
+  animation?: StateAnimation<{ selected: boolean }>
+  value: string
+  keepMounted?: boolean
+}
+
+export function TabPanel({ value, keepMounted = false, style, animation, ...props }: TabPanelProps) {
+  const { value: active, panelProps } = useTabsContext()
+  const selected = value === active
+  useAnimationState(animation, { selected })
+  const Root = animation?.hosts.View ?? View
+  if (!selected && !keepMounted) return null
+  const panel = panelProps(value)
+  return <PanelPart host={Root} {...props} {...panel} style={[style, panel.style]} />
+}
+
+export function useTabIndicatorLayout() {
+  const { value } = useTabsContext()
+  return useContext(LayoutContext)?.layouts.get(value)
+}
+
 export function TabIndicator({ style, ...props }: Animated.AnimatedProps<ViewProps>) {
-  const { value } = useTabs()
-  const layout = useContext(LayoutContext)?.layouts[value]
+  const layout = useTabIndicatorLayout()
   const x = useRef(new Animated.Value(0)).current
   const width = useRef(new Animated.Value(0)).current
   const initialized = useRef(false)

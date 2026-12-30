@@ -1,0 +1,670 @@
+[
+  {
+    "id": "field",
+    "name": "Field",
+    "hook": "useField",
+    "group": "Inputs",
+    "kind": "component",
+    "summary": "Pair an input with a label, hint and validation error.",
+    "guide": "Pass native input props through inputProps, including a ref. Custom renderers receive the label and error props with their accessibility IDs. Forward these props to preserve the association.",
+    "keywords": "form validation input поле ошибка text label hint description required ввод подпись подсказка текст текстовое однострочное ввода single line"
+  },
+  {
+    "id": "form",
+    "name": "Form",
+    "hook": "useForm",
+    "group": "Inputs",
+    "kind": "component",
+    "summary": "Validate and submit a group of native fields.",
+    "guide": "Start with defaultValues. Bind text inputs with text(name) and other controls with setValue. validate returns field errors. validateOn controls when they appear. Return errors from onSubmit for rejected fields. Editing, resetting or leaving aborts pending submissions. useForm exposes the same state without a wrapper.",
+    "keywords": "validation submit error server async dirty reset touched форма поля ошибки отправка fields validate required отправить валидация ошибка проверка вход авторизация данные login registration"
+  },
+  {
+    "id": "text-area",
+    "name": "TextArea",
+    "group": "Inputs",
+    "kind": "component",
+    "summary": "Grow a multiline input with its content.",
+    "guide": "Set minHeight and maxHeight in logical pixels. The field scrolls once its content exceeds the limit. Set autoGrow to false for a fixed style. renderFooter receives the remaining native UTF-16 length, focus and size.",
+    "keywords": "textarea multiline count writing notes limit input многострочное поле текст заметки ввод длинный авторост комментарий несколько строк autogrow growing comment"
+  },
+  {
+    "id": "masked-input",
+    "name": "MaskedInput",
+    "group": "Inputs",
+    "kind": "component",
+    "summary": "Format a raw value as the user types or pastes.",
+    "guide": "Use # for a digit, A for an ASCII letter and * for either. Escape a token with a backslash. Pass unformatted data via value. onValueChange receives raw text, onChangeText receives the display string and onComplete runs after a complete edit.",
+    "keywords": "input mask phone number formatting raw text date code paste маска телефон ввод формат formatted credit card карта номер телефона разделители"
+  },
+  {
+    "id": "search-field",
+    "name": "SearchField",
+    "group": "Inputs",
+    "kind": "component",
+    "summary": "Filter as you type or wait for a pause.",
+    "guide": "Use onValueChange for immediate filtering. onSearch debounces edits, flushes on submit and clears immediately. Supply a leading icon or replace the clear button content.",
+    "keywords": "find debounce поиск фильтр searchbox clear query строка поиска очистка clearable отложенный очистить запрос"
+  },
+  {
+    "id": "password-field",
+    "name": "PasswordField",
+    "group": "Inputs",
+    "kind": "component",
+    "summary": "Reveal and mask a password in one native field.",
+    "guide": "The visibility toggle leaves text ownership with TextInput. Blur and backgrounding request masking. If controlling visible, accept onVisibleChange to apply the request.",
+    "keywords": "login reveal secure пароль visibility hide show mask скрыть показать видимость скрытие ввод логин секретный безопасный press toggle"
+  },
+  {
+    "id": "otp-input",
+    "name": "OtpInput",
+    "group": "Inputs",
+    "kind": "component",
+    "summary": "Enter or paste a verification code into separate slots.",
+    "guide": "One TextInput handles autofill and paste. The default accepts digits. Use type=\"alphanumeric\" for uppercase letters too. Use secureTextEntry to mask the characters sent to renderSlot. length is bounded to 1–128.",
+    "keywords": "otp input one time code verification pin одноразовый код sms password смс подтверждение вход"
+  },
+  {
+    "id": "pin-pad",
+    "name": "PinPad",
+    "group": "Inputs",
+    "kind": "component",
+    "summary": "Collect a fixed-length PIN without opening the keyboard.",
+    "guide": "Values are strings, including leading zeroes. Reaching length fires onComplete and blocks extra digits. Delete and Clear remain available. Style keys and progress separately. The app owns validation and storage.",
+    "keywords": "keypad numeric пароль пин код pin code keyboard digits цифровая клавиатура ввод набор кнопок цифры pinpad"
+  },
+  {
+    "id": "number-field",
+    "name": "NumberField",
+    "group": "Inputs",
+    "kind": "component",
+    "summary": "Edit a number or step through a bounded range.",
+    "guide": "Drafts commit on blur or submit. The default parser accepts a point or comma decimal and no thousands separators. step affects the buttons. Override format and parse for your units.",
+    "keywords": "stepper amount quantity цена число количество number input numeric decimal currency plus minus цифровое дробное ввод сумма стоимость степпер числа"
+  },
+  {
+    "id": "tags-input",
+    "name": "TagsInput",
+    "group": "Inputs",
+    "kind": "component",
+    "summary": "Turn text and pasted lists into removable tags.",
+    "guide": "Enter commits the draft. Comma, semicolon and newline are separators by default. Override separators and validate. onReject distinguishes duplicate, invalid and limit. Backspace on an empty draft removes the final tag.",
+    "keywords": "chips tokens labels tags теги pills paste multiple метки ввод tag список чипы меток добавить удалить"
+  },
+  {
+    "id": "editable-text",
+    "name": "EditableText",
+    "group": "Inputs",
+    "kind": "component",
+    "summary": "Rename an item in place with validation and cancellation.",
+    "guide": "Tap a value to begin editing. A validation message keeps the draft open. Providing renderActions makes saving explicit by default. Override commitOnBlur if needed.",
+    "keywords": "inline edit rename редактирование title editable поле изменить текст название"
+  },
+  {
+    "id": "combobox",
+    "name": "Combobox",
+    "hook": "useCombobox",
+    "group": "Inputs",
+    "kind": "component",
+    "summary": "Search suggestions and commit one option.",
+    "guide": "Supply unique string values. Blur discards a local draft. Pass query and onQueryChange to own the draft, open and onOpenChange to own visibility. For remote results use busy and a custom filterOption. Set keyboardShouldPersistTaps=\"handled\" on the list. The useCombobox hook returns inputProps, filtered rows and optionProps.",
+    "keywords": "autocomplete typeahead поиск подсказки search list filter suggestions dropdown async автодополнение список searchable type ahead suggest выпадающий фильтр ввод"
+  },
+  {
+    "id": "checkbox",
+    "name": "Checkbox",
+    "hook": "useCheckbox",
+    "group": "Choices",
+    "kind": "component",
+    "summary": "Toggle a choice with a mixed state.",
+    "guide": "checked and defaultChecked accept true, false or mixed. A press on mixed chooses true. Give the group an accessibilityLabel so Android announces its name with the mixed state. Read checked and interaction state in style or children.",
+    "keywords": "check tri state флажок галочка icon custom mixed checkmark select all иконка чекбокс частичный выбор indeterminate checked checkbox list выбрать все"
+  },
+  {
+    "id": "switch",
+    "name": "Switch",
+    "hook": "useSwitch",
+    "group": "Choices",
+    "kind": "component",
+    "summary": "Flip a binary preference with a custom track and thumb.",
+    "guide": "Use checked or defaultChecked. Track and thumb styles can read checked, pressed and disabled. Place labels in children.",
+    "keywords": "boolean setting переключатель toggle on off тумблер настройки onoff логический вкл выкл включить выключить"
+  },
+  {
+    "id": "radio-group",
+    "name": "RadioGroup",
+    "hook": "useRadioGroup",
+    "group": "Choices",
+    "kind": "component",
+    "summary": "Pick exactly one available option from a group.",
+    "guide": "Use a Radio for each string value. Supply the selected value on RadioGroup. Both group and item can be disabled. Provide an accessible name for each control.",
+    "keywords": "radio buttons выбор один вариант варианты радиокнопки single choice options"
+  },
+  {
+    "id": "toggle-group",
+    "name": "ToggleGroup",
+    "hook": "useToggleGroup",
+    "group": "Choices",
+    "kind": "component",
+    "summary": "Select one or several independent toggles.",
+    "guide": "Values are arrays, including single-selection mode. required prevents removing the last value. maxSelected applies in multiple mode. Already supplied values are not silently discarded to meet the cap.",
+    "keywords": "chips filters фильтры выбор button group options segment переключатели кнопки grouped multiple buttons группа кнопок чипы"
+  },
+  {
+    "id": "select",
+    "name": "Select",
+    "hook": "useSelect",
+    "group": "Choices",
+    "kind": "component",
+    "summary": "Choose an option from a scrollable modal list.",
+    "guide": "Use value with onValueChange or defaultValue. null displays the placeholder. The open state can also be controlled. Disabled rows remain visible. Set cancelLabel for your locale. For an inline list or your own sheet, connect triggerProps and optionProps from useSelect.",
+    "keywords": "dropdown picker выбор список выпадающий раскрывающийся меню выпадающее варианта simple"
+  },
+  {
+    "id": "multi-select",
+    "name": "MultiSelect",
+    "hook": "useMultiSelect",
+    "group": "Choices",
+    "kind": "component",
+    "summary": "Filter options and keep a set of selections.",
+    "guide": "Enable searchable to filter by labels and keywords. Limits apply across filters. Clearing preserves disabled and unknown selections and honors minSelected. Use renderSummary to expose a reset button. The useMultiSelect hook provides rows, inputProps and optionProps for a virtual list.",
+    "keywords": "multiple choice checkbox list множественный выбор select many options tags список несколько вариантов фильтры выбрать значений отметки"
+  },
+  {
+    "id": "rating",
+    "name": "Rating",
+    "hook": "useRating",
+    "group": "Choices",
+    "kind": "component",
+    "summary": "Set a score by touch or accessibility adjustment.",
+    "guide": "Items use 1-based values. The control is one adjustable element. Use allowClear to return to zero, readOnly to present a result, and renderItem to supply icons.",
+    "keywords": "stars review звёзды рейтинг score оценка звезда звездами"
+  },
+  {
+    "id": "color-picker",
+    "name": "ColorPicker",
+    "hook": "useColorPicker",
+    "group": "Choices",
+    "kind": "component",
+    "summary": "Compose a palette and edit individual color channels.",
+    "guide": "Pass a hex value with 3, 4, 6 or 8 digits. Use swatch(color, label) for radio props or channel(name) to bind a slider or numeric field. Hue uses degrees. Saturation, brightness and alpha use percentages. Bring your own gradients and labels.",
+    "keywords": "color palette swatch saturation hue brightness alpha hsv hex colour цвет палитра оттенок прозрачность выбор цвета яркость"
+  },
+  {
+    "id": "slider",
+    "name": "Slider",
+    "group": "Choices",
+    "kind": "component",
+    "summary": "Tap or drag to choose one stepped value.",
+    "guide": "Value changes commit on release. animatedPosition exposes the live fraction without rerendering. The maximum remains reachable even with a shorter final step. Center your custom thumb on the track endpoint.",
+    "keywords": "range adjustable ползунок значение уровень громкость регулятор volume input"
+  },
+  {
+    "id": "range-slider",
+    "name": "RangeSlider",
+    "group": "Choices",
+    "kind": "component",
+    "summary": "Choose a lower and upper bound with two thumbs.",
+    "guide": "Supply a pair in value or defaultValue. minDistance separates the thumbs. Style each thumb without a centering offset. Each has a 44 × 44 adjustable target and a separate label in thumbLabels. animatedValue receives the live pair.",
+    "keywords": "price dual slider диапазон цена interval budget min max filter фильтр от до multiple thumb ползунок границы минимум максимум ценовой бюджет"
+  },
+  {
+    "id": "wheel-picker",
+    "name": "WheelPicker",
+    "group": "Choices",
+    "kind": "component",
+    "summary": "Snap a scrolling column to the nearest enabled item.",
+    "guide": "Give options unique string values and fixed itemHeight. Press a row, scroll, or use accessibility actions. visibleItems rounds to an odd row count. Best for short option sets.",
+    "keywords": "picker dial колесо scroll spinner прокрутка барабан прокручиваемый"
+  },
+  {
+    "id": "calendar",
+    "name": "Calendar",
+    "hook": "useCalendar",
+    "group": "Dates",
+    "kind": "component",
+    "summary": "Browse months and select a calendar day.",
+    "guide": "Dates use YYYY-MM-DD. Month props use YYYY-MM. Monday is the default first weekday. min, max and isDateDisabled restrict choices. The useCalendar hook returns a header with goTo, localized weekdays and weeks with null cells for hidden days. Apply dayProps to your own buttons.",
+    "keywords": "month day расписание календарь дата месяц дни сетка неделя grid"
+  },
+  {
+    "id": "date-picker",
+    "name": "DatePicker",
+    "group": "Dates",
+    "kind": "component",
+    "summary": "Preview a date in a modal before applying it.",
+    "guide": "Selection is staged until confirmed. Cancel discards the draft. Pass limits, locale, weekStartsOn and day renderers in calendarProps. Style the trigger and footer separately.",
+    "keywords": "birthday booking date дата choose day select calendar выбор день календарь datepicker календаря подтверждение рождения"
+  },
+  {
+    "id": "date-range-picker",
+    "name": "DateRangePicker",
+    "group": "Dates",
+    "kind": "component",
+    "summary": "Select an inclusive interval without crossing blocked days.",
+    "guide": "The first pick supplies start and a null end. A second pick orders the endpoints. minDays and maxDays include both ends. onInvalidRange reports tooShort, tooLong or disabled and preserves the first pick.",
+    "keywords": "range interval booking бронирование период даты dates from to start end выбор диапазон дат начало конец calendar stay календарь две промежуток проживание"
+  },
+  {
+    "id": "time-picker",
+    "name": "TimePicker",
+    "group": "Dates",
+    "kind": "component",
+    "summary": "Choose hours and minutes on synchronized wheels.",
+    "guide": "Values are 24-hour HH:mm strings. Set hour12 to display an AM/PM column. Minutes round down to the requested minuteStep. Localize labels and use wheelProps to style every column.",
+    "keywords": "clock schedule время часы hour minute select выбор минут selection minutes времени минута будильник"
+  },
+  {
+    "id": "dialog",
+    "name": "Dialog",
+    "hook": "useDialog",
+    "group": "Overlays",
+    "kind": "component",
+    "summary": "Open modal content with an optional trigger.",
+    "guide": "Compose DialogContent with DialogBackdrop and DialogClose. A trigger can own opening, or use open and onOpenChange. Set dismissible to false to ignore backdrop, accessibility escape and Android Back while keeping explicit close controls.",
+    "keywords": "modal popup диалог модалка окно модальное всплывающее открыть закрыть"
+  },
+  {
+    "id": "alert-dialog",
+    "name": "AlertDialog",
+    "group": "Overlays",
+    "kind": "component",
+    "summary": "Confirm an action and wait for an asynchronous result.",
+    "guide": "Return false or reject to stay open. The dialog blocks duplicate confirmations. Pass the AbortSignal from onConfirm to your request so an external close or unmount can cancel it. Use children to display pending and error states. Dismissal is explicit by default.",
+    "keywords": "confirmation async delete подтверждение confirm dialog cancel диалог удалить отмена удаление предупреждение опасное действие destructive warning prompt"
+  },
+  {
+    "id": "menu",
+    "name": "Menu",
+    "group": "Overlays",
+    "kind": "component",
+    "summary": "Offer contextual actions, including checkable items.",
+    "guide": "Items expose id and label. Use closeOnSelect=false for repeated actions. The menu inherits Popover placement, sheet presentation, long press and insets. A checked value switches an item to checkbox semantics.",
+    "keywords": "dropdown context actions меню контекстное выпадающее список действий long press"
+  },
+  {
+    "id": "popover",
+    "name": "Popover",
+    "group": "Overlays",
+    "kind": "component",
+    "summary": "Position floating content relative to a trigger.",
+    "guide": "Pick top or bottom and logical start, center or end. The panel flips when space is limited. Supply safe insets and scroll long content. Use presentation=\"sheet\" for a bottom-aligned panel. Children receive close and measured anchorWidth.",
+    "keywords": "anchor floating popover всплывающее окно плавающее привязка подсказка привязанное"
+  },
+  {
+    "id": "tooltip",
+    "name": "Tooltip",
+    "group": "Overlays",
+    "kind": "component",
+    "summary": "Show a timed hint on long press or tap.",
+    "guide": "The trigger exposes the label as its accessibility hint. Use openOn=\"press\" for a dedicated help button. A nonpositive duration keeps the hint visible until dismissed.",
+    "keywords": "hint help подсказка всплывающая помощь долгое нажатие long press"
+  },
+  {
+    "id": "drawer",
+    "name": "Drawer",
+    "group": "Overlays",
+    "kind": "component",
+    "summary": "Present a side panel with a draggable edge.",
+    "guide": "side is start or end in the current layout direction. A fraction in percent or a numeric width controls the panel. Set dismissible and swipeToClose independently. Children can call close.",
+    "keywords": "sidebar navigation панель swipe menu slide side боковая меню навигация выдвижное слева справа жест"
+  },
+  {
+    "id": "toast",
+    "name": "Toast",
+    "group": "Overlays",
+    "kind": "component",
+    "summary": "Queue dismissible messages with pause and resume.",
+    "guide": "Mount ToastProvider around the relevant content and call useToast inside it. show returns an ID. Reusing an explicit ID replaces that entry. A duration of zero disables the timer. Render actions inside renderToast. A separate modal needs its own host.",
+    "keywords": "snackbar notification undo уведомление feedback message сообщение оповещение всплывающее отмена баннер тост быстрый ответ"
+  },
+  {
+    "id": "bottom-sheet",
+    "name": "BottomSheet",
+    "group": "Overlays",
+    "kind": "component",
+    "summary": "Snap a panel between heights and scroll its content.",
+    "guide": "Snap points are visible heights. Use index=-1 for a closed sheet and a ref to present or dismiss it. Pair an integrated scrollable with the sheet. Use BottomSheetModal for a native modal host.",
+    "keywords": "sheet snap drawer panel шторка bottom modal points drag handle нижняя снизу модальное окошко slide up выдвижная лист высота"
+  },
+  {
+    "id": "action-sheet",
+    "name": "ActionSheet",
+    "group": "Overlays",
+    "kind": "component",
+    "summary": "Run an action from a sheet and handle failure.",
+    "guide": "Supply actions with unique IDs. An asynchronous action locks other actions while pending. Use onActionError and renderItem to show the outcome. Set closeOnSelect=false for repeated actions.",
+    "keywords": "actions list destructive шторка действия меню нижнее выбор действий снизу варианты"
+  },
+  {
+    "id": "command",
+    "name": "Command",
+    "group": "Overlays",
+    "kind": "component",
+    "summary": "Run a grouped action by name or keyboard search.",
+    "guide": "Commands rank exact, prefix and keyword matches. Submitting selects the first enabled result. Use filter=false for external results and renderEmpty when there are no matches.",
+    "keywords": "palette shortcuts quick search команды поиск actions палитра команд быстрые действия"
+  },
+  {
+    "id": "image-viewer",
+    "name": "ImageViewer",
+    "group": "Overlays",
+    "kind": "component",
+    "summary": "Browse media with swipe, zoom and dismissal.",
+    "guide": "Use a stable id and accessible label for each image. Provide source or a renderImage function. Horizontal swipes change pages at base scale, a downward swipe dismisses, and a new page resets zoom. Provide safe-area padding on style.",
+    "keywords": "gallery lightbox фото галерея photo viewer modal pinch zoom carousel просмотр изображений pictures картинки зум полноэкранный"
+  },
+  {
+    "id": "tabs",
+    "name": "Tabs",
+    "hook": "useTabs",
+    "group": "Navigation",
+    "kind": "component",
+    "summary": "Switch panels and keep optional inactive content mounted.",
+    "guide": "Match Tab and TabPanel string values. Put a TabIndicator inside TabList for measured animation. Hidden kept panels are excluded from accessibility traversal.",
+    "keywords": "navigation tab view вкладки tabs bar навигация панель переключение табы"
+  },
+  {
+    "id": "segmented-control",
+    "name": "SegmentedControl",
+    "group": "Navigation",
+    "kind": "adapter",
+    "summary": "Switch modes using mutually exclusive segments.",
+    "guide": "A compact Tabs variant using radio semantics. Put Segment and an optional SegmentIndicator inside SegmentList. Render the associated content separately.",
+    "keywords": "segmented mode сегменты switch buttons сегментированный переключатель"
+  },
+  {
+    "id": "accordion",
+    "name": "Accordion",
+    "hook": "useAccordion",
+    "group": "Navigation",
+    "kind": "component",
+    "summary": "Expand or collapse one or several sections.",
+    "guide": "Values are arrays of item IDs. Pair AccordionTrigger and AccordionContent inside each AccordionItem. Set multiple to allow simultaneous sections and collapsible=false for a persistent single section.",
+    "keywords": "disclosure faq аккордеон expandable sections список секции раскрытие вопросы ответы"
+  },
+  {
+    "id": "breadcrumb",
+    "name": "Breadcrumb",
+    "group": "Navigation",
+    "kind": "component",
+    "summary": "Navigate a path and expand hidden ancestors.",
+    "guide": "The last item is the current destination. maxItems collapses the middle of the path. onSelect receives the item and its original index even in the shortened view.",
+    "keywords": "breadcrumbs hierarchy path навигация путь хлебные крошки навигационная цепочка"
+  },
+  {
+    "id": "pagination",
+    "name": "Pagination",
+    "hook": "usePagination",
+    "group": "Navigation",
+    "kind": "component",
+    "summary": "Jump through large datasets using a bounded page window.",
+    "guide": "Page numbers start at 1. count is the page count. Use siblings and boundaries to control the window or pageModel for custom layouts. Zero pages render nothing.",
+    "keywords": "pages navigation страницы пагинация номера страниц следующая страница"
+  },
+  {
+    "id": "stepper",
+    "name": "Stepper",
+    "hook": "useStepper",
+    "group": "Navigation",
+    "kind": "component",
+    "summary": "Move through a flow with optional asynchronous checks.",
+    "guide": "Use unique string values. Linear navigation skips disabled steps and prevents jumping ahead. Return false from beforeChange(from, to, signal) to stay put. Pass the signal to fetch to cancel validation when steps or navigation rules change. The useStepper hook adds stepProps and returns null if no step is enabled.",
+    "keywords": "wizard onboarding checkout шаги форма multi step progress пошаговая навигация мастер шаг"
+  },
+  {
+    "id": "carousel",
+    "name": "Carousel",
+    "group": "Navigation",
+    "kind": "component",
+    "summary": "Swipe through snapping cards with optional looping.",
+    "guide": "Set itemWidth and gap or fill the viewport. The ref offers next, previous and scrollToIndex. Use renderPagination for a custom progress view. Auto-play respects reduced motion.",
+    "keywords": "slides gallery swipe карусель slider image horizontal paging картинки горизонтальный слайды pager слайдер фото листать"
+  },
+  {
+    "id": "collapsible-header",
+    "name": "CollapsibleHeader",
+    "group": "Navigation",
+    "kind": "component",
+    "summary": "Collapse a scrolling header into a pinned strip.",
+    "guide": "height includes the persistent collapsedHeight. Header content translates upward. Place pinned controls at the bottom of the header. Scroll offset and normalized progress are native Animated values.",
+    "keywords": "sticky scroll header шапка pinned collapsing закрепленный заголовок navbar toolbar прокрутка сворачиваемая"
+  },
+  {
+    "id": "data-table",
+    "name": "DataTable",
+    "hook": "useDataTable",
+    "group": "Data",
+    "kind": "component",
+    "summary": "Sort rows and track selection by stable identifiers.",
+    "guide": "Cycle between ascending, descending and unsorted. Use manualSort for server sorting. A stable keyExtractor preserves selection. For large tables use useDataTable with your own FlatList, applying headerProps and rowProps to the controls.",
+    "keywords": "grid columns sort таблица sortable table data rows данные сортировка столбцы строки колонки заголовки данных столбцов"
+  },
+  {
+    "id": "infinite-list",
+    "name": "InfiniteList",
+    "hook": "useInfiniteList",
+    "group": "Data",
+    "kind": "component",
+    "summary": "Load pages on demand and refresh a virtualized list.",
+    "guide": "Use a bounded parent and a stable keyExtractor. Return items and an optional nextCursor from loadPage. The initial cursor is null. Changing queryKey aborts older requests. renderError receives retry. Set autoLoadMore to false for an explicit button. useInfiniteList exposes the same behavior for custom views.",
+    "keywords": "flatlist scroll load more paginated feed pull to refresh cursor virtual список лента подгрузка обновление pagination endless scrolling загрузка скролл данные ленивая обновить потянуть бесконечный постраничная"
+  },
+  {
+    "id": "tree",
+    "name": "Tree",
+    "hook": "useTree",
+    "group": "Data",
+    "kind": "component",
+    "summary": "Expand a nested hierarchy and select a leaf.",
+    "guide": "Use unique IDs across the tree. Branches toggle expansion. Leaves update value. Descendants retain their state when an ancestor collapses. Pass typed metadata in data to renderItem and itemLabel. The useTree hook exposes visible rows and rowProps for a custom virtualized list.",
+    "keywords": "folders nested hierarchy папки дерево files вложенный список иерархия папок файлы"
+  },
+  {
+    "id": "avatar",
+    "name": "Avatar",
+    "group": "Data",
+    "kind": "component",
+    "summary": "Fall back to initials while a portrait loads or fails.",
+    "guide": "Supply a name and a sized style. Use imageProps to style or observe the image. renderFallback receives initials and the loading, empty or error state. A new source URI resets the fallback.",
+    "keywords": "profile image avatar фото профиль user picture initials аватар инициалы пользователь"
+  },
+  {
+    "id": "highlight",
+    "name": "Highlight",
+    "group": "Data",
+    "kind": "component",
+    "summary": "Emphasize text matches without changing the source label.",
+    "guide": "Pass one query or an array. Matching ignores case and Latin combining accents. The longest literal match wins at a given position. Use highlightParts to render the spans yourself.",
+    "keywords": "search matches highlight подсветка текст выделение совпадения поиск подсветить фраза"
+  },
+  {
+    "id": "progress",
+    "name": "Progress",
+    "group": "Data",
+    "kind": "component",
+    "summary": "Present a bounded value or indeterminate activity.",
+    "guide": "Provide a fillStyle or render a bar, ring or label from fraction. Passing null sets the busy state and returns a null fraction. Supply an accessible name for the operation.",
+    "keywords": "progress bar ring loader прогресс загрузка indicator determinate индикатор полоса выполнения"
+  },
+  {
+    "id": "skeleton",
+    "name": "Skeleton",
+    "group": "Data",
+    "kind": "component",
+    "summary": "Reserve space while hiding content that is still loading.",
+    "guide": "Mount children to keep their layout and state. During loading they cannot receive touches or accessibility focus. Supply a placeholder or placeholderStyle. The optional pulse respects reduced motion.",
+    "keywords": "placeholder shimmer loading скелетон skeleton заглушка мерцание загрузка"
+  },
+  {
+    "id": "countdown",
+    "name": "Countdown",
+    "group": "Data",
+    "kind": "component",
+    "summary": "Count down to a deadline with pause and restart.",
+    "guide": "duration and interval are in milliseconds. Use seconds for display, remaining for calculations and reset(false) to rewind in a paused state. The clock resynchronizes after backgrounding.",
+    "keywords": "timer resend таймер отсчёт remaining time clock обратный отсчет счётчик времени срок осталось повторно отправить секунд"
+  },
+  {
+    "id": "pressable",
+    "name": "Pressable",
+    "group": "Gestures",
+    "kind": "component",
+    "summary": "Style a touch target from its interaction state.",
+    "guide": "Children and style may be functions of pressed, disabled, focused and hovered. Native props and the host ref pass through. The default role is button.",
+    "keywords": "button press tap кнопка нажатие gesture interactive кнопки touch действие касание"
+  },
+  {
+    "id": "async-button",
+    "name": "AsyncButton",
+    "group": "Gestures",
+    "kind": "component",
+    "summary": "Run an action once and expose its pending and error states.",
+    "guide": "Return a promise from onPress. While pending the target is disabled and reports busy. Customize idle, pending, success and error states in the render function. Changing resetKey or unmounting aborts the signal and ignores late results.",
+    "keywords": "action button submit loading busy retry promise save кнопка загрузка отправка повтор state loader send асинхронная состояние отправить запрос сохранить ожидание индикатор выполнить"
+  },
+  {
+    "id": "hold-to-confirm",
+    "name": "HoldToConfirm",
+    "group": "Gestures",
+    "kind": "component",
+    "summary": "Commit only after a sustained press.",
+    "guide": "Render an Animated transform from the progress value. Releasing early cancels. An explicit confirm accessibility action is available without holding. Adjust duration in milliseconds.",
+    "keywords": "long press confirmation удержание hold долгое нажатие подтверждение longpress защита подтвердить удерживать"
+  },
+  {
+    "id": "swipeable",
+    "name": "Swipeable",
+    "group": "Gestures",
+    "kind": "adapter",
+    "summary": "Reveal row actions by dragging sideways.",
+    "guide": "This is the Gesture Handler Reanimated primitive. Supply renderLeftActions or renderRightActions. Make sure a revealed action remains reachable and has an accessible alternative.",
+    "keywords": "archive swipe delete свайп actions remove архив удалить действие row действия строка смахивание удаление"
+  },
+  {
+    "id": "reorderable-list",
+    "name": "ReorderableList",
+    "group": "Gestures",
+    "kind": "component",
+    "summary": "Rearrange fixed-height rows with a long press.",
+    "guide": "Supply data and onReorder or use defaultData. Rows need stable keys and itemLabel. Move up and down actions also work without dragging. Designed for short lists that fit the available viewport.",
+    "keywords": "sort drag reorder список перетаскивание drop sortable move items поменять местами сортировка перестановка строки элементов порядок перенос изменить перетащить"
+  },
+  {
+    "id": "split-view",
+    "name": "SplitView",
+    "group": "Gestures",
+    "kind": "component",
+    "summary": "Resize two panels while preserving their minimum sizes.",
+    "guide": "value is the first pane fraction excluding the handle. minFirst and minSecond use layout units. If both cannot fit, their proportions are preserved. Set vertical to stack the panes.",
+    "keywords": "resize panels divider разделитель split resizable panes разделение размер панели"
+  },
+  {
+    "id": "zoom-view",
+    "name": "ZoomView",
+    "group": "Gestures",
+    "kind": "component",
+    "summary": "Zoom around a pinch point and pan inside bounds.",
+    "guide": "Provide a sized container. Pinch or double-tap to zoom, drag to pan, or use ref.zoomTo and ref.reset. An accessibilityLabel enables adjustable zoom actions.",
+    "keywords": "pinch zoom pan image масштаб double tap scale двойной тап жест увеличение фото приближение двумя пальцами"
+  },
+  {
+    "id": "drag-to-snap",
+    "name": "useDragToSnap",
+    "group": "Gestures",
+    "kind": "hook",
+    "summary": "Snap a gesture-driven view to custom stops.",
+    "guide": "Pass points in layout units and optionally an axis. Attach gesture to GestureDetector and apply animatedStyle to its child. onSnap receives the committed position.",
+    "keywords": "drag gesture snap жест перетащить привязка точки остановки"
+  },
+  {
+    "id": "animated-number",
+    "name": "AnimatedNumber",
+    "group": "Motion",
+    "kind": "component",
+    "summary": "Animate changes to localized numeric labels.",
+    "guide": "Choose roll or count. The formatOptions and locale follow Intl.NumberFormat. Set lineHeight in unscaled layout units. Digits follow system text scaling. Match the rest of your text with allowFontScaling and maxFontSizeMultiplier.",
+    "keywords": "counter currency number счётчик animation анимация чисел число деньги"
+  },
+  {
+    "id": "press-feedback",
+    "name": "PressFeedback",
+    "group": "Motion",
+    "kind": "component",
+    "summary": "Animate the scale of a pressed control.",
+    "guide": "Use pressedScale and animatedStyle for the outer animated container. Regular pressable styles apply to the touch target. Reduced motion disables the scale effect.",
+    "keywords": "tap scale feedback кнопка нажатие отклик касание уменьшение"
+  },
+  {
+    "id": "presence",
+    "name": "Presence",
+    "group": "Motion",
+    "kind": "component",
+    "summary": "Animate entry and exit without leaving an invisible target.",
+    "guide": "Pass visible. Content stays mounted through exit and ignores touches while hidden. Use fromOpacity, fromScale and fromTranslateY to configure the transition.",
+    "keywords": "fade mount exit появление show hide transition исчезновение"
+  },
+  {
+    "id": "collapse",
+    "name": "Collapse",
+    "group": "Motion",
+    "kind": "component",
+    "summary": "Animate content to its measured height.",
+    "guide": "Set open to reveal content. The inner wrapper accepts contentStyle. A closed panel remains mounted but is excluded from interaction and accessibility.",
+    "keywords": "expand height сворачивание collapsible view content hide раскрытие скрыть блок высота"
+  },
+  {
+    "id": "parallax",
+    "name": "Parallax",
+    "group": "Motion",
+    "kind": "component",
+    "summary": "Offset a layer using animated scroll progress.",
+    "guide": "Pass a normalized Animated interpolation. distance sets travel in layout units. Set horizontal for horizontal movement.",
+    "keywords": "scroll effect параллакс прокрутка фон смещение"
+  },
+  {
+    "id": "scroll-progress",
+    "name": "useScrollProgress",
+    "group": "Motion",
+    "kind": "hook",
+    "summary": "Measure normalized scroll progress without JS frame updates.",
+    "guide": "Spread scrollProps on an Animated.ScrollView. The hook calculates the available scroll extent. Use true for horizontal scrolling.",
+    "keywords": "scroll offset прокрутка scrolling reading progress индикатор прогресс чтение"
+  },
+  {
+    "id": "parts",
+    "name": "Parts",
+    "group": "Motion",
+    "kind": "integration",
+    "summary": "Style or replace named native parts inside a subtree.",
+    "guide": "Pass styles or components keyed by PartName. Forward native props and refs in custom components. Nested scopes inherit other keys. For worklet styles use AnimatedParts from the reanimated subpath.",
+    "keywords": "slots hosts customize styles parts headless стили части оформление замена"
+  },
+  {
+    "id": "reanimated",
+    "name": "useAnimatedState",
+    "group": "Motion",
+    "kind": "integration",
+    "summary": "Expose ordinary component state to Reanimated worklets.",
+    "guide": "AnimatedParts enables Reanimated styles on named parts. For a state binding, initialize the full state and pass the result to animation. Read the shared snapshot in a worklet. Keep one binding per instance and update controlled values using their React callbacks.",
+    "keywords": "shared value animation анимация worklet animated состояние"
+  },
+  {
+    "id": "reanimated/drawer",
+    "name": "ReanimatedDrawer",
+    "group": "Motion",
+    "kind": "integration",
+    "summary": "Drag a modal drawer on the UI thread and share its progress.",
+    "guide": "Use the same props as Drawer. A progress shared value follows the pan and transition. Keep a close button for keyboard and screen reader access. A controlled drawer restores its position when dismissal is declined.",
+    "keywords": "side panel drawer swipe панель жест меню reanimated"
+  },
+  {
+    "id": "reanimated/motion",
+    "name": "ReanimatedPresence",
+    "group": "Motion",
+    "kind": "integration",
+    "summary": "Drive scroll and transitions with Reanimated.",
+    "guide": "Use the dedicated motion subpath for ReanimatedPresence, ReanimatedParallax, tab indicators, collapsible headers, press feedback, skeletons and progress hooks. Connect useReanimatedHold().motion to HoldToConfirm. Use Reanimated hosts for your own animated children.",
+    "keywords": "worklets animations motion анимация прокрутка карусель движение"
+  }
+]

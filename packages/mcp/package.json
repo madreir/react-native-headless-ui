@@ -1,0 +1,31 @@
+{
+  "name": "react-native-headless-ui-mcp",
+  "version": "2.0.0-rc.1",
+  "description": "Local React Native Headless UI component reference and recipes for MCP clients",
+  "type": "module",
+  "files": [
+    "src",
+    "registry.json",
+    "README.md"
+  ],
+  "bin": {
+    "headless-ui-mcp": "./src/server.mjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.2.0"
+  },
+  "license": "MIT",
+  "scripts": {
+    "prepack": "npm --prefix ../.. run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/madreir/react-native-headless-ui.git",
+    "directory": "packages/mcp"
+  },
+  "homepage": "https://madreir.github.io/react-native-headless-ui/"
+}

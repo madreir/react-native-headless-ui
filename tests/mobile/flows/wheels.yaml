@@ -1,0 +1,45 @@
+appId: dev.headlessui.demo
+---
+- runFlow: ../start.yaml
+- runFlow:
+    file: ../open.yaml
+    env:
+      ID: wheel-picker
+- assertVisible: Next stop · Kyoto
+- tapOn:
+    id: wheel
+    point: 50%,70%
+- assertVisible: Next stop · Osaka
+- tapOn:
+    id: wheel
+    point: 50%,70%
+- assertVisible: Next stop · Osaka
+- tapOn:
+    id: wheel
+    point: 50%,90%
+- assertVisible: Next stop · Hakone
+- swipe:
+    from:
+      id: wheel
+    direction: DOWN
+    duration: 360
+- assertVisible: Next stop · Tokyo
+- openLink: headless-ui-demo://component/time-picker
+- assertVisible:
+    id: title-time-picker
+- assertVisible: '09:30'
+- tapOn:
+    id: clock-hours
+    point: 50%,70%
+- assertVisible: '10:30'
+- tapOn:
+    id: clock-minutes
+    point: 50%,30%
+- assertVisible: '10:25'
+- tapOn: 12-hour clock
+- tapOn:
+    id: clock-period
+    point: 50%,70%
+- assertVisible: '22:25'
+- tapOn: 12-hour clock
+- assertVisible: '22:25'

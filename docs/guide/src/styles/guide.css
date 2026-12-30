@@ -1,0 +1,70 @@
+:root {
+  --sl-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --sl-font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --sl-content-width: 48rem;
+  --sl-sidebar-width: 17.75rem;
+  --sl-color-accent-low: #2a2520;
+  --sl-color-accent: #ff955d;
+  --sl-color-accent-high: #fff3ec;
+  --sl-color-white: #fafafa;
+  --sl-color-gray-1: #efefef;
+  --sl-color-gray-2: #cdcdcd;
+  --sl-color-gray-3: #a7a7a7;
+  --sl-color-gray-4: #747474;
+  --sl-color-gray-5: #393939;
+  --sl-color-gray-6: #191919;
+  --sl-color-black: #0c0c0c;
+}
+:root[data-theme='light'] {
+  --sl-color-white: #111;
+  --sl-color-gray-1: #262626;
+  --sl-color-gray-2: #393939;
+  --sl-color-gray-3: #585858;
+  --sl-color-gray-4: #838383;
+  --sl-color-gray-5: #d9d9d9;
+  --sl-color-gray-6: #efefef;
+  --sl-color-gray-7: #fafafa;
+  --sl-color-black: #fff;
+  --sl-color-accent-low: #fff2eb;
+  --sl-color-accent: #ac3d06;
+  --sl-color-accent-high: #321708;
+}
+.site-title { gap: .55rem; font-size: 1.04rem; letter-spacing: -.025em; color: var(--sl-color-white); }
+.site-title img { height: 1.45rem; width: auto; }
+.sl-markdown-content a { text-underline-offset: .21em; text-decoration-color: var(--sl-color-accent); }
+.sl-markdown-content a:hover { color: var(--sl-color-accent); }
+.sl-markdown-content .expressive-code .copy button { opacity: .9; }
+.sl-markdown-content h2, h1 { letter-spacing: -.035em; }
+.sl-markdown-content details { overflow-wrap: anywhere; }
+.sl-markdown-content :is(td, th) { min-width: 7rem; }
+.sl-markdown-content td code { overflow-wrap: anywhere; }
+.sidebar-content a[aria-current='page'] { background: var(--sl-color-gray-6); color: var(--sl-color-white); box-shadow: inset 3px 0 #e45613; }
+@media (max-width: 38rem) {
+  .site-title { font-size: .88rem; line-height: 1.15; }
+  .sl-markdown-content .expressive-code { font-size: .82rem; }
+}
+.api-table { overflow-x: auto; }
+.api-table table { table-layout: fixed; width: 100%; font-size: .92rem; }
+.api-table :is(td, th) { vertical-align: top; overflow-wrap: anywhere; }
+.api-table :is(td, th):first-child { width: 33%; }
+.api-table td code { white-space: normal; font-size: .84rem; }
+@media (max-width: 36rem) {
+  .api-table table, .api-table tbody, .api-table tr { display: block; }
+  .api-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .api-table tbody tr { padding-block: .68rem; border-bottom: 1px solid var(--sl-color-gray-5); }
+  .api-table tbody td, .api-table tbody td:first-child {
+    display: block;
+    padding: 0;
+    border: 0;
+    width: 100%;
+    line-height: 1.55;
+  }
+  .api-table tbody td:first-child code { font-weight: 650; color: var(--sl-color-white); }
+  .api-table tbody td:last-child code { background: transparent; padding: 0; color: var(--sl-color-gray-2); }
+}

@@ -1,0 +1,48 @@
+appId: dev.headlessui.demo
+---
+- runFlow: ../start.yaml
+- runFlow:
+    file: ../open.yaml
+    env:
+      ID: radio-group
+- tapOn: 'Standard.*'
+- assertVisible:
+    text: 'First class.*'
+    enabled: false
+- openLink: headless-ui-demo://component/toggle-group
+- assertVisible:
+    id: title-toggle-group
+- tapOn: Food
+- assertVisible: Nature · Art · Food
+- tapOn: Shopping
+- assertVisible: Nature · Art · Food
+- tapOn: Food
+- tapOn: Art
+- tapOn: Nature
+- assertVisible: Nature
+- openLink: headless-ui-demo://component/multi-select
+- assertVisible:
+    id: title-multi-select
+- tapOn: Tokyo
+- tapOn: Osaka
+- assertVisible: Stops · 3 of 3
+- assertVisible:
+    text: Hakone
+    enabled: false
+- tapOn: Kyoto
+- tapOn: Hakone
+- assertVisible: Stops · 3 of 3
+- assertVisible:
+    text: Nara
+    enabled: false
+- openLink: headless-ui-demo://component/rating
+- assertVisible:
+    id: title-rating
+- tapOn:
+    id: stars
+    point: 93%,50%
+- assertVisible: Exceptional
+- tapOn:
+    id: stars
+    point: 93%,50%
+- assertVisible: Tap a star

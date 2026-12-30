@@ -1,0 +1,65 @@
+appId: dev.headlessui.demo
+---
+- runFlow: ../start.yaml
+- runFlow:
+    file: ../open.yaml
+    env:
+      ID: swipeable
+- swipe:
+    from:
+      id: swipe-row
+    direction: LEFT
+    duration: 460
+# capture swipeable
+- tapOn: Remove trip
+- tapOn: Undo removal
+- assertVisible: Kyoto
+- openLink: headless-ui-demo://component/image-viewer
+- assertVisible:
+    id: title-image-viewer
+- tapOn:
+    id: trigger
+- assertVisible: Morning · 100%
+- swipe:
+    start: 79%,48%
+    end: 15%,48%
+    duration: 425
+- assertVisible: Noon · 100%
+- doubleTapOn:
+    point: 50%,50%
+- assertVisible: Noon · 200%
+# capture image-zoom
+- swipe:
+    start: 79%,48%
+    end: 15%,48%
+    duration: 425
+- assertVisible: Noon · 200%
+- doubleTapOn:
+    point: 50%,50%
+- assertVisible: Noon · 100%
+- swipe:
+    start: 50%,30%
+    end: 50%,80%
+    duration: 400
+- assertVisible:
+    id: trigger
+- assertNotVisible: Close gallery
+- openLink: headless-ui-demo://component/carousel
+- assertVisible:
+    id: title-carousel
+- assertVisible:
+    id: postcards
+- swipe:
+    start: 82%,49%
+    end: 15%,49%
+    duration: 540
+- assertVisible: Noon
+- openLink: headless-ui-demo://component/parallax
+- assertVisible:
+    id: title-parallax
+- assertVisible: Mount Fuji
+- swipe:
+    start: 82%,45%
+    end: 15%,45%
+    duration: 540
+- assertVisible: Lake Ashi

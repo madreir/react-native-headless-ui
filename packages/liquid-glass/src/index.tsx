@@ -1,4 +1,4 @@
-import { Children, useState } from 'react'
+import { Children, useLayoutEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Platform, StyleSheet, View } from 'react-native'
 import type { ColorValue, ViewProps } from 'react-native'
@@ -13,6 +13,7 @@ export interface LiquidGlassTabItem {
 }
 
 export interface LiquidGlassTabBarProps extends ViewProps {
+  animatedIndex?: { set(index: number): void }
   tabs: readonly LiquidGlassTabItem[]
   children: ReactNode
   selectedIndex?: number
@@ -27,16 +28,17 @@ export const isLiquidGlassTabBarSupported = Platform.OS === 'ios'
   && Number.parseInt(String(Platform.Version), 10) >= 26
 
 export function LiquidGlassTabBar({
-  tabs, children, selectedIndex, defaultSelectedIndex = 0, onIndexChange, onTabPress,
+  tabs, children, selectedIndex, defaultSelectedIndex = 0, onIndexChange, onTabPress, animatedIndex,
   minimizeBehavior = 'automatic', tintColor, style, ...props
 }: LiquidGlassTabBarProps) {
   const [selected, setSelected] = useState(defaultSelectedIndex)
   const screens = Children.toArray(children)
+  const candidate = selectedIndex ?? selected
+  const index = Number.isInteger(candidate) ? Math.max(0, Math.min(candidate, tabs.length - 1)) : 0
+  useLayoutEffect(() => { animatedIndex?.set(index) }, [animatedIndex, index])
   if (tabs.length < 1 || tabs.length > 5 || screens.length !== tabs.length) {
     throw new RangeError('LiquidGlassTabBar expects one to five tabs and one child per tab')
   }
-  const candidate = selectedIndex ?? selected
-  const index = Number.isInteger(candidate) ? Math.max(0, Math.min(candidate, tabs.length - 1)) : 0
 
   if (Platform.OS !== 'ios') {
     return <View {...props} style={[styles.root, style]}>{screens[index]}</View>

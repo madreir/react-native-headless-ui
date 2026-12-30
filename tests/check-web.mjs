@@ -103,14 +103,44 @@ try {
 
     await click('Next')
     await retry(() => evaluate("document.querySelector('#carousel [aria-label=Lichen]')?.getAttribute('aria-selected') === 'true'"), 'Carousel did not advance')
+    await retry(() => evaluate(`(() => {
+      const name = Array.from(document.querySelectorAll('#carousel [dir=auto]')).find((element) => element.textContent === 'Lichen');
+      return Math.abs(new DOMMatrix(getComputedStyle(name.parentElement).transform).m41 - 16 / 3) < 0.05;
+    })()`), 'Carousel shared scroll progress did not update Parallax')
 
     await click('Email alerts')
     await retry(() => evaluate("document.querySelector('[aria-label=\"Email alerts\"]')?.getAttribute('aria-checked') === 'true'"), 'Checkbox did not toggle')
+
+    const animatedCheckbox = "document.querySelector('#animated-checkbox [role=checkbox]')"
+    const checkboxColor = `getComputedStyle(${animatedCheckbox}).backgroundColor`
+    const initialColor = 'rgb(50, 42, 64)'
+    const checkedColor = 'rgb(101, 85, 42)'
+    await retry(() => evaluate(`${checkboxColor} === '${initialColor}'`), 'Animated Checkbox did not show its initial color')
+    const animatedBounds = await bounds(animatedCheckbox)
+    const checkboxX = animatedBounds.x + animatedBounds.width / 2
+    const checkboxY = animatedBounds.y + animatedBounds.height / 2
+    await sendMouse('mouseMoved', checkboxX, checkboxY, 0)
+    await delay(250)
+    await sendMouse('mousePressed', checkboxX, checkboxY, 1)
+    await retry(() => evaluate(`parseFloat(getComputedStyle(${animatedCheckbox}).opacity) < 0.95`), 'Animated Checkbox did not animate the pressed state')
+    assert.equal(await evaluate(`${animatedCheckbox}.getAttribute('aria-checked')`), 'false')
+    await evaluate(`
+      window.checkboxColors = new Set();
+      window.sampleCheckbox = setInterval(() => window.checkboxColors.add(${checkboxColor}), 16);
+    `)
+    await sendMouse('mouseReleased', checkboxX, checkboxY, 0)
+    await retry(() => evaluate(`${checkboxColor} === '${checkedColor}' && ${animatedCheckbox}.getAttribute('aria-checked') === 'true'`), 'Animated Checkbox did not animate the checked state')
+    assert.ok(await evaluate(`
+      clearInterval(window.sampleCheckbox);
+      [...window.checkboxColors].some((color) => color !== '${initialColor}' && color !== '${checkedColor}');
+    `), 'Animated Checkbox jumped directly to the checked color')
+    await retry(() => evaluate(`getComputedStyle(${animatedCheckbox}).opacity === '1'`), 'Animated Checkbox did not restore opacity after release')
 
     const volume = "document.querySelector('#controls [aria-label=Volume]')"
     const slider = await bounds(volume)
     await drag(slider.x + slider.width * 0.4, slider.y + slider.height / 2, slider.width * 0.4, 0)
     await retry(() => evaluate(`${volume}.getAttribute('aria-valuenow') === '80'`), 'Slider did not respond to dragging')
+    await retry(() => evaluate(`Math.abs(Number(getComputedStyle(${volume}.firstElementChild.firstElementChild).opacity) - 0.92) < 0.01`), 'Slider animatedPosition did not update its fill')
 
     await click('Open bottom sheet')
     const sheetHeadingOffset = `(() => {
@@ -276,6 +306,7 @@ try {
     assert.equal(await evaluate(`${combobox}.value`), 'Tokyo')
 
     await pressKey('ArrowDown', 'ArrowDown', 40)
+    assert.equal(await evaluate(comboActive), 'UTC')
     const clickOption = async (label) => {
       const { x, y, width, height } = await bounds(comboOption(label))
       await sendMouse('mousePressed', x + width / 2, y + height / 2, 1)
@@ -306,7 +337,10 @@ try {
     assert.match(api, /## Select/)
     assert.match(api, /## Combobox/)
     assert.ok(await evaluate("document.querySelectorAll('#upcoming [aria-disabled=true]').length >= 3"))
-    for (const label of ['Animated Number running in the browser', 'Carousel running in the browser', 'Liquid Glass tab bar running on iOS', 'Select open in the iOS demo']) {
+    for (const label of [
+      'Animated Number running in the browser', 'Carousel running in the browser', 'Liquid Glass tab bar running on iOS',
+      'Select open in the iOS demo', 'Combobox filtering time zones on iOS',
+    ]) {
       await retry(() => evaluate(`(() => {
         const image = Array.from(document.querySelectorAll('#media img')).find((element) => element.alt === ${JSON.stringify(label)});
         image?.scrollIntoView({ block: 'center' });

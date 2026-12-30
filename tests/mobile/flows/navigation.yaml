@@ -1,0 +1,46 @@
+appId: dev.headlessui.demo
+---
+- runFlow: ../start.yaml
+- runFlow:
+    file: ../open.yaml
+    env:
+      ID: tabs
+- tapOn: Dusk
+- assertVisible: Enjoy the hot springs
+- assertNotVisible: Walk along the lake
+- openLink: headless-ui-demo://component/segmented-control
+- assertVisible:
+    id: title-segmented-control
+- tapOn: Bus
+- assertVisible: 2h 10m
+- openLink: headless-ui-demo://component/accordion
+- assertVisible:
+    id: title-accordion
+- tapOn:
+    id: question-1
+- assertVisible: 'Choose a new arrival date.*'
+- openLink: headless-ui-demo://component/stepper
+- assertVisible:
+    id: title-stepper
+- tapOn: Continue
+- assertVisible: 2 travelers
+- tapOn: Continue
+- assertVisible: Ready to go
+- tapOn: Restart
+- assertVisible: Tokyo → Hakone
+- openLink: headless-ui-demo://component/pagination
+- assertVisible:
+    id: title-pagination
+- tapOn: Next page
+- assertVisible: Page 7 of 20
+- openLink: headless-ui-demo://component/breadcrumb
+- assertVisible:
+    id: title-breadcrumb
+- tapOn: Show full path
+- tapOn: Asia
+- assertVisible: Open Japan
+- openLink: headless-ui-demo://component/carousel
+- assertVisible:
+    id: title-carousel
+- tapOn: Go to Dusk
+- assertVisible: Dusk

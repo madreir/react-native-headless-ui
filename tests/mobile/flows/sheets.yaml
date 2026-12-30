@@ -1,0 +1,46 @@
+appId: dev.headlessui.demo
+---
+- runFlow: ../start.yaml
+- runFlow:
+    file: ../open.yaml
+    env:
+      ID: action-sheet
+- tapOn:
+    id: trigger
+- assertVisible:
+    text: Share
+    enabled: false
+# capture action-sheet
+- tapOn: Duplicate
+- assertVisible: Draft duplicated
+- tapOn:
+    id: trigger
+- tapOn: Cancel
+- assertVisible: Draft duplicated
+- openLink: headless-ui-demo://component/bottom-sheet
+- assertVisible:
+    id: title-bottom-sheet
+- tapOn:
+    id: trigger
+- assertVisible: Arrival station
+# capture bottom-sheet
+- tapOn: Kyoto
+- assertVisible: Arrival · Kyoto
+- tapOn:
+    id: trigger
+- swipe:
+    start: 50%,58%
+    end: 50%,97%
+    duration: 450
+- assertNotVisible: Arrival station
+- openLink: headless-ui-demo://component/image-viewer
+- assertVisible:
+    id: title-image-viewer
+- tapOn:
+    id: trigger
+- tapOn: Next image
+- assertVisible: Noon · 100%
+# capture image-viewer
+- tapOn: Close gallery
+- assertVisible:
+    id: trigger

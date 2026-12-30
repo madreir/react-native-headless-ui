@@ -14,6 +14,15 @@ import type { SnapPoint } from './sheet-positions.js'
 import { SheetContext, useBottomSheet } from './sheet-context.js'
 import type { BottomSheetMethods, BottomSheetState, SheetAnimationConfig } from './sheet-context.js'
 import { Pressable } from '../pressable.js'
+import { createPart } from './parts.js'
+
+const RootPart = createPart('BottomSheet.root', 'View', View)
+const PanelPart = createPart('BottomSheet.panel', 'View', Animated.View, true)
+const BackgroundPart = createPart('BottomSheet.background', 'View', Animated.View, true)
+const HandlePart = createPart('BottomSheet.handle', 'View', Animated.View, true)
+const IndicatorPart = createPart('BottomSheet.indicator', 'View', Animated.View, true)
+const ContentPart = createPart('BottomSheet.content', 'View', View)
+const BackdropPart = createPart('BottomSheet.backdrop', 'View', Animated.View, true)
 
 export type { BottomSheetMethods, BottomSheetState, SheetAnimationConfig, SnapPoint }
 export { useBottomSheet }
@@ -35,6 +44,8 @@ export interface BottomSheetBackdropProps extends BottomSheetHandleProps {
 }
 
 export interface BottomSheetProps {
+  animatedIndex?: SharedValue<number>
+  animatedPosition?: SharedValue<number>
   ref?: Ref<BottomSheetMethods>
   children?: ReactNode
   index?: number
@@ -71,7 +82,7 @@ export function BottomSheet({
   enableDynamicSizing = true, enablePanDownToClose = false, enableContentPanningGesture = true,
   enableHandlePanningGesture = true, maxDynamicContentSize = Infinity, containerHeight,
   topInset = 0, bottomInset = 0, overrideReduceMotion = ReduceMotion.System, animationConfigs = defaultOptions,
-  style, backgroundStyle, handleStyle, handleIndicatorStyle,
+  style, backgroundStyle, handleStyle, handleIndicatorStyle, animatedIndex, animatedPosition,
   handleComponent: Handle, backdropComponent: Backdrop, backgroundComponent: Background,
 }: BottomSheetProps) {
   const windowHeight = useWindowDimensions().height
@@ -86,9 +97,11 @@ export function BottomSheet({
     : undefined
   const heights = useMemo(() => resolveStops(snapPoints, available, dynamicHeight), [snapPoints, available, dynamicHeight])
   const heightsKey = heights.join(',')
-  const position = useSharedValue(windowHeight)
+  const internalPosition = useSharedValue(windowHeight)
+  const position = animatedPosition ?? internalPosition
   const expandedHeight = useSharedValue(windowHeight)
-  const activeIndex = useSharedValue(-1)
+  const internalIndex = useSharedValue(-1)
+  const activeIndex = animatedIndex ?? internalIndex
   const scrollOffset = useSharedValue(0)
   const draggingFrom = useSharedValue(0)
   const overtake = useSharedValue(0)
@@ -191,7 +204,7 @@ export function BottomSheet({
     } else {
       move(target, next, animationConfigs, false, next >= 0 || indexChanged || closing)
     }
-  }, [available, heightsKey, index])
+  }, [available, heightsKey, index, position, activeIndex])
 
   const highest = available - (heights.at(-1) ?? 0)
   const lowest = enablePanDownToClose ? available : available - (heights[0] ?? 0)
@@ -267,35 +280,35 @@ export function BottomSheet({
     }}>
       <KeyboardAvoidingView style={StyleSheet.absoluteFill} pointerEvents="box-none"
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <View
+        <RootPart
           style={[styles.viewport, { marginTop: topInset, marginBottom: bottomInset }]}
           pointerEvents="box-none"
           onLayout={(event) => setLayoutHeight(event.nativeEvent.layout.height + topInset + bottomInset)}
         >
           {Backdrop ? <Backdrop {...animatedProps} /> : null}
-          <Animated.View
+          <PanelPart
             style={[styles.sheet, style, motionStyle]}
             pointerEvents={!visible ? 'none' : 'auto'}
             accessibilityElementsHidden={!visible}
             importantForAccessibility={!visible ? 'no-hide-descendants' : 'auto'}
           >
             {Background === null ? null : Background ? <Background {...animatedProps} style={backgroundStyle} /> : (
-              <View pointerEvents="none" style={[StyleSheet.absoluteFill, backgroundStyle]} />
+              <BackgroundPart pointerEvents="none" style={[StyleSheet.absoluteFill, backgroundStyle]} />
             )}
             {Handle !== null ? (
               <GestureDetector gesture={handleGesture} touchAction="none">
-                <View collapsable={false} style={[styles.handle, handleStyle]}>
+                <HandlePart collapsable={false} style={[styles.handle, handleStyle]}>
                   {Handle ? <Handle {...animatedProps} /> : (
-                    <View style={[styles.indicator, handleIndicatorStyle]} />
+                    <IndicatorPart style={[styles.indicator, handleIndicatorStyle]} />
                   )}
-                </View>
+                </HandlePart>
               </GestureDetector>
             ) : null}
             <GestureDetector gesture={contentGesture} touchAction="pan-y">
-              <View collapsable={false} style={full}>{children}</View>
+              <ContentPart collapsable={false} style={full}>{children}</ContentPart>
             </GestureDetector>
-          </Animated.View>
-        </View>
+          </PanelPart>
+        </RootPart>
       </KeyboardAvoidingView>
     </SheetContext.Provider>
   )
@@ -326,15 +339,15 @@ export function BottomSheetBackdrop({
   void animatedPosition
 
   return (
-    <Animated.View style={[StyleSheet.absoluteFill, style, opacityStyle, pointerStyle]}>
-      <Pressable
+    <BackdropPart style={[StyleSheet.absoluteFill, style, opacityStyle, pointerStyle]}>
+      <Pressable part="BottomSheet.dismiss"
         accessibilityLabel={accessibilityLabel}
         accessible={pressBehavior !== 'none'}
         disabled={pressBehavior === 'none'}
         style={StyleSheet.absoluteFill}
         onPress={press}
       />
-    </Animated.View>
+    </BackdropPart>
   )
 }
 

@@ -1,0 +1,44 @@
+appId: dev.headlessui.demo
+---
+- runFlow: ../start.yaml
+- runFlow:
+    file: ../open.yaml
+    env:
+      ID: form
+- tapOn:
+    id: passenger-save
+- assertVisible: Enter at least two characters
+- tapOn:
+    id: passenger
+- inputText: Guest
+- pressKey: Enter
+- assertVisible: Choose a name other than Guest
+# capture form
+- tapOn:
+    id: passenger-reset
+- assertNotVisible: Choose a name other than Guest
+- tapOn:
+    id: window-seat
+- tapOn:
+    id: passenger
+- inputText: Kai
+- pressKey: Enter
+- assertVisible: Saved · Kai · Window
+# capture form-saved
+- tapOn:
+    id: passenger-reset
+- assertNotVisible: Saved · Kai · Window
+- openLink: headless-ui-demo://component/async-button
+- assertVisible:
+    id: title-async-button
+- tapOn:
+    id: offline
+- tapOn:
+    id: download
+- assertVisible: Offline · Retry
+# capture async-button
+- tapOn:
+    id: offline
+- tapOn:
+    id: download
+- assertVisible: Saved offline

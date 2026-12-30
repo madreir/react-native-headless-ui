@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
-import { Animated, Platform, StyleSheet, Text, View } from 'react-native'
+import { Platform, StyleSheet, Text, View } from 'react-native'
+import { interpolate, interpolateColor, useDerivedValue, useSharedValue, withTiming } from 'react-native-reanimated'
 import { AnimatedNumber } from 'react-native-headless-ui/animated-number'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from 'react-native-headless-ui/accordion'
 import { ActionSheet } from 'react-native-headless-ui/action-sheet'
@@ -8,13 +9,15 @@ import type { BottomSheetMethods } from 'react-native-headless-ui/bottom-sheet'
 import { Carousel } from 'react-native-headless-ui/carousel'
 import type { CarouselHandle } from 'react-native-headless-ui/carousel'
 import { Checkbox } from 'react-native-headless-ui/checkbox'
+import type { CheckboxState } from 'react-native-headless-ui/checkbox'
 import { Combobox } from 'react-native-headless-ui/combobox'
 import { Dialog, DialogBackdrop, DialogClose, DialogContent } from 'react-native-headless-ui/dialog'
 import { Field } from 'react-native-headless-ui/field'
-import { Parallax } from 'react-native-headless-ui/parallax'
 import { Pressable } from 'react-native-headless-ui/pressable'
 import { PressFeedback } from 'react-native-headless-ui/press-feedback'
 import { Radio, RadioGroup } from 'react-native-headless-ui/radio-group'
+import { useAnimatedState, useAnimatedStyle } from 'react-native-headless-ui/reanimated'
+import { ReanimatedParallax, useReanimatedCarousel } from 'react-native-headless-ui/reanimated/motion'
 import { Select } from 'react-native-headless-ui/select'
 import { SegmentedControl, SegmentList, Segment, SegmentIndicator } from 'react-native-headless-ui/segmented-control'
 import { Slider } from 'react-native-headless-ui/slider'
@@ -80,19 +83,19 @@ export function NumberDemo() {
 export function CarouselDemo() {
   const carousel = useRef<CarouselHandle>(null)
   const [index, setIndex] = useState(0)
-  const progress = useRef(new Animated.Value(0)).current
+  const carouselMotion = useReanimatedCarousel<(typeof colors)[number]>()
+  const slide = carouselMotion.progress
+  const progress = useDerivedValue(() => slide.get() / (colors.length - 1), [slide])
 
   return (
     <View style={s.carouselDemo}>
-      <Carousel ref={carousel} data={colors} itemWidth={275} gap={12} onIndexChange={(next) => {
-        setIndex(next)
-        Animated.timing(progress, { toValue: next / (colors.length - 1), duration: 240, useNativeDriver: Platform.OS !== 'web' }).start()
-      }} accessibilityLabel="Color swatches"
+      <Carousel ref={carousel} animation={carouselMotion.animation} scrollRef={carouselMotion.scrollRef}
+        data={colors} itemWidth={275} gap={12} onIndexChange={setIndex} accessibilityLabel="Color swatches"
         renderItem={({ item }) => (
           <View style={[s.swatch, { backgroundColor: item.color }]}>
-            <Parallax progress={progress} horizontal distance={16}>
+            <ReanimatedParallax progress={progress} horizontal distance={16}>
               <Text style={[s.swatchName, { color: item.tone }]}>{item.name}</Text>
-            </Parallax>
+            </ReanimatedParallax>
           </View>
         )}
         renderPagination={({ scrollToIndex }) => (
@@ -118,6 +121,8 @@ export function CarouselDemo() {
 export function ControlsDemo() {
   const [volume, setVolume] = useState(40)
   const [tab, setTab] = useState('preferences')
+  const position = useSharedValue(0.4)
+  const volumeMotion = useAnimatedStyle(() => ({ opacity: 0.6 + 0.4 * position.get() }), [position])
   return (
     <Tabs value={tab} onValueChange={setTab} style={s.controls}>
       <TabList style={s.tabList}>
@@ -144,7 +149,7 @@ export function ControlsDemo() {
             <Text style={s.text}>Volume</Text><Text style={s.muted}>{volume}%</Text>
           </View>
           <Slider accessibilityLabel="Volume" value={volume} onValueChange={setVolume} step={5}
-            trackStyle={s.sliderTrack} fillStyle={s.sliderFill} thumbStyle={s.sliderThumb} />
+            animatedPosition={position} trackStyle={s.sliderTrack} fillStyle={[s.sliderFill, volumeMotion]} thumbStyle={s.sliderThumb} />
         </View>
       </TabPanel>
       <TabPanel value="profile" keepMounted style={s.controlPanel}>
@@ -159,6 +164,27 @@ export function ControlsDemo() {
         </RadioGroup>
       </TabPanel>
     </Tabs>
+  )
+}
+
+export function AnimatedCheckboxDemo() {
+  const animation = useAnimatedState<CheckboxState>({ checked: false, pressed: false, focused: false, hovered: false, disabled: false })
+  const { state } = animation
+  const checked = useDerivedValue(() => withTiming(state.get().checked === true ? 1 : 0, { duration: 240 }), [state])
+  const pressed = useDerivedValue(() => withTiming(state.get().pressed ? 1 : 0, { duration: 120 }), [state])
+  const motion = useAnimatedStyle(() => ({
+    backgroundColor: interpolateColor(checked.get(), [0, 1], ['#322a40', '#65552a']),
+    opacity: interpolate(pressed.get(), [0, 1], [1, 0.7]),
+  }), [checked, pressed])
+
+  return (
+    <View style={s.selectDemo}>
+      <Checkbox accessibilityLabel="Animated email alerts" animation={animation} style={(current) => [
+        s.animatedCheckbox, current.focused && s.activeButton, motion,
+      ]}>
+        {({ checked }) => <Text style={s.text}>Email alerts {checked === true ? 'on' : 'off'}</Text>}
+      </Checkbox>
+    </View>
   )
 }
 
@@ -393,6 +419,7 @@ const s = StyleSheet.create({
   thumb: { width: 15, height: 15, backgroundColor: palette.ink, borderRadius: 8 },
   checkedThumb: { alignSelf: 'flex-end', backgroundColor: palette.accentInk },
   checkbox: { width: 21, height: 21, borderRadius: 4, borderWidth: 1, borderColor: palette.border, alignItems: 'center', justifyContent: 'center' },
+  animatedCheckbox: { alignSelf: 'flex-start', minHeight: 44, justifyContent: 'center', paddingHorizontal: 12, borderRadius: 8, borderWidth: 1, borderColor: 'transparent' },
   sliderTrack: { borderRadius: 4, height: 6, backgroundColor: palette.border, overflow: 'hidden' },
   sliderFill: { backgroundColor: palette.accent },
   sliderThumb: { width: 16, height: 16, marginLeft: -8, backgroundColor: palette.ink, borderRadius: 8 },

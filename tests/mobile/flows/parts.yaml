@@ -1,0 +1,32 @@
+appId: dev.headlessui.demo
+---
+- runFlow: ../start.yaml
+- runFlow:
+    file: ../open.yaml
+    env:
+      ID: parts
+- assertVisible: 'Comfort · 3 / 5'
+- tapOn:
+    id: comfort
+    point: 95%,50%
+- assertVisible: 'Comfort · 5 / 5'
+- tapOn:
+    id: comfort
+    point: 95%,50%
+- assertVisible: 'Comfort · 0 / 5'
+- openLink: headless-ui-demo://component/reanimated/drawer
+- assertVisible:
+    id: title-reanimated/drawer
+- tapOn:
+    id: trigger
+- tapOn: Osaka
+- assertVisible: Guide · Osaka
+- tapOn:
+    id: trigger
+- assertVisible: Close drawer
+- swipe:
+    start: 63%,26%
+    end: 5%,26%
+    duration: 300
+- assertNotVisible: Close drawer
+- assertVisible: Guide · Osaka

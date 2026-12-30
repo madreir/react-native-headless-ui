@@ -1,0 +1,52 @@
+appId: dev.headlessui.demo
+---
+- runFlow: ../start.yaml
+- runFlow:
+    file: ../open.yaml
+    env:
+      ID: calendar
+- tapOn:
+    id: days-2027-04-14
+- assertVisible: Selected · 2027-04-14
+- assertVisible:
+    id: days-2027-04-20
+    enabled: false
+- tapOn: Next month
+- assertVisible: May 2027
+- tapOn: Previous month
+- assertVisible: April 2027
+- openLink: headless-ui-demo://component/date-picker
+- assertVisible:
+    id: title-date-picker
+- tapOn:
+    id: pick-day
+- tapOn:
+    id: days-2027-04-15
+# capture date-picker
+- tapOn: Cancel
+- assertVisible: '.*2027-04-12.*'
+- tapOn:
+    id: pick-day
+- tapOn:
+    id: days-2027-04-15
+- tapOn: Apply
+- assertVisible: '.*2027-04-15.*'
+- openLink: headless-ui-demo://component/date-range-picker
+- assertVisible:
+    id: title-date-range-picker
+- tapOn:
+    id: days-2027-04-01
+- tapOn:
+    id: days-2027-04-30
+- assertVisible: Stay up to 14 nights
+# capture date-range-picker
+- tapOn:
+    id: days-2027-04-04
+- assertVisible: Apr 1 – Apr 4
+- tapOn: Clear dates
+- assertVisible: Choose dates
+- openLink: headless-ui-demo://component/time-picker
+- assertVisible:
+    id: title-time-picker
+- tapOn: 12-hour clock
+- assertVisible: '09:30'

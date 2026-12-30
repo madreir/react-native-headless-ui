@@ -1,0 +1,24 @@
+appId: dev.headlessui.demo
+---
+- runFlow: ../start.yaml
+- tapOn:
+    id: open-classic
+- assertVisible: Combobox
+- tapOn: Motion
+- assertVisible: Animated Number and Segmented Control
+- tapOn: Overlays
+- assertVisible: Bottom Sheet and Action Sheet
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: Liquid Glass
+      - assertVisible: Color studies
+      - tapOn: Settings
+      - assertVisible: This tab uses an SF Symbol and the system material.
+      - tapOn: Today
+      - assertVisible: Color studies
+- tapOn:
+    id: back
+- assertVisible:
+    id: catalog-search

@@ -1,0 +1,73 @@
+appId: dev.headlessui.demo
+---
+- runFlow: ../start.yaml
+- tapOn:
+    id: theme
+- tapOn:
+    id: catalog-search
+- inputText: otp
+- assertVisible:
+    id: open-otp-input
+- assertNotVisible:
+    id: open-field
+- tapOn:
+    id: open-otp-input
+- assertVisible:
+    id: title-otp-input
+- tapOn:
+    id: otp
+- inputText: '426819'
+- assertVisible: Code complete
+- tapOn:
+    id: reset
+- assertVisible: 0 of 6 digits
+- tapOn:
+    id: tab-Code
+- tapOn:
+    id: copy-code
+- assertVisible: Copied
+- tapOn:
+    id: back
+- tapOn: Clear
+- tapOn:
+    id: theme
+- tapOn:
+    id: group-Choices
+- assertVisible:
+    id: open-checkbox
+- tapOn:
+    id: open-checkbox
+- tapOn:
+    id: select-all
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertVisible: '.*3 / 3'
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertVisible:
+          id: select-all
+          text: 'checkbox, checked'
+- tapOn: Passport
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertVisible: '.*2 / 3'
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertVisible:
+          id: select-all
+          text: 'checkbox, mixed'
+- tapOn:
+    id: back
+- tapOn:
+    id: open-switch
+- tapOn:
+    id: train-switch
+- assertVisible: Notifications enabled · 0

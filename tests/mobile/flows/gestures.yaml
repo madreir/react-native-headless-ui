@@ -1,0 +1,57 @@
+appId: dev.headlessui.demo
+---
+- runFlow: ../start.yaml
+- runFlow:
+    file: ../open.yaml
+    env:
+      ID: slider
+- tapOn:
+    id: distance
+    point: 25%,50%
+- assertVisible: 5 km
+- swipe:
+    from:
+      id: distance
+    direction: RIGHT
+    duration: 450
+- assertVisible: 20 km
+- openLink: headless-ui-demo://component/range-slider
+- assertVisible:
+    id: title-range-slider
+- tapOn:
+    id: budget
+    point: 5%,50%
+- assertVisible: '\$25 – \$350'
+- tapOn:
+    id: budget
+    point: 90%,50%
+- assertVisible: '\$25 – \$450'
+- openLink: headless-ui-demo://component/split-view
+- assertVisible:
+    id: title-split-view
+- swipe:
+    from:
+      text: 'Resize panes.*'
+    direction: RIGHT
+    duration: 550
+- assertVisible: 'Day · [78][0-9]%'
+- openLink: headless-ui-demo://component/drag-to-snap
+- assertVisible:
+    id: title-drag-to-snap
+- swipe:
+    from:
+      id: snap
+    direction: RIGHT
+    duration: 520
+- assertVisible: Stop 3 of 3
+- tapOn: Stop 2
+- assertVisible: Stop 2 of 3
+- openLink: headless-ui-demo://component/hold-to-confirm
+- assertVisible:
+    id: title-hold-to-confirm
+- tapOn:
+    id: hold
+- assertVisible: Released too early
+- longPressOn:
+    id: hold
+- assertVisible: Trip archived

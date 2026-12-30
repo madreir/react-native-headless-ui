@@ -1,15 +1,32 @@
 import { useEffect, useMemo, useRef } from 'react'
-import { StyleSheet, Text, TextInput, View } from 'react-native'
-import type { StyleProp, TextInputProps, TextStyle, ViewProps } from 'react-native'
+import type { ComponentType } from 'react'
+import { StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native'
+import type { StyleProp, TextInputProps, TextProps, TextStyle, ViewProps } from 'react-native'
 import Animated, {
   cancelAnimation, Easing, ReduceMotion, useAnimatedProps, useAnimatedStyle, useSharedValue, withTiming,
 } from 'react-native-reanimated'
+import type { SharedValue } from 'react-native-reanimated'
 import { mod } from './internal/geometry.js'
 import { digitSlots, formatIntermediate, numberParts, prepareNumberFormat } from './internal/number-format.js'
+import { createPart } from './internal/parts.js'
 
 const AnimatedInput = Animated.createAnimatedComponent(TextInput)
 
-export interface AnimatedNumberProps extends ViewProps {
+const RootPart = createPart('AnimatedNumber.root', 'View', Animated.View, true)
+const RowPart = createPart('AnimatedNumber.row', 'View', View)
+const LiteralPart = createPart('AnimatedNumber.literal', 'Text', Text)
+const CountLabelPart = createPart('AnimatedNumber.countLabel', 'Text', Text)
+const CountPart = createPart('AnimatedNumber.count', 'View', View)
+const MeasurePart = createPart('AnimatedNumber.measure', 'Text', Text)
+const InputPart = createPart('AnimatedNumber.input', 'TextInput', AnimatedInput, true)
+const ViewportPart = createPart('AnimatedNumber.viewport', 'View', View)
+const StackPart = createPart('AnimatedNumber.stack', 'View', Animated.View, true)
+const DigitPart = createPart('AnimatedNumber.digit', 'Text', Text)
+
+type FontScaling = Pick<TextProps, 'allowFontScaling' | 'maxFontSizeMultiplier'>
+
+export interface AnimatedNumberProps extends ViewProps, FontScaling {
+  animatedValue?: SharedValue<number>
   value: number
   mode?: 'count' | 'roll'
   locale?: string | string[]
@@ -21,52 +38,78 @@ export interface AnimatedNumberProps extends ViewProps {
 
 const numberStyle = { fontVariant: ['tabular-nums'] } satisfies TextStyle
 
+function hasAnimatedStyle(style: unknown): boolean {
+  if (Array.isArray(style)) return style.some(hasAnimatedStyle)
+  return typeof style === 'object' && style !== null && 'viewDescriptors' in style
+}
+
 export function AnimatedNumber({
-  value, mode = 'roll', locale, formatOptions, duration = 360, lineHeight = 28, textStyle, ...props
+  value, mode = 'roll', locale, formatOptions, duration = 360, lineHeight = 28, textStyle, animatedValue,
+  allowFontScaling = true, maxFontSizeMultiplier, ...props
 }: AnimatedNumberProps) {
+  const { fontScale } = useWindowDimensions()
+  const scaling = { allowFontScaling, maxFontSizeMultiplier }
+  // Text scales its own line height. View height and translation are layout
+  // units, so only the digit viewport and its stride need an explicit scale.
+  const limit = maxFontSizeMultiplier && maxFontSizeMultiplier >= 1 ? maxFontSizeMultiplier : Infinity
+  const stride = Math.ceil(lineHeight * (allowFontScaling ? Math.min(fontScale, limit) : 1))
   const formatter = useMemo(() => new Intl.NumberFormat(locale, formatOptions), [locale, formatOptions])
   const format = useMemo(() => prepareNumberFormat(formatter), [formatter])
   const label = formatter.format(value)
   const previous = useRef(value)
   const direction = value < previous.current ? -1 : value > previous.current ? 1 : 0
-  useEffect(() => { previous.current = value }, [value])
+  const internalValue = useSharedValue(value)
+  const current = animatedValue ?? internalValue
+  const synced = useRef<SharedValue<number> | null>(null)
+  useEffect(() => {
+    const from = previous.current
+    previous.current = value
+    if (mode === 'roll' && !animatedValue) {
+      synced.current = null
+      return
+    }
+    const canTransition = synced.current === current && Number.isFinite(from) && Number.isFinite(value)
+    synced.current = current
+    current.set(canTransition
+      ? withTiming(value, { duration, easing: Easing.out(Easing.cubic), reduceMotion: ReduceMotion.System })
+      : value)
+  }, [animatedValue, current, duration, mode, value])
   const style = [numberStyle, textStyle, { lineHeight }]
+  const Label = hasAnimatedStyle(textStyle) ? Animated.Text : Text
   const canAnimate = Number.isFinite(value)
 
   return (
-    <View {...props} accessible accessibilityLabel={props.accessibilityLabel ?? label}>
-      <View
+    <RootPart {...props} accessible accessibilityLabel={props.accessibilityLabel ?? label}>
+      <RowPart
         style={styles.row}
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
         aria-hidden
         pointerEvents="none"
       >
-        {!canAnimate ? <Text style={style}>{label}</Text> : mode === 'count' ? (
-          <CountingNumber value={value} duration={duration} format={format} label={label} style={style} />
+        {!canAnimate ? <LiteralPart host={Label} {...scaling} style={style}>{label}</LiteralPart> : mode === 'count' ? (
+          <CountingNumber value={value} current={current} format={format} label={label} style={style} Label={Label} scaling={scaling} />
         ) : (
           digitSlots(numberParts(formatter, value, format.numerals, format.decimal), format.numerals).map((slot) => slot.digit < 0 ? (
-            <Text key={slot.key} style={style}>{slot.text}</Text>
+            <CountLabelPart host={Label} key={slot.key} {...scaling} style={style}>{slot.text}</CountLabelPart>
           ) : (
-            <RollingDigit key={slot.key} digit={slot.digit} direction={direction} duration={duration}
-              lineHeight={lineHeight} numerals={format.numerals} style={style} />
+            <RollingDigit key={slot.key} digit={slot.digit} direction={direction} duration={duration} Label={Label}
+              lineHeight={stride} numerals={format.numerals} style={style} scaling={scaling} />
           ))
         )}
-      </View>
-    </View>
+      </RowPart>
+    </RootPart>
   )
 }
 
 function CountingNumber({
-  value, duration, format, label, style,
+  value, current, format, label, style, Label, scaling,
 }: {
-  value: number; duration: number; format: ReturnType<typeof prepareNumberFormat>; label: string; style: StyleProp<TextStyle>
+  value: number; current: SharedValue<number>; format: ReturnType<typeof prepareNumberFormat>; label: string; style: StyleProp<TextStyle>
+  Label: ComponentType<TextProps>
+  scaling: FontScaling
 }) {
-  const current = useSharedValue(value)
   const initialLabel = useRef(label).current
-  useEffect(() => {
-    current.set(withTiming(value, { duration, easing: Easing.out(Easing.cubic), reduceMotion: ReduceMotion.System }))
-  }, [current, duration, value])
 
   const animatedProps = useAnimatedProps<TextInputProps & { text?: string }>(() => {
     'worklet'
@@ -75,23 +118,26 @@ function CountingNumber({
   })
 
   return (
-    <View>
-      <Text style={[style, styles.measure]}>{label}</Text>
-      <AnimatedInput
+    <CountPart>
+      <MeasurePart host={Label} {...scaling} style={[style, styles.measure]}>{label}</MeasurePart>
+      <InputPart
+        {...scaling}
         editable={false}
         underlineColorAndroid="transparent"
         defaultValue={initialLabel}
         style={[style, styles.input]}
         animatedProps={animatedProps}
       />
-    </View>
+    </CountPart>
   )
 }
 
 function RollingDigit({
-  digit, direction, duration, lineHeight, numerals, style,
+  digit, direction, duration, lineHeight, numerals, style, Label, scaling,
 }: {
   digit: number; direction: number; duration: number; lineHeight: number; numerals: string[]; style: StyleProp<TextStyle>
+  Label: ComponentType<TextProps>
+  scaling: FontScaling
 }) {
   const position = useSharedValue(digit + 10)
   useEffect(() => {
@@ -112,16 +158,16 @@ function RollingDigit({
   })
 
   return (
-    <View style={{ height: lineHeight, overflow: 'hidden' }}>
-      <Text style={[style, styles.measure]}>{numerals[digit]}</Text>
-      <Animated.View style={[styles.stack, transform]}>
+    <ViewportPart style={{ height: lineHeight, overflow: 'hidden' }}>
+      <MeasurePart host={Label} {...scaling} style={[style, styles.measure]}>{numerals[digit]}</MeasurePart>
+      <StackPart style={[styles.stack, transform]}>
         {Array.from({ length: 30 }, (_, index) => (
-          <Text key={index} style={[style, styles.digit, { height: lineHeight }]} numberOfLines={1}>
+          <DigitPart host={Label} key={index} {...scaling} style={[style, styles.digit, { height: lineHeight }]} numberOfLines={1}>
             {numerals[index % 10]}
-          </Text>
+          </DigitPart>
         ))}
-      </Animated.View>
-    </View>
+      </StackPart>
+    </ViewportPart>
   )
 }
 

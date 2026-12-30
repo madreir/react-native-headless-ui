@@ -1,0 +1,39 @@
+appId: dev.headlessui.demo
+---
+- runFlow: ../start.yaml
+- runFlow:
+    file: ../open.yaml
+    env:
+      ID: combobox
+- tapOn:
+    id: destination
+- inputText: 'Nar'
+- assertVisible:
+    text: Nara
+    enabled: false
+- inputText: 'zzz'
+- assertVisible: No matching destination
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - back
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - pressKey: Enter
+- assertNotVisible: No matching destination
+- tapOn:
+    id: destination
+- assertVisible: Kyoto
+- inputText: 'Tok'
+# Restrict selection to the results above the hint, outside keyboard suggestions.
+- tapOn:
+    text: Tokyo
+    above: 'Nara is unavailable on these dates.'
+- assertVisible: Next stop · Tokyo
+- tapOn:
+    id: destination
+- tapOn: Kyoto
+- assertVisible: Next stop · Kyoto

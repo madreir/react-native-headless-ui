@@ -1,0 +1,47 @@
+appId: dev.headlessui.demo
+---
+- runFlow: ../start.yaml
+- runFlow:
+    file: ../open.yaml
+    env:
+      ID: toast
+- tapOn:
+    id: trigger
+# capture toast
+- tapOn: 'Map downloaded, dismiss'
+- tapOn: 'Ready offline, dismiss'
+- assertNotVisible: 'Ready offline, dismiss'
+- openLink: headless-ui-demo://component/pressable
+- assertVisible:
+    id: title-pressable
+- tapOn:
+    id: bookmark
+- assertVisible: Bookmarked
+- openLink: headless-ui-demo://component/press-feedback
+- assertVisible:
+    id: title-press-feedback
+- tapOn:
+    id: favorite
+- assertVisible: In favorites
+- openLink: headless-ui-demo://component/collapse
+- assertVisible:
+    id: title-collapse
+- tapOn: Show itinerary
+- assertVisible: Lake Ashi at sunset
+# capture collapse
+- tapOn: Hide itinerary
+- assertNotVisible: Lake Ashi at sunset
+- openLink: headless-ui-demo://component/presence
+- assertVisible:
+    id: title-presence
+- tapOn: Hide message
+- assertNotVisible: Trip added to your list
+- tapOn: Show message
+- assertVisible: Trip added to your list
+- openLink: headless-ui-demo://component/reanimated/motion
+- assertVisible:
+    id: title-reanimated/motion
+- tapOn: Hide message
+- assertNotVisible: Trip added to your list
+- tapOn: Show message
+- assertVisible: Trip added to your list

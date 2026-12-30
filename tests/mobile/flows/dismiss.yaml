@@ -1,0 +1,35 @@
+appId: dev.headlessui.demo
+---
+- runFlow: ../start.yaml
+- runFlow:
+    file: ../open.yaml
+    env:
+      ID: dialog
+- tapOn:
+    id: trigger
+- assertVisible: Tokyo → Kyoto
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - back
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          point: 50%,15%
+- assertNotVisible: Tokyo → Kyoto
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - back
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          id: back
+- assertVisible:
+    id: catalog-search

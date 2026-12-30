@@ -1,0 +1,11 @@
+appId: dev.headlessui.demo
+---
+- openLink: headless-ui-demo://component/${ID}
+- runFlow:
+    when:
+      platform: iOS
+      visible: '^(Open|Открыть)$'
+    commands:
+      - tapOn: '^(Open|Открыть)$'
+- assertVisible:
+    id: title-${ID}

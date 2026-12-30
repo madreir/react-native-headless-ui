@@ -1,0 +1,63 @@
+appId: dev.headlessui.demo
+---
+- runFlow: ../start.yaml
+- runFlow:
+    file: ../open.yaml
+    env:
+      ID: field
+- tapOn:
+    id: email
+- inputText: foo
+- assertVisible: Enter a complete email address
+- inputText: '@example.com'
+- assertNotVisible: Enter a complete email address
+- openLink: headless-ui-demo://component/number-field
+- assertVisible:
+    id: title-number-field
+- tapOn: Increase
+- assertVisible: '\$108'
+- tapOn: Decrease
+- tapOn: Decrease
+- assertVisible: '\$36'
+- assertVisible:
+    text: Decrease
+    enabled: false
+- openLink: headless-ui-demo://component/pin-pad
+- assertVisible:
+    id: title-pin-pad
+- tapOn: '0'
+- tapOn: '8'
+- tapOn: '2'
+- tapOn: '7'
+- assertVisible: PIN complete
+# capture pin-pad
+- tapOn: Delete
+- assertVisible: Choose a four-digit PIN
+- tapOn: Clear
+- assertVisible:
+    text: Delete
+    enabled: false
+- openLink: headless-ui-demo://component/editable-text
+- assertVisible:
+    id: title-editable-text
+- tapOn: '.*Weekend in Kyoto.*'
+- tapOn:
+    id: trip-name
+- eraseText: 30
+- tapOn: Save
+- assertVisible: Give your trip a name
+# capture editable-text
+- tapOn: Cancel
+- assertVisible: '.*Weekend in Kyoto.*'
+- openLink: headless-ui-demo://component/combobox
+- assertVisible:
+    id: title-combobox
+- tapOn:
+    id: destination
+- inputText: Kyo
+# capture combobox
+# The Android keyboard can also offer Kyoto as a completion.
+- tapOn:
+    text: Kyoto
+    above: 'Nara is unavailable on these dates.'
+- assertVisible: Next stop · Kyoto

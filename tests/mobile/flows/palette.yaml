@@ -1,0 +1,23 @@
+appId: dev.headlessui.demo
+---
+- runFlow: ../start.yaml
+- runFlow:
+    file: ../open.yaml
+    env:
+      ID: color-picker
+- assertVisible: '#3255D8'
+- tapOn: Pine
+- assertVisible: '#187762'
+- tapOn:
+    id: color-saturation
+    point: 0%,50%
+- assertVisible: '#777777'
+- tapOn:
+    id: color-brightness
+    point: 50%,50%
+- assertVisible: '#808080'
+- tapOn: Iris
+- assertVisible: '#8054C4'
+- tapOn:
+    id: reset
+- assertVisible: '#3255D8'

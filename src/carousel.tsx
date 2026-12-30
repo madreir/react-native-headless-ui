@@ -6,6 +6,15 @@ import type {
 } from 'react-native'
 import { clamp, mod } from './internal/geometry.js'
 import { useNativeDriver, useSystemReducedMotion } from './internal/motion.js'
+import { useAnimationState } from './internal/animation.js'
+import type { StateAnimation } from './internal/animation.js'
+import { createPart } from './internal/parts.js'
+
+const RootPart = createPart('Carousel.root', 'View', View)
+const ViewportPart = createPart('Carousel.viewport', 'View', View)
+const GapPart = createPart('Carousel.gap', 'View', View)
+const ItemPart = createPart('Carousel.item', 'View', View)
+const PaginationPart = createPart('Carousel.pagination', 'View', View)
 
 export interface CarouselHandle {
   scrollToIndex: (index: number, animated?: boolean) => void
@@ -13,8 +22,19 @@ export interface CarouselHandle {
   previous: (animated?: boolean) => void
 }
 
+export interface CarouselState {
+  index: number
+  count: number
+  interacting: boolean
+  stride: number
+  loop: boolean
+}
+
 export interface CarouselProps<Item> {
+  testID?: string
   ref?: Ref<CarouselHandle>
+  scrollRef?: Ref<FlatList<Item>>
+  animation?: StateAnimation<CarouselState>
   data: readonly Item[]
   renderItem: (info: { item: Item; index: number; active: boolean }) => ReactNode
   keyExtractor?: (item: Item, index: number) => string
@@ -41,27 +61,36 @@ const AnimatedList = Animated.createAnimatedComponent(FlatList) as unknown as
 const carouselActions = [{ name: 'increment' }, { name: 'decrement' }]
 
 export function Carousel<Item>({
-  ref, data, renderItem, keyExtractor, initialIndex = 0, onIndexChange, itemWidth, gap = 0,
-  loop = false, autoPlayInterval, style, itemStyle, accessibilityLabel, renderPagination,
+  ref, scrollRef, animation, data, renderItem, keyExtractor, initialIndex = 0, onIndexChange, itemWidth, gap = 0,
+  loop = false, autoPlayInterval, testID, style, itemStyle, accessibilityLabel, renderPagination,
 }: CarouselProps<Item>) {
   const [width, setWidth] = useState(0)
-  const [index, setIndex] = useState(() => clamp(Math.trunc(initialIndex), 0, Math.max(0, data.length - 1)))
+  const [index, setIndex] = useState(() => clamp(Math.trunc(initialIndex) || 0, 0, Math.max(0, data.length - 1)))
   const [interacting, setInteracting] = useState(false)
   const list = useRef<FlatList<Item>>(null)
+  const setList = useCallback((instance: FlatList<Item> | null) => {
+    list.current = instance
+    if (typeof scrollRef === 'function') {
+      const cleanup = scrollRef(instance)
+      if (cleanup) return () => { list.current = null; cleanup() }
+    } else if (scrollRef) scrollRef.current = instance
+  }, [scrollRef])
   const active = useRef(index)
   const rawIndex = useRef(index)
   const offset = useRef(new Animated.Value(0)).current
   const reduced = useSystemReducedMotion()
   const count = data.length
   const circular = loop && count > 1
-  const effectiveGap = Math.max(0, gap)
-  const cardWidth = Math.max(1, Math.min(itemWidth ?? width, width || 1))
+  const effectiveGap = Number.isFinite(gap) ? Math.max(0, gap) : 0
+  const cardWidth = Math.max(1, Math.min(itemWidth != null && Number.isFinite(itemWidth) ? itemWidth : width, width || 1))
   const stride = cardWidth + effectiveGap
   const padding = Math.max(0, (width - cardWidth) / 2)
   const entries = useMemo(() => circular ? [...data, ...data, ...data] : data, [circular, data])
   const firstSection = circular ? count : 0
   const settleTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const leadingIndex = count ? Math.min(index, count - 1) : 0
+  useAnimationState(animation, { index: leadingIndex, count, interacting, stride: width ? stride : 0, loop: circular })
+  const Part = animation?.hosts.View ?? View
   const onChange = useRef(onIndexChange)
   onChange.current = onIndexChange
 
@@ -89,6 +118,8 @@ export function Carousel<Item>({
   }, [circular, count, firstSection, offset, stride, updateIndex])
 
   useEffect(() => {
+    clearTimeout(settleTimer.current)
+    setInteracting(false)
     if (!width || !count) return
     const next = clamp(active.current, 0, count - 1)
     const physical = firstSection + next
@@ -108,13 +139,13 @@ export function Carousel<Item>({
     const physical = candidates.reduce((nearest, candidate) =>
       Math.abs(rawIndex.current - candidate) < Math.abs(rawIndex.current - nearest) ? candidate : nearest, central)
     if (physical === rawIndex.current && logical === active.current) return
+    clearTimeout(settleTimer.current)
     rawIndex.current = physical
     list.current?.scrollToOffset({ offset: physical * stride, animated: animated && !reduced })
     updateIndex(logical)
     if (!animated || reduced) {
       settle(physical * stride)
     } else {
-      clearTimeout(settleTimer.current)
       settleTimer.current = setTimeout(() => settle(physical * stride), 650)
     }
   }, [circular, count, firstSection, reduced, settle, stride, updateIndex, width])
@@ -124,13 +155,13 @@ export function Carousel<Item>({
   useImperativeHandle(ref, () => ({ scrollToIndex, next, previous }), [scrollToIndex, next, previous])
 
   useEffect(() => {
-    if (!autoPlayInterval || reduced || interacting || count < 2) return
+    if (!autoPlayInterval || !Number.isFinite(autoPlayInterval) || reduced || interacting || count < 2 || !width) return
     const timer = setTimeout(() => {
       if (active.current === count - 1 && !circular) scrollToIndex(0)
       else next()
     }, Math.max(250, autoPlayInterval))
     return () => clearTimeout(timer)
-  }, [autoPlayInterval, circular, count, index, interacting, next, reduced, scrollToIndex])
+  }, [autoPlayInterval, circular, count, index, interacting, next, reduced, scrollToIndex, width])
 
   const onScroll = useMemo(() => Animated.event(
     [{ nativeEvent: { contentOffset: { x: offset } } }],
@@ -157,8 +188,8 @@ export function Carousel<Item>({
   const webItem = Platform.OS === 'web' ? { scrollSnapAlign: 'start' } as ViewStyle : null
 
   return (
-    <View style={style} onLayout={handleLayout}>
-      <View
+    <RootPart host={Part} testID={testID} style={style} onLayout={handleLayout}>
+      <ViewportPart
         accessibilityLabel={accessibilityLabel}
         accessibilityRole={accessibilityLabel ? 'adjustable' : undefined}
         accessibilityValue={accessibilityLabel && count ? { min: 1, max: count, now: leadingIndex + 1 } : undefined}
@@ -170,14 +201,14 @@ export function Carousel<Item>({
       >
         {width > 0 && count > 0 ? (
           <AnimatedList
-            ref={list}
+            ref={setList}
             horizontal
             style={webScroller}
             data={entries}
             initialScrollIndex={firstSection + leadingIndex}
             getItemLayout={(_, itemIndex) => ({ length: cardWidth, offset: itemIndex * stride, index: itemIndex })}
             contentContainerStyle={{ paddingHorizontal: padding }}
-            ItemSeparatorComponent={effectiveGap ? () => <View style={{ width: effectiveGap }} /> : undefined}
+            ItemSeparatorComponent={effectiveGap ? () => <GapPart style={{ width: effectiveGap }} /> : undefined}
             keyExtractor={(item, physical) => {
               const logical = mod(physical, count)
               return Math.floor(physical / count) + ':' + (keyExtractor?.(item, logical) ?? logical)
@@ -185,9 +216,9 @@ export function Carousel<Item>({
             renderItem={({ item, index: physical }) => {
               const logical = mod(physical, count)
               return (
-                <View style={[itemStyle, webItem, { width: cardWidth }]}>
+                <ItemPart host={Part} style={[itemStyle, webItem, { width: cardWidth }]}>
                   {renderItem({ item, index: logical, active: physical === firstSection + leadingIndex })}
-                </View>
+                </ItemPart>
               )
             }}
             showsHorizontalScrollIndicator={false}
@@ -199,6 +230,7 @@ export function Carousel<Item>({
             onScrollEndDrag={({ nativeEvent }) => {
               if (Platform.OS === 'web') return
               const target = nativeEvent.targetContentOffset?.x ?? nativeEvent.contentOffset.x
+              clearTimeout(settleTimer.current)
               settleTimer.current = setTimeout(() => settle(target), 150)
             }}
             onMomentumScrollBegin={() => clearTimeout(settleTimer.current)}
@@ -208,11 +240,11 @@ export function Carousel<Item>({
             }}
           />
         ) : null}
-      </View>
-      <View style={styles.pagination}>
+      </ViewportPart>
+      <PaginationPart style={styles.pagination}>
         {renderPagination?.({ index: leadingIndex, count, progress, scrollToIndex })}
-      </View>
-    </View>
+      </PaginationPart>
+    </RootPart>
   )
 }
 

@@ -43,21 +43,29 @@ export function BottomSheetModal<Data>({
 }: BottomSheetModalProps<Data>) {
   const registry = useContext(ModalRegistry)
   const sheet = useRef<BottomSheetMethods>(null)
-  const pendingDismiss = useRef(false)
-  const [presentation, setPresentation] = useState<{ data?: Data } | null>(null)
+  const generation = useRef(0)
+  const closing = useRef<'dismiss' | 'close' | null>(null)
+  const [presentation, setPresentation] = useState<{ id: number; data?: Data } | null>(null)
 
   const dismiss: BottomSheetMethods['close'] = (config) => {
-    pendingDismiss.current = true
+    closing.current = 'dismiss'
     if (sheet.current) sheet.current.forceClose(config)
     else setPresentation(null)
   }
   const onSheetClose = () => {
+    if (presentation?.id !== generation.current) return
+    const remove = closing.current === 'dismiss' || enableDismissOnClose
+    closing.current = 'close'
     onClose?.()
-    if (!pendingDismiss.current && !enableDismissOnClose) return
-    pendingDismiss.current = false
+    if (presentation.id !== generation.current) return
+    closing.current = null
+    if (!remove) return
+    generation.current++
     setPresentation(null)
     onDismiss?.()
   }
+
+  useEffect(() => () => { generation.current++ }, [])
 
   useEffect(() => {
     if (!registry || !name || !presentation) return
@@ -67,13 +75,16 @@ export function BottomSheetModal<Data>({
 
   useImperativeHandle(ref, () => ({
     present: (data) => {
-      pendingDismiss.current = false
-      if (sheet.current) sheet.current.snapToIndex(index)
-      setPresentation({ data })
+      // forceClose cannot be interrupted. A replacement needs its own sheet,
+      // and the old animation may still have a JS callback waiting to run.
+      if (!sheet.current || closing.current) generation.current++
+      else sheet.current.snapToIndex(index)
+      closing.current = null
+      setPresentation({ id: generation.current, data })
     },
     dismiss,
-    close: (config) => sheet.current?.close(config),
-    forceClose: (config) => sheet.current?.forceClose(config),
+    close: (config) => { closing.current ??= 'close'; sheet.current?.close(config) },
+    forceClose: (config) => { closing.current ??= 'close'; sheet.current?.forceClose(config) },
     collapse: (config) => sheet.current?.collapse(config),
     expand: (config) => sheet.current?.expand(config),
     snapToIndex: (next, config) => sheet.current?.snapToIndex(next, config),
@@ -84,7 +95,7 @@ export function BottomSheetModal<Data>({
   return (
     <Modal transparent visible animationType="none" onRequestClose={() => dismiss()}>
       <GestureHandlerRootView style={{ flex: 1 }} accessibilityViewIsModal>
-        <BottomSheet {...props} ref={sheet} index={index} onClose={onSheetClose}>
+        <BottomSheet key={presentation.id} {...props} ref={sheet} index={index} onClose={onSheetClose}>
           {typeof children === 'function' ? children({ data: presentation.data }) : children}
         </BottomSheet>
       </GestureHandlerRootView>

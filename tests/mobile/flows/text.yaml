@@ -1,0 +1,33 @@
+appId: dev.headlessui.demo
+---
+- runFlow: ../start.yaml
+- runFlow:
+    file: ../open.yaml
+    env:
+      ID: masked-input
+- tapOn:
+    id: reference
+- inputText: '123456'
+- assertVisible: '123-456'
+- assertVisible: 'Raw · 123456'
+- assertVisible: Complete
+# capture masked-input
+- pressKey: Backspace
+- assertVisible: '123-45'
+- assertVisible: 'Raw · 12345'
+- inputText: '0'
+- assertVisible: '123-450'
+- assertVisible: Complete
+- openLink: headless-ui-demo://component/text-area
+- assertVisible:
+    id: title-text-area
+- assertVisible: 240 left
+- tapOn: Insert itinerary
+- assertVisible: Scroll to read more
+# capture text-area
+- tapOn: Clear note
+- assertVisible: Grows as you type
+- tapOn:
+    id: notes
+- inputText: Hello
+- assertVisible: 235 left

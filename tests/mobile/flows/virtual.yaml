@@ -1,0 +1,51 @@
+appId: dev.headlessui.demo
+---
+- runFlow: ../start.yaml
+- runFlow:
+    file: ../open.yaml
+    env:
+      ID: data-table
+- tapOn:
+    id: tab-Hook
+- assertVisible: useDataTable · TSX
+# capture code
+- tapOn:
+    id: copy-code
+- assertVisible: Copied
+- tapOn:
+    id: tab-Code
+- assertVisible: Starter · TSX
+- assertVisible: Copy starter code
+- tapOn:
+    id: tab-Preview
+- scrollUntilVisible:
+    element:
+      id: all-tickets
+    direction: DOWN
+- tapOn:
+    id: all-tickets
+- assertVisible: '10,000 tickets'
+- tapOn:
+    id: ticket-00001
+- assertVisible: 1 selected
+- tapOn:
+    id: sort-id
+- assertVisible:
+    id: ticket-10000
+- tapOn:
+    id: ticket-10000
+- assertVisible: 2 selected
+# capture data-table
+- tapOn: Last row
+- assertVisible:
+    id: ticket-00001
+- tapOn:
+    id: ticket-00001
+- assertVisible: 1 selected
+- tapOn: First row
+- tapOn:
+    id: ticket-10000
+- assertVisible: 0 selected
+- tapOn: Close tickets
+- assertVisible:
+    id: all-tickets

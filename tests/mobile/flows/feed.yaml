@@ -1,0 +1,45 @@
+appId: dev.headlessui.demo
+---
+- runFlow: ../start.yaml
+- runFlow:
+    file: ../open.yaml
+    env:
+      ID: infinite-list
+- tapOn:
+    id: trigger
+- assertVisible: 4 of 12 cities
+# capture infinite-list
+- tapOn: Load four more
+- assertVisible: Page unavailable · Simulated error
+- assertVisible: Kyoto
+# capture list-error
+- tapOn: Retry page
+- scrollUntilVisible:
+    element: '8 of 12 cities'
+    direction: DOWN
+# iOS exposes rows below the clipped list as long as they fit on the
+# screen. Reveal the footer inside the dialog before tapping its button.
+- swipe:
+    start: 50%,65%
+    end: 50%,38%
+    duration: 480
+- scrollUntilVisible:
+    element: Load four more
+    direction: DOWN
+- tapOn: Load four more
+- assertVisible: City guides
+# On tall screens the last row can be in the accessibility tree while
+# remaining below the bottom edge of the modal. Scroll within the list.
+- swipe:
+    start: 50%,65%
+    end: 50%,33%
+    duration: 480
+- scrollUntilVisible:
+    element: '12 of 12 cities'
+    direction: DOWN
+- assertVisible: Fukuoka
+- assertNotVisible: Load four more
+# capture list-loaded
+- tapOn: Close guides
+- assertVisible:
+    id: trigger

@@ -1,0 +1,74 @@
+appId: dev.headlessui.demo
+---
+- runFlow: ../start.yaml
+- runFlow:
+    file: ../open.yaml
+    env:
+      ID: dialog
+- tapOn:
+    id: trigger
+- assertVisible: Tokyo → Kyoto
+# capture dialog
+- tapOn:
+    id: close-dialog
+- assertNotVisible: Tokyo → Kyoto
+- openLink: headless-ui-demo://component/alert-dialog
+- assertVisible:
+    id: title-alert-dialog
+- tapOn:
+    id: trigger
+# capture alert-dialog
+- tapOn: Cancel
+- tapOn:
+    id: trigger
+- tapOn:
+    id: confirm
+- assertVisible: Restore draft
+- tapOn:
+    id: undo
+- assertVisible: Delete draft
+- openLink: headless-ui-demo://component/popover
+- assertVisible:
+    id: title-popover
+- tapOn:
+    id: trigger
+- assertVisible: Flexible ticket
+# capture popover
+- tapOn: Got it
+- assertNotVisible: Flexible ticket
+- openLink: headless-ui-demo://component/menu
+- assertVisible:
+    id: title-menu
+- tapOn:
+    id: trigger
+- assertVisible:
+    text: Popularity
+    enabled: false
+# capture menu
+- tapOn: Rating
+- assertVisible: Sort by · Rating
+- openLink: headless-ui-demo://component/tooltip
+- assertVisible:
+    id: title-tooltip
+- longPressOn:
+    id: trigger
+- assertVisible: Includes one carry-on bag
+# capture tooltip
+- tapOn:
+    point: 50%,80%
+- openLink: headless-ui-demo://component/drawer
+- assertVisible:
+    id: title-drawer
+- tapOn:
+    id: trigger
+# capture drawer
+- tapOn: Osaka
+- assertVisible: Guide · Osaka
+- openLink: headless-ui-demo://component/select
+- assertVisible:
+    id: title-select
+- tapOn:
+    id: select-city
+# capture select
+- tapOn: Kyoto
+- assertVisible: '.*Kyoto.*'

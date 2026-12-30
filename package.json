@@ -1,6 +1,6 @@
 {
   "name": "react-native-headless-ui",
-  "version": "0.1.0",
+  "version": "2.0.0-rc.1",
   "description": "Unstyled React Native controls, motion and gestures",
   "type": "module",
   "sideEffects": false,
@@ -11,6 +11,14 @@
     "README.md"
   ],
   "exports": {
+    "./reanimated": {
+      "types": "./dist/reanimated.d.ts",
+      "default": "./dist/reanimated.js"
+    },
+    "./reanimated/motion": {
+      "types": "./dist/internal/reanimated-motion.d.ts",
+      "default": "./dist/internal/reanimated-motion.js"
+    },
     "./pressable": {
       "types": "./dist/pressable.d.ts",
       "default": "./dist/pressable.js"
@@ -106,31 +114,227 @@
     "./scroll-progress": {
       "types": "./dist/scroll-progress.d.ts",
       "default": "./dist/scroll-progress.js"
+    },
+    "./popover": {
+      "types": "./dist/popover.d.ts",
+      "default": "./dist/popover.js"
+    },
+    "./menu": {
+      "types": "./dist/menu.d.ts",
+      "default": "./dist/menu.js"
+    },
+    "./tooltip": {
+      "types": "./dist/tooltip.d.ts",
+      "default": "./dist/tooltip.js"
+    },
+    "./toast": {
+      "types": "./dist/toast.d.ts",
+      "default": "./dist/toast.js"
+    },
+    "./alert-dialog": {
+      "types": "./dist/alert-dialog.d.ts",
+      "default": "./dist/alert-dialog.js"
+    },
+    "./drawer": {
+      "types": "./dist/drawer.d.ts",
+      "default": "./dist/drawer.js"
+    },
+    "./command": {
+      "types": "./dist/command.d.ts",
+      "default": "./dist/command.js"
+    },
+    "./multi-select": {
+      "types": "./dist/multi-select.d.ts",
+      "default": "./dist/multi-select.js"
+    },
+    "./otp-input": {
+      "types": "./dist/otp-input.d.ts",
+      "default": "./dist/otp-input.js"
+    },
+    "./pin-pad": {
+      "types": "./dist/pin-pad.d.ts",
+      "default": "./dist/pin-pad.js"
+    },
+    "./number-field": {
+      "types": "./dist/number-field.d.ts",
+      "default": "./dist/number-field.js"
+    },
+    "./tags-input": {
+      "types": "./dist/tags-input.d.ts",
+      "default": "./dist/tags-input.js"
+    },
+    "./password-field": {
+      "types": "./dist/password-field.d.ts",
+      "default": "./dist/password-field.js"
+    },
+    "./search-field": {
+      "types": "./dist/search-field.d.ts",
+      "default": "./dist/search-field.js"
+    },
+    "./rating": {
+      "types": "./dist/rating.d.ts",
+      "default": "./dist/rating.js"
+    },
+    "./range-slider": {
+      "types": "./dist/range-slider.d.ts",
+      "default": "./dist/range-slider.js"
+    },
+    "./wheel-picker": {
+      "types": "./dist/wheel-picker.d.ts",
+      "default": "./dist/wheel-picker.js"
+    },
+    "./calendar": {
+      "types": "./dist/calendar.d.ts",
+      "default": "./dist/calendar.js"
+    },
+    "./date-picker": {
+      "types": "./dist/date-picker.d.ts",
+      "default": "./dist/date-picker.js"
+    },
+    "./date-range-picker": {
+      "types": "./dist/date-range-picker.d.ts",
+      "default": "./dist/date-range-picker.js"
+    },
+    "./time-picker": {
+      "types": "./dist/time-picker.d.ts",
+      "default": "./dist/time-picker.js"
+    },
+    "./progress": {
+      "types": "./dist/progress.d.ts",
+      "default": "./dist/progress.js"
+    },
+    "./avatar": {
+      "types": "./dist/avatar.d.ts",
+      "default": "./dist/avatar.js"
+    },
+    "./skeleton": {
+      "types": "./dist/skeleton.d.ts",
+      "default": "./dist/skeleton.js"
+    },
+    "./pagination": {
+      "types": "./dist/pagination.d.ts",
+      "default": "./dist/pagination.js"
+    },
+    "./stepper": {
+      "types": "./dist/stepper.d.ts",
+      "default": "./dist/stepper.js"
+    },
+    "./breadcrumb": {
+      "types": "./dist/breadcrumb.d.ts",
+      "default": "./dist/breadcrumb.js"
+    },
+    "./tree": {
+      "types": "./dist/tree.d.ts",
+      "default": "./dist/tree.js"
+    },
+    "./data-table": {
+      "types": "./dist/data-table.d.ts",
+      "default": "./dist/data-table.js"
+    },
+    "./reorderable-list": {
+      "types": "./dist/reorderable-list.d.ts",
+      "default": "./dist/reorderable-list.js"
+    },
+    "./zoom-view": {
+      "types": "./dist/zoom-view.d.ts",
+      "default": "./dist/zoom-view.js"
+    },
+    "./image-viewer": {
+      "types": "./dist/image-viewer.d.ts",
+      "default": "./dist/image-viewer.js"
+    },
+    "./collapsible-header": {
+      "types": "./dist/collapsible-header.d.ts",
+      "default": "./dist/collapsible-header.js"
+    },
+    "./split-view": {
+      "types": "./dist/split-view.d.ts",
+      "default": "./dist/split-view.js"
+    },
+    "./countdown": {
+      "types": "./dist/countdown.d.ts",
+      "default": "./dist/countdown.js"
+    },
+    "./hold-to-confirm": {
+      "types": "./dist/hold-to-confirm.d.ts",
+      "default": "./dist/hold-to-confirm.js"
+    },
+    "./editable-text": {
+      "types": "./dist/editable-text.d.ts",
+      "default": "./dist/editable-text.js"
+    },
+    "./highlight": {
+      "types": "./dist/highlight.d.ts",
+      "default": "./dist/highlight.js"
+    },
+    "./form": {
+      "types": "./dist/form.d.ts",
+      "default": "./dist/form.js"
+    },
+    "./async-button": {
+      "types": "./dist/async-button.d.ts",
+      "default": "./dist/async-button.js"
+    },
+    "./masked-input": {
+      "types": "./dist/masked-input.d.ts",
+      "default": "./dist/masked-input.js"
+    },
+    "./text-area": {
+      "types": "./dist/text-area.d.ts",
+      "default": "./dist/text-area.js"
+    },
+    "./infinite-list": {
+      "types": "./dist/infinite-list.d.ts",
+      "default": "./dist/infinite-list.js"
+    },
+    "./color-picker": {
+      "types": "./dist/color-picker.d.ts",
+      "default": "./dist/color-picker.js"
+    },
+    "./parts": {
+      "types": "./dist/parts.d.ts",
+      "default": "./dist/parts.js"
+    },
+    "./reanimated/drawer": {
+      "types": "./dist/reanimated-drawer.d.ts",
+      "default": "./dist/reanimated-drawer.js"
     }
   },
   "scripts": {
-    "build": "tsc -b tsconfig.json packages/liquid-glass/tsconfig.json",
-    "typecheck": "npm run build && tsc -p docs/tsconfig.json --noEmit && tsc -p example/tsconfig.json --noEmit",
+    "build": "tsc -b tsconfig.json packages/liquid-glass/tsconfig.json && node scripts/catalog.mjs",
+    "typecheck": "npm run build && tsc -p docs/tsconfig.json --noEmit && tsc -p example/tsconfig.json --noEmit && tsc -p tests/tsconfig.json --noEmit",
     "prepack": "npm run build",
     "docs:dev": "npm run build && vite --config docs/vite.config.ts",
     "docs:build": "npm run build && vite build --config docs/vite.config.ts",
-    "test": "npm run build && node --test tests/*.test.mjs",
-    "test:bundle": "npm run build && node scripts/verify-metro.mjs",
-    "test:web": "node scripts/check-web.mjs",
+    "test": "npm run build && node scripts/catalog.mjs --docs --check && node --test tests/*.test.mjs && npm run test:native",
+    "test:bundle": "npm run build && node tests/verify-metro.mjs",
+    "test:web": "node tests/check-web.mjs",
     "demo:start": "npm run build && npm run start --workspace example",
     "demo:ios": "npm run build && npm run ios --workspace example --",
-    "demo:android": "npm run build && npm run android --workspace example --"
+    "demo:android": "npm run build && npm run android --workspace example --",
+    "test:native": "jest --config tests/jest.config.cjs --runInBand",
+    "catalog": "npm run build && node scripts/catalog.mjs --docs",
+    "mcp": "node packages/mcp/src/server.mjs",
+    "test:consumer": "npm run build && node tests/consumer.mjs",
+    "test:minimum": "npm run build && node tests/consumer.mjs --minimum",
+    "test:mobile": "node tests/mobile/run.mjs",
+    "test:android-gestures": "node tests/mobile/android-gestures.mjs",
+    "test:android-a11y": "node tests/mobile/android-controls.mjs",
+    "test:ios-gestures": "ruby tests/mobile/ios-tests.rb",
+    "test:ios-a11y": "ruby tests/mobile/ios-tests.rb --audit",
+    "docs:pages": "npm run docs:build && node scripts/build-guide.mjs && node scripts/pages.mjs && node tests/pages.mjs"
   },
   "workspaces": [
     "packages/liquid-glass",
-    "example"
+    "example",
+    "packages/mcp"
   ],
   "peerDependencies": {
     "react": ">=19",
     "react-native": ">=0.79",
+    "react-native-gesture-handler": "^2.28.0",
     "react-native-reanimated": "^4.0.0",
-    "react-native-worklets": ">=0.4.0 <1",
-    "react-native-gesture-handler": "^2.28.0"
+    "react-native-worklets": ">=0.4.0 <1"
   },
   "peerDependenciesMeta": {
     "react-native-reanimated": {
@@ -144,20 +348,39 @@
     }
   },
   "devDependencies": {
+    "@babel/core": "^7.0.0",
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@react-native/jest-preset": "0.88.1",
     "@react-native/metro-config": "0.88.1",
+    "@testing-library/react-native": "^14.1.1",
+    "@types/jest": "^29.5.14",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "jest": "^29.7.0",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-native": "0.88.1",
     "react-native-gesture-handler": "2.33.1",
     "react-native-reanimated": "4.7.1",
-    "react-native-worklets": "0.13.1",
     "react-native-web": "^0.21.0",
+    "react-native-worklets": "0.13.1",
+    "test-renderer": "^1.3.4",
     "typescript": "^5.9.3",
-    "vite": "^7.0.0",
-    "@babel/core": "^7.0.0"
+    "vite": "^7.0.0"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/madreir/react-native-headless-ui.git"
+  },
+  "homepage": "https://madreir.github.io/react-native-headless-ui/",
+  "overrides": {
+    "@expo/fingerprint": {
+      "minimatch": "11.0.31"
+    },
+    "react-native-svg": {
+      "css-select": "7.0.0"
+    }
+  }
 }

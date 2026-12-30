@@ -1,0 +1,43 @@
+appId: dev.headlessui.demo
+---
+- runFlow: ../start.yaml
+- runFlow:
+    file: ../open.yaml
+    env:
+      ID: tree
+- tapOn: Postcards
+- assertVisible: Shinjuku
+- tapOn: Postcards
+- assertNotVisible: Shinjuku
+- openLink: headless-ui-demo://component/data-table
+- assertVisible:
+    id: title-data-table
+- tapOn: Fare
+- tapOn: 'Tokyo.*'
+- assertVisible: Selected · Kyoto, Tokyo
+- openLink: headless-ui-demo://component/avatar
+- assertVisible:
+    id: title-avatar
+- tapOn: Next host
+- assertVisible: Alex Cruz
+- openLink: headless-ui-demo://component/progress
+- assertVisible:
+    id: title-progress
+- tapOn: One more city
+- assertVisible: 80%
+- tapOn: One fewer city
+- assertVisible: 60%
+- openLink: headless-ui-demo://component/skeleton
+- assertVisible:
+    id: title-skeleton
+- assertNotVisible: 'Local guide.*'
+- tapOn: Loading
+- assertVisible: Local guide · Tokyo
+- openLink: headless-ui-demo://component/countdown
+- assertVisible:
+    id: title-countdown
+- tapOn: Start
+- tapOn: Pause
+- assertVisible: Start
+- tapOn: Reset
+- assertVisible: '00:15'

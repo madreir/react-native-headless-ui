@@ -28,7 +28,7 @@ export function PressFeedback({
 
   return (
     <Animated.View style={[animatedStyle, { transform: [{ scale }] }]}>
-      <Pressable {...props} style={style} onPressIn={handlePressIn} onPressOut={handlePressOut} />
+      <Pressable part="PressFeedback.button" {...props} style={style} onPressIn={handlePressIn} onPressOut={handlePressOut} />
     </Animated.View>
   )
 }

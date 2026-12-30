@@ -1,13 +1,32 @@
 import { useEffect } from 'react'
-import { I18nManager, StyleSheet, View } from 'react-native'
+import { I18nManager, StyleSheet } from 'react-native'
 import type { StyleProp, ViewProps, ViewStyle } from 'react-native'
 import { Gesture, GestureDetector } from 'react-native-gesture-handler'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import type { SharedValue } from 'react-native-reanimated'
 import { runOnJS } from 'react-native-worklets'
-import { clamp, quantize } from './internal/geometry.js'
-import { useControllableState } from './internal/state.js'
+import { clamp, quantize, numberBounds, stepValue } from './internal/geometry.js'
+import { isDisabled, useControllableState } from './internal/state.js'
+import { useAnimationState } from './internal/animation.js'
+import type { StateAnimation } from './internal/animation.js'
+import { createPart } from './internal/parts.js'
+
+const RootPart = createPart('Slider.root', 'View', Animated.View, true)
+const TrackPart = createPart('Slider.track', 'View', Animated.View, true)
+const FillPart = createPart('Slider.fill', 'View', Animated.View, true)
+const HandlePart = createPart('Slider.handle', 'View', Animated.View, true)
+const ThumbPart = createPart('Slider.thumb', 'View', Animated.View, true)
+
+export interface SliderState {
+  value: number
+  min: number
+  max: number
+  disabled: boolean
+}
 
 export interface SliderProps extends ViewProps {
+  animation?: StateAnimation<SliderState>
+  animatedPosition?: SharedValue<number>
   value?: number
   defaultValue?: number
   min?: number
@@ -23,21 +42,23 @@ export interface SliderProps extends ViewProps {
 const actions = [{ name: 'increment' }, { name: 'decrement' }]
 
 export function Slider({
-  value, defaultValue, min = 0, max = 100, step = 1, disabled = false, onValueChange,
-  trackStyle, fillStyle, thumbStyle, style, onLayout, accessibilityState, children, ...props
+  value, defaultValue, min = 0, max = 100, step = 1, disabled, onValueChange,
+  trackStyle, fillStyle, thumbStyle, style, onLayout, children, animation, animatedPosition, ...props
 }: SliderProps) {
-  const low = Math.min(min, max)
-  const high = Math.max(min, max)
+  const { low, high } = numberBounds(min, max)
   const [current, commit] = useControllableState(value, defaultValue ?? low, onValueChange)
-  const selected = quantize(current, low, high, step)
+  const selected = quantize(Number.isFinite(current) ? current : low, low, high, step)
   const range = high - low
   const rtl = I18nManager.isRTL
-  const position = useSharedValue(range ? (selected - low) / range : 0)
+  const locked = (disabled ?? isDisabled(props)) || !range
+  const internalPosition = useSharedValue(range ? (selected - low) / range : 0)
+  const position = animatedPosition ?? internalPosition
   const width = useSharedValue(0)
+  useAnimationState(animation, { value: selected, min: low, max: high, disabled: locked })
 
   useEffect(() => {
     position.set(range ? (selected - low) / range : 0)
-  }, [position, range, selected])
+  }, [position, range, selected, low, locked])
 
   const update = (x: number) => {
     'worklet'
@@ -55,15 +76,15 @@ export function Slider({
     if (value !== undefined) position.set(range ? (selected - low) / range : 0)
   }
 
-  const pan = Gesture.Pan().enabled(!disabled).activeOffsetX([-4, 4]).failOffsetY([-8, 8])
+  const pan = Gesture.Pan().enabled(!locked).activeOffsetX([-4, 4]).failOffsetY([-8, 8])
     .onStart((event) => { 'worklet'; update(event.x) })
     .onUpdate((event) => { 'worklet'; update(event.x) })
-    .onEnd((event) => { 'worklet'; end(event.x) })
+    .onEnd((event, success) => { 'worklet'; if (success) end(event.x) })
     .onFinalize((_event, success) => {
       'worklet'
       if (!success) position.set(range ? (selected - low) / range : 0)
     })
-  const tap = Gesture.Tap().enabled(!disabled)
+  const tap = Gesture.Tap().enabled(!locked)
     .onEnd((event, success) => { 'worklet'; if (success) end(event.x) })
   const thumbMotion = useAnimatedStyle(() => {
     'worklet'
@@ -77,42 +98,44 @@ export function Slider({
 
   return (
     <GestureDetector gesture={Gesture.Exclusive(pan, tap)} touchAction="pan-y">
-      <View
+      <RootPart
+        accessible
         {...props}
         collapsable={false}
         style={[styles.root, style]}
         accessibilityRole="adjustable"
-        accessibilityState={{ ...accessibilityState, disabled }}
+        accessibilityState={{ ...props.accessibilityState, disabled: locked }}
         aria-valuemin={low}
         aria-valuemax={high}
         aria-valuenow={selected}
-        accessibilityActions={actions}
-        onAccessibilityAction={({ nativeEvent: { actionName } }) => {
-          if (disabled) return
-          const increment = step > 0 ? step : range / 100
-          if (actionName === 'increment') commit(quantize(selected + increment, low, high, step))
-          if (actionName === 'decrement') commit(quantize(selected - increment, low, high, step))
+        accessibilityActions={locked ? [] : actions}
+        onAccessibilityAction={(event) => {
+          if (locked) return
+          const action = event.nativeEvent.actionName
+          if (action === 'increment' && selected < high) commit(stepValue(selected, 1, low, high, step))
+          if (action === 'decrement' && selected > low) commit(stepValue(selected, -1, low, high, step))
+          props.onAccessibilityAction?.(event)
         }}
         onLayout={(event) => {
           width.set(event.nativeEvent.layout.width)
           onLayout?.(event)
         }}
       >
-        <View pointerEvents="none" style={[styles.track, trackStyle]}>
-          <Animated.View style={[styles.fill, { transformOrigin: rtl ? 'right center' : 'left center' }, fillStyle, fillMotion]} />
-        </View>
-        <Animated.View pointerEvents="none" style={[styles.thumb, thumbMotion]}>
-          <View style={thumbStyle} />
-        </Animated.View>
+        <TrackPart pointerEvents="none" style={[styles.track, trackStyle]}>
+          <FillPart style={[styles.fill, { transformOrigin: rtl ? 'right center' : 'left center' }, fillStyle, fillMotion]} />
+        </TrackPart>
+        <HandlePart pointerEvents="none" style={[styles.thumb, thumbMotion]}>
+          <ThumbPart style={thumbStyle} />
+        </HandlePart>
         {children}
-      </View>
+      </RootPart>
     </GestureDetector>
   )
 }
 
 const styles = StyleSheet.create({
-  root: { minHeight: 32, justifyContent: 'center' },
+  root: { minHeight: 32, justifyContent: 'center', direction: 'ltr' },
   track: { height: 4 },
   fill: { ...StyleSheet.absoluteFill },
-  thumb: { position: 'absolute', left: 0 },
+  thumb: { position: 'absolute', start: 0 },
 })

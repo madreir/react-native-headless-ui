@@ -2,7 +2,8 @@ import { StrictMode, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
-import { CarouselDemo, ComboboxDemo, ControlsDemo, NumberDemo, OverlayDemo, SelectDemo, SheetsDemo, ToggleGroupDemo } from '../../examples/showcase'
+import entries from '../../examples/catalog.json'
+import { AnimatedCheckboxDemo, CarouselDemo, ComboboxDemo, ControlsDemo, NumberDemo, OverlayDemo, SelectDemo, SheetsDemo, ToggleGroupDemo } from '../../examples/showcase'
 import './styles.css'
 
 const groups = [
@@ -10,12 +11,12 @@ const groups = [
   { title: 'Live examples', entries: [
     ['Animated Number', 'animated-number'], ['Carousel', 'carousel'], ['Controls', 'controls'],
     ['Bottom Sheet & Actions', 'sheets'], ['Dialog, Accordion & Swipe', 'overlays'], ['Toggle Group', 'toggle-group'], ['Select', 'select'],
-    ['Combobox', 'combobox'],
+    ['Combobox', 'combobox'], ['Animated Checkbox', 'animated-checkbox'],
   ] },
   { title: 'Reference', entries: [['Public imports', 'reference'], ['Media', 'media'], ['Upcoming', 'upcoming']] },
 ]
 
-const upcoming = ["Menu","Popover","Tooltip","Toast","SecureView","OTP Input","Range Slider","Progress Ring","Wheel Picker","Collapsible Header","Image Viewer","Animated Text","Drag to Reorder","Pinch to Zoom","Stagger","Shake","Pulse"]
+const upcoming = ['SecureView', 'Progress Ring', 'Animated Text', 'Stagger', 'Shake', 'Pulse']
 
 const reference = [
   ['pressable', 'Pressable', 'State-based rendering for pressed, focused, hovered and disabled controls.'],
@@ -30,7 +31,7 @@ const reference = [
   ['tabs', 'Tabs, TabList, Tab, TabPanel, TabIndicator', 'Selected panels and an optional animated indicator.'],
   ['segmented-control', 'SegmentedControl, SegmentList, Segment, SegmentIndicator', 'Single-selection control with a sliding indicator.'],
   ['accordion', 'Accordion, AccordionItem, AccordionTrigger, AccordionContent', 'Single or multiple panels animated to their measured height.'],
-  ['dialog', 'Dialog, DialogBackdrop, DialogContent, DialogClose', 'Native modal container with independently styled parts.'],
+  ['dialog', 'Dialog, DialogBackdrop, DialogContent, DialogClose', 'Native modal container with an optional trigger and independently styled parts.'],
   ['bottom-sheet', 'BottomSheet, BottomSheetModal, BottomSheetScrollView', 'Drag between stops, coordinate scrollables and control through a ref.'],
   ['action-sheet', 'ActionSheet', 'Async and destructive actions composed on a BottomSheetModal.'],
   ['carousel', 'Carousel', 'Virtualized snapping, optional looping and animated pagination progress.'],
@@ -42,7 +43,14 @@ const reference = [
   ['drag-to-snap', 'useDragToSnap', 'Drag along one axis and settle at the nearest projected snap point.'],
   ['scroll-progress', 'useScrollProgress', 'Drive an animated value directly from a scroll view.'],
   ['parallax', 'Parallax', 'Apply an offset linked to animated progress.'],
+  ['parts', 'Parts, usePressableState', 'Style or replace named native parts in a subtree.'],
+  ['reanimated/drawer', 'ReanimatedDrawer', 'Track a drawer gesture and transition with a shared value.'],
+  ['reanimated', 'AnimatedParts, useAnimatedState, useAnimatedStyle', 'Opt components into shared state and animated styles.'],
+  ['reanimated/motion', 'Reanimated scroll and motion', 'Shared scroll progress and Reanimated effects.'],
 ]
+for (const { id, name, summary } of entries) {
+  if (!reference.some(([path]) => path === id)) reference.push([id, name, summary])
+}
 
 function Code({ children }: { children: string }) {
   const [copied, setCopied] = useState(false)
@@ -80,6 +88,7 @@ const mediaLabels: Record<string, string> = {
   'carousel': 'Carousel running in the browser',
   'liquid-glass': 'Liquid Glass tab bar running on iOS',
   'select': 'Select open in the iOS demo',
+  'combobox': 'Combobox filtering time zones on iOS',
 }
 
 function App() {
@@ -94,7 +103,7 @@ function App() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <header className="top">
         <a href="#" className="wordmark"><span aria-hidden="true" className="mark"><i /><i /><i /></span>Headless UI<span className="rn-label">React Native</span></a>
-        <div className="top-links"><a href="#examples">Playground</a><a href="#reference">API</a><a href="./llms.txt">LLM docs</a><span>v0.1.0</span></div>
+        <div className="top-links"><a href="#examples">Playground</a><a href="#reference">API</a><a href="https://madreir.github.io/react-native-headless-ui/">Guide</a><a href="./llms.txt">LLM docs</a><span>v2.0.0-rc.1</span></div>
       </header>
       <div className="layout">
         <aside aria-label="Documentation navigation">
@@ -116,7 +125,8 @@ function App() {
             <p className="eyebrow">React Native component library</p>
             <h1>Headless UI for<br /><em>native interactions.</em></h1>
             <p>Controls, sheets, and motion with flexible styling. Try the components on the web and import each one by its own package path.</p>
-            <Code>{'npm install react-native-headless-ui'}</Code>
+            <p>Download the core package from <a href="https://github.com/madreir/react-native-headless-ui/releases/tag/v2.0.0-rc.1">GitHub Releases</a>, then install it in your app.</p>
+            <Code>{'npm install ./react-native-headless-ui-2.0.0-rc.1.tgz'}</Code>
           </section>
           <section id="examples" className="section">
             <h2>Playground</h2>
@@ -130,6 +140,7 @@ function App() {
               <Example id="toggle-group" title="Toggle Group" code={toggleExample}><ToggleGroupDemo /></Example>
               <Example id="select" title="Select" code={selectExample}><SelectDemo /></Example>
               <Example id="combobox" title="Combobox" code={comboboxExample}><ComboboxDemo /></Example>
+              <Example id="animated-checkbox" title="Animated Checkbox" code={animatedCheckboxExample}><AnimatedCheckboxDemo /></Example>
             </div>
           </section>
           <section id="bundle-size" className="section prose">
@@ -147,10 +158,10 @@ function App() {
           </section>
           <section id="reference" className="section">
             <h2>Public imports</h2>
-            <p className="intro">Use <code>react-native-headless-ui/</code> followed by the path in the first column.</p>
+            <p className="intro">Use <code>react-native-headless-ui/</code> followed by the path in the first column. See the <a href="./components.md">React Native recipes</a> and <a href="./mcp.md">MCP setup</a>.</p>
             <div className="table-wrap">
               <table><thead><tr><th>Subpath</th><th>Exports</th><th>Behavior</th></tr></thead>
-              <tbody>{reference.map(([path, name, details]) => <tr key={path}><th scope="row"><code>{path}</code></th><td>{name}</td><td>{details}</td></tr>)}</tbody></table>
+              <tbody>{reference.map(([path, name, details]) => <tr key={path}><th scope="row"><a href={'https://madreir.github.io/react-native-headless-ui/components/' + path.replaceAll('/', '-') + '/'}><code>{path}</code></a></th><td>{name}</td><td>{details}</td></tr>)}</tbody></table>
             </div>
           </section>
           <section id="media" className="section">
@@ -160,7 +171,7 @@ function App() {
                 {capturedMedia.map(([path, url]) => {
                   const name = path.split('/').at(-1)?.split('.')[0] ?? ''
                   const label = mediaLabels[name] ?? name
-                  const portrait = name === 'liquid-glass' || name === 'select'
+                  const portrait = name === 'liquid-glass' || name === 'select' || name === 'combobox'
                   return <figure key={path} className={portrait ? 'portrait-media' : undefined}>{path.endsWith('.mp4')
                     ? <video src={String(url)} controls muted playsInline aria-label={label} />
                     : <img src={String(url)} alt={label} loading="lazy" />}
@@ -176,7 +187,7 @@ function App() {
               {upcoming.map((name) => <li key={name}><span aria-disabled="true">{name}<small>Soon</small></span></li>)}
             </ul>
           </section>
-          <footer>react-native-headless-ui · v0.1.0</footer>
+          <footer>react-native-headless-ui · v2.0.0-rc.1</footer>
         </main>
       </div>
     </GestureHandlerRootView>
@@ -187,6 +198,22 @@ const importExample = "import { Checkbox } from 'react-native-headless-ui/checkb
 const numberExample = "import { AnimatedNumber } from 'react-native-headless-ui/animated-number'\n\n<AnimatedNumber\n  value={balance}\n  mode=\"roll\"\n  locale=\"en-US\"\n  formatOptions={{ style: 'currency', currency: 'USD' }}\n  lineHeight={62}\n  textStyle={{ fontSize: 53 }}\n/>"
 const carouselExample = "import { Carousel } from 'react-native-headless-ui/carousel'\n\n<Carousel\n  data={swatches}\n  itemWidth={275}\n  gap={12}\n  renderItem={({ item }) => <Swatch {...item} />}\n  onIndexChange={setIndex}\n/>"
 const controlsExample = "import { Checkbox } from 'react-native-headless-ui/checkbox'\n\n<Checkbox style={({ pressed }) => [styles.row, pressed && styles.pressed]}>\n  {({ checked }) => <Label checked={checked}>Email alerts</Label>}\n</Checkbox>"
+const animatedCheckboxExample = `import { Checkbox, type CheckboxState } from 'react-native-headless-ui/checkbox'
+import { useAnimatedState, useAnimatedStyle } from 'react-native-headless-ui/reanimated'
+import { interpolateColor, useDerivedValue, withTiming } from 'react-native-reanimated'
+
+const animation = useAnimatedState<CheckboxState>({
+  checked: false, pressed: false, focused: false, hovered: false, disabled: false,
+})
+const { state } = animation
+const progress = useDerivedValue(() => withTiming(state.get().checked === true ? 1 : 0), [state])
+const motion = useAnimatedStyle(() => ({
+  backgroundColor: interpolateColor(progress.get(), [0, 1], ['#322a40', '#65552a']),
+}), [progress])
+
+<Checkbox accessibilityLabel="Email alerts" animation={animation} style={[styles.checkbox, motion]}>
+  {({ checked }) => <Text>Email alerts {checked === true ? 'on' : 'off'}</Text>}
+</Checkbox>`
 const toggleExample = `import { ToggleGroup, ToggleGroupItem } from 'react-native-headless-ui/toggle-group'
 
 <ToggleGroup multiple defaultValue={['bold']} accessibilityLabel="Text formatting">

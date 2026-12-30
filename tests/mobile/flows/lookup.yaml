@@ -1,0 +1,24 @@
+appId: dev.headlessui.demo
+---
+- runFlow: ../start.yaml
+- tapOn:
+    id: catalog-search
+- inputText: 'phone input mask'
+- assertVisible:
+    id: open-masked-input
+- assertNotVisible:
+    id: open-field
+- tapOn: Clear
+- tapOn:
+    id: catalog-search
+- inputText: 'DialogClose'
+- assertVisible:
+    id: open-dialog
+- tapOn: Clear
+- tapOn:
+    id: catalog-search
+- inputText: 'zzzzzz'
+- assertVisible: No components found
+- tapOn: Clear filters
+- assertVisible:
+    id: open-field

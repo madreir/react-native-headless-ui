@@ -1,0 +1,62 @@
+appId: dev.headlessui.demo
+---
+- runFlow: ../start.yaml
+- runFlow:
+    file: ../open.yaml
+    env:
+      ID: animated-number
+- assertVisible: '\$950'
+- tapOn: Add 75
+- assertVisible: '\$1,025'
+- tapOn: Subtract 75
+- assertVisible: '\$950'
+- openLink: headless-ui-demo://component/reanimated
+- assertVisible:
+    id: title-reanimated
+- longPressOn:
+    id: animated-press
+- assertVisible: Press and hold
+- openLink: headless-ui-demo://component/scroll-progress
+- assertVisible:
+    id: title-scroll-progress
+- swipe:
+    from:
+      id: progress-scroll
+    direction: UP
+    duration: 480
+- runFlow:
+    when:
+      notVisible: Himeji
+    commands:
+      - swipe:
+          from:
+            id: progress-scroll
+          direction: UP
+          duration: 420
+- assertVisible: Himeji
+- openLink: headless-ui-demo://component/collapsible-header
+- assertVisible:
+    id: title-collapsible-header
+- swipe:
+    from:
+      id: collapsing
+    direction: UP
+    duration: 480
+- runFlow:
+    when:
+      notVisible: Himeji
+    commands:
+      - swipe:
+          from:
+            id: collapsing
+          direction: UP
+          duration: 420
+- assertVisible: Himeji
+- assertVisible: City guides
+- openLink: headless-ui-demo://component/highlight
+- assertVisible:
+    id: title-highlight
+- tapOn: Clear
+- tapOn: Highlight words
+- inputText: 'train'
+- assertVisible: 'From Kyoto Station.*'

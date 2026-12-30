@@ -4,8 +4,11 @@
     "slug": "headless-ui-demo",
     "version": "0.1.0",
     "scheme": "headless-ui-demo",
+    "plugins": ["./plugins/with-workspace-inputs.cjs"],
     "orientation": "portrait",
     "ios": {
+      "userInterfaceStyle": "automatic",
+      "infoPlist": { "UIViewControllerBasedStatusBarAppearance": false },
       "bundleIdentifier": "dev.headlessui.demo",
       "supportsTablet": true
     },

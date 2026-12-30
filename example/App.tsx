@@ -1,91 +1,89 @@
-import { useState } from 'react'
-import { Platform, ScrollView, StatusBar, StyleSheet, Text, View } from 'react-native'
+import { useCallback, useEffect, useState } from 'react'
+import { BackHandler, Keyboard, Linking, StatusBar, View, useColorScheme } from 'react-native'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context'
-import { Tabs, Tab, TabIndicator, TabList, TabPanel } from 'react-native-headless-ui/tabs'
-import { CarouselDemo, ComboboxDemo, ControlsDemo, NumberDemo, OverlayDemo, SelectDemo, SheetsDemo, ToggleGroupDemo } from '../examples/showcase'
-import { MotionDemo, SheetContentDemo } from './src/ExtraDemos'
-import { GlassDemo } from './src/GlassDemo'
-
-const destinations = [
-  { key: 'controls', label: 'Controls' },
-  { key: 'motion', label: 'Motion' },
-  { key: 'sheets', label: 'Overlays' },
-  ...(Platform.OS === 'ios' ? [{ key: 'glass', label: 'Liquid Glass' }] : []),
-]
+import ClassicExamples from './src/ClassicExamples'
+import { Catalog } from './src/studio/Catalog'
+import { Detail } from './src/studio/Detail'
+import { Trip } from './src/studio/Trip'
+import { catalog, routeFromUrl } from './src/studio/library'
+import type { Mode, Route } from './src/studio/library'
+import { ArrowLeft, BookOpen, Moon, Sun } from './src/studio/icons'
+import { Logomark } from './src/studio/Landscape'
+import { dark, IconButton, light, styles, Theme, Txt } from './src/studio/ui'
 
 export default function App() {
-  const [active, setActive] = useState('controls')
+  const system = useColorScheme()
+  const [night, setNight] = useState<boolean>()
+  const [{ route, mode, key }, setLocation] = useState<{ route: Route; mode: Mode; key: number }>({
+    route: 'catalog', mode: 'Preview', key: 0,
+  })
+  const c = (night ?? system === 'dark') ? dark : light
+  const home = route === 'catalog'
+  const navigate = useCallback((route: Route, mode: Mode = 'Preview') => {
+    Keyboard.dismiss()
+    setLocation(({ key }) => ({ route, mode, key: key + 1 }))
+  }, [])
+  useEffect(() => {
+    let current = true
+    function open(url: string) {
+      const target = routeFromUrl(url)
+      if (target) navigate(target.route, target.mode)
+    }
+    Linking.getInitialURL().then((url) => { if (url && current) open(url) })
+    const subscription = Linking.addEventListener('url', ({ url }) => { current = false; open(url) })
+    return () => { current = false; subscription.remove() }
+  }, [navigate])
+  useEffect(() => {
+    const back = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (!home) navigate('catalog')
+      return !home
+    })
+    return () => back.remove()
+  }, [navigate, home])
+
+  const subtitle = route === 'trip' ? 'Trip planner' : route === 'classic' ? 'Original demos'
+    : catalog.find((entry) => entry.id === route)?.group
   return (
-    <GestureHandlerRootView style={styles.root}>
+    <GestureHandlerRootView style={[styles.flex, { backgroundColor: c.bg }]}>
       <SafeAreaProvider>
-        <StatusBar barStyle="light-content" />
-        <SafeAreaView style={styles.root} edges={active === 'glass' ? ['top'] : ['top', 'bottom']}>
-          <View style={styles.header}>
-            <Text style={styles.kicker}>REACT NATIVE</Text>
-            <Text accessibilityRole="header" style={styles.title}>Headless UI</Text>
-          </View>
-          <Tabs value={active} onValueChange={setActive} style={styles.root}>
-            <TabList style={styles.navigation}>
-              <TabIndicator style={styles.indicator} />
-              {destinations.map(({ key, label }) => (
-                <Tab key={key} value={key} style={styles.destination}>
-                  {({ selected }) => <Text style={selected ? styles.selected : styles.label}>{label}</Text>}
-                </Tab>
-              ))}
-            </TabList>
-            <TabPanel value="controls" style={styles.root}>
-              <ScrollView automaticallyAdjustKeyboardInsets keyboardShouldPersistTaps="handled" contentContainerStyle={styles.page}>
-                <Demo title="Form controls"><ControlsDemo /></Demo>
-                <Demo title="Select"><SelectDemo /></Demo>
-                <Demo title="Combobox"><ComboboxDemo /></Demo>
-                <Demo title="Toggle Group"><ToggleGroupDemo /></Demo>
-                <Demo title="Carousel and Parallax"><CarouselDemo /></Demo>
-              </ScrollView>
-            </TabPanel>
-            <TabPanel value="motion" style={styles.root}>
-              <ScrollView contentContainerStyle={styles.page}>
-                <Demo title="Animated Number and Segmented Control"><NumberDemo /></Demo>
-                <MotionDemo />
-              </ScrollView>
-            </TabPanel>
-            <TabPanel value="sheets" style={styles.root}>
-              <ScrollView contentContainerStyle={styles.page}>
-                <Demo title="Bottom Sheet and Action Sheet"><SheetsDemo /></Demo>
-                <Demo title="Scrollables and Text Input"><SheetContentDemo /></Demo>
-                <Demo title="Dialog, Accordion, and Swipeable"><OverlayDemo /></Demo>
-              </ScrollView>
-            </TabPanel>
-            {Platform.OS === 'ios' ? (
-              <TabPanel value="glass" style={styles.root}><GlassDemo /></TabPanel>
-            ) : null}
-          </Tabs>
-        </SafeAreaView>
+        <Theme.Provider value={c}>
+          <StatusBar barStyle={c.dark ? 'light-content' : 'dark-content'} />
+          <SafeAreaView style={{ flex: 1, width: '100%', maxWidth: 640, alignSelf: 'center' }}>
+            <View style={[styles.between, { paddingHorizontal: 19, paddingVertical: 9 }]}>
+              {home ? (
+                <View style={[styles.row, styles.flex]}>
+                  <Logomark color={c.ink} />
+                  <Txt accessibilityRole="header" style={[styles.h2, styles.flex]}
+                    maxFontSizeMultiplier={1.4} adjustsFontSizeToFit numberOfLines={1}>
+                    Headless UI
+                  </Txt>
+                </View>
+              ) : (
+                <IconButton testID="back" label="Back to catalog" onPress={() => navigate('catalog')}>
+                  <ArrowLeft size={21} color={c.ink} />
+                </IconButton>
+              )}
+              {home ? (
+                <IconButton testID="open-classic" label="Original demos" onPress={() => navigate('classic')}>
+                  <BookOpen size={20} color={c.ink} />
+                </IconButton>
+              ) : (
+                <Txt style={[styles.title, { flexShrink: 1 }]} maxFontSizeMultiplier={1.7}
+                  numberOfLines={1} adjustsFontSizeToFit>{subtitle}</Txt>
+              )}
+              <IconButton testID="theme" label={c.dark ? 'Use light theme' : 'Use dark theme'} onPress={() => setNight(!c.dark)}>
+                {c.dark ? <Sun size={21} color={c.ink} /> : <Moon size={20} color={c.ink} />}
+              </IconButton>
+            </View>
+            <View style={{ flex: 1, display: home ? 'flex' : 'none' }} importantForAccessibility={home ? 'auto' : 'no-hide-descendants'} accessibilityElementsHidden={!home}>
+              <Catalog navigate={navigate} />
+            </View>
+            {!home && (route === 'trip' ? <Trip key={key} /> : route === 'classic' ? <ClassicExamples key={key} />
+              : <Detail key={key} id={route} initialMode={mode} />)}
+          </SafeAreaView>
+        </Theme.Provider>
       </SafeAreaProvider>
     </GestureHandlerRootView>
   )
 }
-
-function Demo({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <View style={styles.card}>
-      <Text accessibilityRole="header" style={styles.cardTitle}>{title}</Text>
-      {children}
-    </View>
-  )
-}
-
-const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#15121b' },
-  header: { gap: 3, paddingHorizontal: 18, paddingVertical: 12 },
-  kicker: { color: '#d7c684', fontSize: 11, letterSpacing: 1.7, fontWeight: '600' },
-  title: { color: '#f2edf8', fontSize: 37, lineHeight: 44, fontWeight: '700', letterSpacing: -1.8 },
-  navigation: { paddingHorizontal: 10, borderBottomWidth: 1, borderColor: '#3c3447' },
-  indicator: { backgroundColor: '#d7c684' },
-  destination: { flex: 1, alignItems: 'center', paddingVertical: 14, minHeight: 44 },
-  selected: { color: '#d7c684', fontWeight: '600', fontSize: 13 },
-  label: { color: '#b2a8c0', fontSize: 13 },
-  page: { gap: 14, padding: 14, paddingBottom: 30 },
-  card: { borderRadius: 13, borderWidth: 1, backgroundColor: '#1d1825', borderColor: '#3c3447', overflow: 'hidden' },
-  cardTitle: { color: '#f2edf8', paddingHorizontal: 14, paddingVertical: 12, fontSize: 14, fontWeight: '600', borderBottomWidth: 1, borderColor: '#3c3447' },
-})

@@ -1,0 +1,45 @@
+appId: dev.headlessui.demo
+---
+- runFlow: ../start.yaml
+- runFlow:
+    file: ../open.yaml
+    env:
+      ID: password-field
+- tapOn: Show password
+- assertVisible: sakura-7
+- assertVisible: Visible until the field loses focus
+- tapOn: Hide password
+- assertVisible: Hidden
+- openLink: headless-ui-demo://component/search-field
+- assertVisible:
+    id: title-search-field
+- tapOn: Find a station
+- inputText: tok
+- assertVisible: 1 destination
+- assertVisible: Tokyo
+- tapOn: Clear
+- assertVisible: 5 destinations
+- openLink: headless-ui-demo://component/tags-input
+- assertVisible:
+    id: title-tags-input
+- tapOn:
+    id: tag-entry
+- inputText: 'Tea,'
+- assertVisible: Remove Tea
+- inputText: 'Tea,'
+- assertVisible: Already in the list
+- tapOn: Remove Tea
+- assertNotVisible: Remove Tea
+- openLink: headless-ui-demo://component/command
+- assertVisible:
+    id: title-command
+- assertVisible:
+    text: Share trip
+    enabled: false
+- tapOn:
+    id: command
+- inputText: nav
+- assertVisible: Open map
+- assertNotVisible: Save itinerary
+- tapOn: Open map
+- assertVisible: Selected · Open map

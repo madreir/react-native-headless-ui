@@ -1,0 +1,51 @@
+appId: dev.headlessui.demo
+---
+- runFlow: ../start.yaml
+# capture catalog
+- tapOn:
+    id: open-trip
+- assertVisible: '\$624'
+# capture trip
+- tapOn: Increase
+- assertVisible: '\$936'
+- tapOn:
+    id: trip-dates
+- tapOn:
+    id: days-2027-04-04
+- tapOn:
+    id: days-2027-04-04
+- assertVisible: Stay at least one night
+# capture trip-error
+- tapOn:
+    id: days-2027-04-06
+# capture trip-dates
+- tapOn:
+    id: apply-range
+- assertVisible: '\$660'
+- tapOn:
+    id: trip-dates
+- tapOn:
+    id: days-2027-04-16
+- tapOn: Cancel
+- assertVisible: '\$660'
+- scrollUntilVisible:
+    element:
+      id: breakfast
+    direction: DOWN
+- tapOn:
+    id: breakfast
+- assertVisible: '\$744'
+- tapOn:
+    id: rail-pass
+- assertVisible: '\$636'
+- tapOn:
+    id: save-plan
+- assertVisible: Plan saved
+- assertVisible:
+    id: save-plan
+    enabled: false
+# capture trip-saved
+- tapOn:
+    id: back
+- assertVisible:
+    id: catalog-search
