@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
-import { base, guides, registry, slug } from '../docs/guide/catalog.mjs'
+import { base, guides, registry, repository, slug } from '../docs/guide/catalog.mjs'
 
 const root = new URL('../docs/guide/dist/', import.meta.url)
 const host = 'https://madreir.github.io'
@@ -9,6 +9,8 @@ const search = JSON.parse(read('pagefind/pagefind-entry.json'))
 const paths = [...guides.map(([id]) => id), ...registry.items.map(({ id }) => slug(id))]
 const seen = new Set()
 const ids = new Map()
+const sections = new Map()
+const downloads = new Map([['', ''], ['mcp', '-mcp'], ['migration', '-liquid-glass']])
 const problems = new Set()
 const links = []
 for (const language of ['en', 'ru', 'de']) {
@@ -20,6 +22,17 @@ for (const language of ['en', 'ru', 'de']) {
     assert.ok(source.includes('lang="' + language + '"'), path)
     assert.ok(source.includes('rel="canonical" href="' + address + '"'), 'Canonical URL ' + path)
     assert.ok(!source.includes('>undefined</p>') && !source.includes('localhost:'), path)
+    if (downloads.has(id)) {
+      const archive = 'react-native-headless-ui' + downloads.get(id) + '-' + registry.version + '.tgz'
+      const command = 'npm install ' + repository + '/releases/download/v' + registry.version + '/' + archive
+      assert.ok(source.replace(/<[^>]+>/g, '').includes(command), 'GitHub install command on ' + path)
+    }
+    const translated = Array.from(source.matchAll(/<h2 id="(?!starlight__)([^"]+)">([\s\S]*?)<\/h2>/g), match =>
+      [match[1], ...Array.from(match[2].matchAll(/class="section-alias" id="([^"]+)"/g), alias => alias[1])].sort())
+    assert.ok(translated.length, 'No sections in ' + path)
+    assert.equal(new Set(translated.flat()).size, translated.flat().length, 'Duplicate section in ' + path)
+    if (language === 'en') sections.set(id, translated)
+    else assert.deepEqual(translated, sections.get(id), 'Translated links in ' + path)
     if (id === 'motion') {
       const motion = registry.items.find(item => item.id === 'reanimated/motion')
       for (const name of motion.exports) assert.ok(source.includes(name), 'Example for ' + name)

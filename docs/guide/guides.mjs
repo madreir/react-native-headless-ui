@@ -8,7 +8,8 @@ export function buildGuide(id, ctx) {
   const heading = (...text) => '## ' + t(...text)
   const version = registry.version
   const pkg = 'react-native-headless-ui'
-  const tarball = pkg + '-' + version + '.tgz'
+  const installFromGitHub = (suffix = '') => fence('sh',
+    'npm install ' + release.replace('/releases/tag/', '/releases/download/') + '/' + pkg + suffix + '-' + version + '.tgz')
   const demo = link(t('Run the mobile app', 'Запустить мобильное демо', 'Mobile App starten'), sourceAt + 'example/README.md')
   const example = (key) => fence('tsx', ref(key).example)
   const learn = (...ids) => ids.map(guideLink).join(' · ')
@@ -23,9 +24,10 @@ export function buildGuide(id, ctx) {
       "import { CardGrid, LinkCard } from '@astrojs/starlight/components'",
       description,
       heading('Install the release candidate', 'Установка релиз-кандидата', 'Release Candidate installieren'),
-      t('Use **React 19 and React Native 0.79+**. Download the core archive from ', 'Нужны **React 19 и React Native 0.79+**. Скачайте архив ядра из ', 'Verwende **React 19 und React Native ab 0.79**. Lade das Hauptpaket aus ') +
-        link('GitHub Releases', release) + t(' and run this in the app directory.', ' и выполните команду в каталоге приложения.', ' herunter und führe diesen Befehl im App-Verzeichnis aus.'),
-      fence('sh', 'npm install ./' + tarball),
+      t('Use **React 19 and React Native 0.79+**. Run this command in your app directory to install the core package from ',
+        'Нужны **React 19 и React Native 0.79+**. Выполните команду в каталоге приложения, чтобы установить ядро из ',
+        'Verwende **React 19 und React Native ab 0.79**. Installiere das Hauptpaket im App-Verzeichnis direkt von ') + link('GitHub Releases', release) + '.',
+      installFromGitHub(),
       t('After this version appears in the npm registry, you can install it by exact version. An unversioned install may resolve to v1.', 'После появления кандидата в npm его можно установить по точной версии. Без указания версии npm может установить v1.', 'Sobald diese Version im npm-Register vorliegt, kannst du sie mit der genauen Versionsnummer installieren. Ohne Versionsangabe kann npm v1 installieren.'),
       fence('sh', 'npm install ' + pkg + '@' + version),
       heading('Add a switch', 'Первый переключатель', 'Erster Schalter'),
@@ -121,12 +123,16 @@ export function buildGuide(id, ctx) {
       'Сервер MCP работает по stdio со встроенным каталогом. Нужен Node.js 22.13+. Доступ к каталогу приложения не требуется.',
       'Der MCP-Server nutzt einen eingebetteten Katalog über stdio. Er benötigt Node.js ab 22.13 und keinen Zugriff auf das App-Verzeichnis.'),
     heading('Connect an editor', 'Подключение редактора', 'Editor verbinden'),
-    t('Use the same version as the library. With the npm package available, add this configuration to a client that accepts JSON.',
-      'Используйте ту же версию, что и у библиотеки. Если пакет доступен в npm, добавьте эту конфигурацию в клиент с поддержкой JSON.',
-      'Verwende dieselbe Version wie die Bibliothek. Wenn das npm-Paket verfügbar ist, nutze diese Konfiguration für einen Client mit JSON-Unterstützung.'),
+    t('Install the server in a separate directory. Match the library version.',
+      'Установите сервер в отдельном каталоге. Версия должна совпадать с версией библиотеки.',
+      'Installiere den Server in einem eigenen Verzeichnis. Verwende dieselbe Version wie die Bibliothek.'),
+    installFromGitHub('-mcp'),
+    t('Set the editor’s server command to the absolute path of ', 'В команде запуска сервера укажите абсолютный путь к ', 'Setze den Serverbefehl im Editor auf den absoluten Pfad zu ') +
+      code('node_modules/.bin/headless-ui-mcp') + '.',
+    t('Once the package is on npm, clients that support JSON can also use this configuration.',
+      'Когда пакет появится в npm, для клиентов с поддержкой JSON подойдёт и такая конфигурация.',
+      'Sobald das Paket auf npm verfügbar ist, können Clients mit JSON-Unterstützung auch diese Konfiguration verwenden.'),
     fence('json', JSON.stringify({mcpServers:{'headless-ui':{command:'npx',args:['-y',pkg + '-mcp@' + version]}}}, null, 2)),
-    t('For an offline setup, install the MCP archive from ', 'Для локальной установки скачайте архив MCP из ', 'Für eine lokale Einrichtung installiere das MCP-Archiv aus ') +
-      link('GitHub Releases', release) + t(' and point the client at the absolute path of ', ' и после установки укажите клиенту абсолютный путь к ', ' und verwende im Client den absoluten Pfad zu ') + code('node_modules/.bin/headless-ui-mcp') + '.',
     heading('Find a recipe', 'Поиск примера', 'Beispiel suchen'),
     t('Run the following commands in the repository checkout. The client prints a complete TSX file for a native switch.',
       'Выполните команды в клоне репозитория. Клиент выведет готовый TSX для переключателя с собственной разметкой.',
@@ -157,6 +163,8 @@ export function buildGuide(id, ctx) {
     t('Install the gesture dependencies only for the paths that use them. Liquid Glass is a separate Fabric package for React Native 0.82+. UIKit owns the iOS transition. A shared animatedIndex exposes the selected tab.',
       'Подключайте зависимости жестов для тех путей, где они нужны. Liquid Glass поставляется отдельным пакетом Fabric для React Native 0.82+. Переход на iOS рисует UIKit. Индекс выбранной вкладки доступен через animatedIndex.',
       'Installiere Gestenpakete nur für die betroffenen Pfade. Liquid Glass ist ein separates Fabric-Paket für React Native ab 0.82. UIKit steuert den iOS-Übergang. animatedIndex liefert den ausgewählten Reiter.'),
+    installFromGitHub('-liquid-glass'),
+    t('Rebuild the native app after adding Liquid Glass.', 'После установки Liquid Glass пересоберите нативное приложение.', 'Erstelle die native App nach der Installation von Liquid Glass neu.'),
     [link('Liquid Glass', sourceAt + 'packages/liquid-glass/README.md'), learn('motion','accessibility','mcp')].join(' · '))
   throw new Error('Unknown guide ' + id)
 }

@@ -35,6 +35,7 @@
 .sl-markdown-content a:hover { color: var(--sl-color-accent); }
 .sl-markdown-content .expressive-code .copy button { opacity: .9; }
 .sl-markdown-content h2, h1 { letter-spacing: -.035em; }
+.section-alias { position: absolute; pointer-events: none; }
 .sl-markdown-content details { overflow-wrap: anywhere; }
 .sl-markdown-content :is(td, th) { min-width: 7rem; }
 .sl-markdown-content td code { overflow-wrap: anywhere; }
