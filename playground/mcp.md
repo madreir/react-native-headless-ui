@@ -4,25 +4,14 @@ The server runs in Node over stdio. It can help an agent find a component, read 
 
 ## Setup
 
-[Download the MCP archive](https://github.com/madreir/react-native-headless-ui/releases/tag/v2.0.0-rc.1) for a standalone installation. For a registry installation use `npx -y react-native-headless-ui-mcp@2.0.0-rc.1`. The [MCP guide](https://madreir.github.io/react-native-headless-ui/mcp/) includes a complete JSON configuration.
-
-### Build from source
-
-Use Node.js 22.13 or a later 22.x version. From the source checkout, install dependencies and compile the local registry.
-
-```sh
-npm ci
-npm run build
-```
-
-In a client using JSON configuration, add this entry and replace the example path with the absolute path of your checkout.
+With Node.js 22.13 or later, add this configuration to your MCP client. The first run uses `npx` to fetch the [server from npm](https://www.npmjs.com/package/@madreir/react-native-headless-ui-mcp). Match the server version to the core library version in your app.
 
 ```json
 {
   "mcpServers": {
     "headless-ui": {
-      "command": "node",
-      "args": ["/absolute/path/react-native-headless-ui/packages/mcp/src/server.mjs"]
+      "command": "npx",
+      "args": ["-y", "@madreir/react-native-headless-ui-mcp@2.0.0"]
     }
   }
 }
@@ -32,25 +21,21 @@ For clients using TOML, use the same command and arguments.
 
 ```toml
 [mcp_servers.headless-ui]
-command = "node"
-args = ["/absolute/path/react-native-headless-ui/packages/mcp/src/server.mjs"]
+command = "npx"
+args = ["-y", "@madreir/react-native-headless-ui-mcp@2.0.0"]
 ```
 
-To install a standalone copy, run `npm pack --workspace packages/mcp` and install the generated archive in a Node tools directory. Point your client at the installed `node_modules/.bin/headless-ui-mcp` executable. Restart the server after rebuilding or updating the archive.
-
-## Try it in a terminal
-
-After building the repository, run the [Node client](https://github.com/madreir/react-native-headless-ui/blob/v2.0.0-rc.1/examples/recipe.mjs) to search the local catalog and get a TSX file. It starts the MCP server over stdio and closes it after one request.
+To keep a local installation, run this command in a separate tools directory.
 
 ```sh
-node examples/recipe.mjs --search "поиск по списку" --core-only
-node examples/recipe.mjs useCombobox
-node examples/recipe.mjs useCombobox --out CitySearch.tsx
+npm install @madreir/react-native-headless-ui-mcp
 ```
 
-The first command lists matches that need only React and React Native. The second prints the example using native views. The last creates `CitySearch.tsx` in your current directory. Use `Combobox` instead of `useCombobox` for the component example. A full subpath such as `react-native-headless-ui/combobox` also works.
+Set the client command to the absolute path of `node_modules/.bin/headless-ui-mcp` and leave the arguments empty. The server waits for JSON-RPC on stdin. [Configuration guide](https://madreir.github.io/react-native-headless-ui/mcp/)
 
-The client creates a file only with `--out`. The parent directory must exist and existing files are left untouched. Install the library in the destination app and add any extra peers listed by the command. Change the data, layout and labels in the copy to fit your app.
+## Get a TSX example
+
+In your editor, ask the connected server for `useCombobox` via `get_component`. The response includes a complete example using native views. Ask for `Combobox` to get the component version. Use `get_setup` to check which dependencies to add to your app.
 
 ## Example request
 
@@ -65,7 +50,7 @@ The client creates a file only with `--out`. The parent directory must exist and
 {
   "imports": [
     {
-      "path": "react-native-headless-ui/otp-input",
+      "path": "@madreir/react-native-headless-ui/otp-input",
       "symbols": ["OtpInput"],
       "types": ["OtpSlotState"]
     }
@@ -85,9 +70,8 @@ Open `demoUrl` on a device with the demo installed to interact with the live pre
 
 ## Troubleshooting
 
-- If the registry is missing, run `npm run build` at the repository root. The command rebuilds both the MCP data and the mobile code examples.
-- If the client fails to parse stdout, invoke the Node executable directly. The repository shortcut is `npm run --silent mcp`.
-- If an import is missing, check that your application and MCP server use archives from the same checkout. The older public npm package has a different API.
-- Verify transport and resource discovery from the repository root with `node --test tests/mcp.test.mjs`. Check the packed server with `npm run test:consumer`.
+- If the editor cannot start the server, check that it can find `npx` and that Node.js is at least 22.13.
+- If the client fails to parse stdout, run the installed `headless-ui-mcp` binary directly and keep logs on stderr.
+- If an import is missing, compare the installed versions of the library and server and check the `@madreir` prefix. Restart the server after updating it.
 
 See the [component recipes](components.md) and [native setup](api.md#setup).

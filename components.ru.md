@@ -2,7 +2,11 @@
 
 **64 компонента для iOS и Android.** Вы задаёте внешний вид в своём приложении. Библиотека отвечает за состояние, события и доступность. Нажмите на имя компонента, чтобы открыть его импорт и пример на TypeScript. В третьем столбце есть ссылки на 20 примеров с собственной разметкой.
 
-[Мобильное демо](https://github.com/madreir/react-native-headless-ui/blob/v2.0.0-rc.1/example/README.md) · [Настройка MCP](mcp.md) · [Зависимости и API](api.md#setup)
+```sh
+npm install @madreir/react-native-headless-ui
+```
+
+[Мобильное демо](https://github.com/madreir/react-native-headless-ui/blob/v2.0.0/example/README.md) · [Настройка MCP](mcp.md) · [Зависимости и API](api.md#setup)
 
 ## Поля и формы · 12
 
@@ -123,4 +127,4 @@
 | [`useAnimatedState`](components.md#useanimatedstate) | Передаёт состояние компонента в анимации Reanimated. |
 | [`ReanimatedPresence`](components.md#reanimatedpresence) | Управляет переходами появления и исчезновения через Reanimated. |
 
-Отдельный пакет [`LiquidGlassTabBar`](https://github.com/madreir/react-native-headless-ui/blob/v2.0.0-rc.1/packages/liquid-glass/README.md) добавляет системную панель вкладок на iOS.
+Отдельный пакет [`LiquidGlassTabBar`](https://github.com/madreir/react-native-headless-ui/blob/v2.0.0/packages/liquid-glass/README.md) добавляет системную панель вкладок на iOS.

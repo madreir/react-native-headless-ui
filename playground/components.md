@@ -4,6 +4,10 @@
 
 The core library covers 64 component families. This guide also includes adapters, hooks and Reanimated integrations. Every example uses a public import path and can be copied into a TSX file. Supply your own styles and localized labels.
 
+```sh
+npm install @madreir/react-native-headless-ui
+```
+
 See the [setup guide](api.md#setup) before using animations and gestures. Gesture components need a GestureHandlerRootView. For additional detail, open the matching TypeScript declaration or ask the [local MCP server](mcp.md).
 
 **Inputs**
@@ -42,7 +46,7 @@ See the [setup guide](api.md#setup) before using animations and gestures. Gestur
 
 Pair an input with a label, hint and validation error. Pass native input props through inputProps, including a ref. Custom renderers receive the label and error props with their accessibility IDs. Forward these props to preserve the association.
 
-Import from `react-native-headless-ui/field`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/field`. Requires only React and React Native.
 
 - Named exports include `useField`, `Field`.
 - Named parts in this module and its dependencies include `Field.description`, `Field.error`, `Field.input`, `Field.label`, `Field.root`.
@@ -50,7 +54,7 @@ Import from `react-native-headless-ui/field`. Requires only React and React Nati
 
 ```tsx
 import { useState } from 'react'
-import { Field } from 'react-native-headless-ui/field'
+import { Field } from '@madreir/react-native-headless-ui/field'
 
 export function FieldRecipe() {
   const [email, setEmail] = useState('')
@@ -71,7 +75,7 @@ Bring your own native components with `useField`.
 ```tsx
 import { useState } from 'react'
 import { Text, TextInput, View } from 'react-native'
-import { useField } from 'react-native-headless-ui/field'
+import { useField } from '@madreir/react-native-headless-ui/field'
 
 export function FieldHookRecipe() {
   const [name, setName] = useState('')
@@ -95,7 +99,7 @@ export function FieldHookRecipe() {
 
 Validate and submit a group of native fields. Start with defaultValues. Bind text inputs with text(name) and other controls with setValue. validate returns field errors. validateOn controls when they appear. Return errors from onSubmit for rejected fields. Editing, resetting or leaving aborts pending submissions. useForm exposes the same state without a wrapper.
 
-Import from `react-native-headless-ui/form`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/form`. Requires only React and React Native.
 
 - Named exports include `useForm`, `Form`.
 - Use `import type` for `FormErrors`, `FormOptions`, `FormState`, `FormProps`.
@@ -103,9 +107,9 @@ Import from `react-native-headless-ui/form`. Requires only React and React Nativ
 ```tsx
 import { useState } from 'react'
 import { Text, View } from 'react-native'
-import { Field } from 'react-native-headless-ui/field'
-import { Form } from 'react-native-headless-ui/form'
-import { Pressable } from 'react-native-headless-ui/pressable'
+import { Field } from '@madreir/react-native-headless-ui/field'
+import { Form } from '@madreir/react-native-headless-ui/form'
+import { Pressable } from '@madreir/react-native-headless-ui/pressable'
 
 export function FormRecipe() {
   const [saved, setSaved] = useState('')
@@ -132,7 +136,7 @@ Bring your own native components with `useForm`.
 ```tsx
 import { useState } from 'react'
 import { Pressable as NativePressable, Text, TextInput, View } from 'react-native'
-import { useForm } from 'react-native-headless-ui/form'
+import { useForm } from '@madreir/react-native-headless-ui/form'
 
 export function FormHookRecipe() {
   const [saved, setSaved] = useState('')
@@ -158,7 +162,7 @@ export function FormHookRecipe() {
 
 Grow a multiline input with its content. Set minHeight and maxHeight in logical pixels. The field scrolls once its content exceeds the limit. Set autoGrow to false for a fixed style. renderFooter receives the remaining native UTF-16 length, focus and size.
 
-Import from `react-native-headless-ui/text-area`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/text-area`. Requires only React and React Native.
 
 - Named exports include `TextArea`.
 - Named parts in this module and its dependencies include `TextArea.input`, `TextArea.root`.
@@ -166,7 +170,7 @@ Import from `react-native-headless-ui/text-area`. Requires only React and React 
 
 ```tsx
 import { Text } from 'react-native'
-import { TextArea } from 'react-native-headless-ui/text-area'
+import { TextArea } from '@madreir/react-native-headless-ui/text-area'
 
 export function TextAreaRecipe() {
   return (
@@ -180,7 +184,7 @@ export function TextAreaRecipe() {
 
 Format a raw value as the user types or pastes. Use # for a digit, A for an ASCII letter and * for either. Escape a token with a backslash. Pass unformatted data via value. onValueChange receives raw text, onChangeText receives the display string and onComplete runs after a complete edit.
 
-Import from `react-native-headless-ui/masked-input`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/masked-input`. Requires only React and React Native.
 
 - Named exports include `formatMaskedValue`, `MaskedInput`.
 - Named parts in this module and its dependencies include `MaskedInput.input`.
@@ -188,7 +192,7 @@ Import from `react-native-headless-ui/masked-input`. Requires only React and Rea
 
 ```tsx
 import { useState } from 'react'
-import { MaskedInput } from 'react-native-headless-ui/masked-input'
+import { MaskedInput } from '@madreir/react-native-headless-ui/masked-input'
 
 export function MaskedInputRecipe() {
   const [raw, setRaw] = useState('')
@@ -203,7 +207,7 @@ export function MaskedInputRecipe() {
 
 Filter as you type or wait for a pause. Use onValueChange for immediate filtering. onSearch debounces edits, flushes on submit and clears immediately. Supply a leading icon or replace the clear button content.
 
-Import from `react-native-headless-ui/search-field`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/search-field`. Requires only React and React Native.
 
 - Named exports include `SearchField`.
 - Named parts in this module and its dependencies include `SearchField.clear`, `SearchField.clearLabel`, `SearchField.input`, `SearchField.root`.
@@ -212,7 +216,7 @@ Import from `react-native-headless-ui/search-field`. Requires only React and Rea
 ```tsx
 import { useState } from 'react'
 import { Text, View } from 'react-native'
-import { SearchField } from 'react-native-headless-ui/search-field'
+import { SearchField } from '@madreir/react-native-headless-ui/search-field'
 
 export function SearchFieldRecipe() {
   const [query, setQuery] = useState('')
@@ -229,7 +233,7 @@ export function SearchFieldRecipe() {
 
 Reveal and mask a password in one native field. The visibility toggle leaves text ownership with TextInput. Blur and backgrounding request masking. If controlling visible, accept onVisibleChange to apply the request.
 
-Import from `react-native-headless-ui/password-field`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/password-field`. Requires only React and React Native.
 
 - Named exports include `PasswordField`.
 - Named parts in this module and its dependencies include `PasswordField.input`, `PasswordField.root`, `PasswordField.toggle`, `PasswordField.toggleLabel`.
@@ -238,7 +242,7 @@ Import from `react-native-headless-ui/password-field`. Requires only React and R
 ```tsx
 import { useState } from 'react'
 import { Text } from 'react-native'
-import { PasswordField } from 'react-native-headless-ui/password-field'
+import { PasswordField } from '@madreir/react-native-headless-ui/password-field'
 
 export function PasswordFieldRecipe() {
   const [password, setPassword] = useState('')
@@ -253,7 +257,7 @@ export function PasswordFieldRecipe() {
 
 Enter or paste a verification code into separate slots. One TextInput handles autofill and paste. The default accepts digits. Use type="alphanumeric" for uppercase letters too. Use secureTextEntry to mask the characters sent to renderSlot. length is bounded to 1–128.
 
-Import from `react-native-headless-ui/otp-input`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/otp-input`. Requires only React and React Native.
 
 - Named exports include `OtpInput`.
 - Named parts in this module and its dependencies include `OtpInput.character`, `OtpInput.input`, `OtpInput.root`, `OtpInput.slot`.
@@ -262,7 +266,7 @@ Import from `react-native-headless-ui/otp-input`. Requires only React and React 
 ```tsx
 import { useState } from 'react'
 import { Text } from 'react-native'
-import { OtpInput } from 'react-native-headless-ui/otp-input'
+import { OtpInput } from '@madreir/react-native-headless-ui/otp-input'
 
 export function OtpInputRecipe() {
   const [code, setCode] = useState('')
@@ -279,7 +283,7 @@ export function OtpInputRecipe() {
 
 Collect a fixed-length PIN without opening the keyboard. Values are strings, including leading zeroes. Reaching length fires onComplete and blocks extra digits. Delete and Clear remain available. Style keys and progress separately. The app owns validation and storage.
 
-Import from `react-native-headless-ui/pin-pad`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/pin-pad`. Requires only React and React Native.
 
 - Named exports include `PinPad`.
 - Named parts in this module and its dependencies include `PinPad.key`, `PinPad.label`, `PinPad.root`, `PinPad.row`.
@@ -288,7 +292,7 @@ Import from `react-native-headless-ui/pin-pad`. Requires only React and React Na
 ```tsx
 import { useState } from 'react'
 import { Text } from 'react-native'
-import { PinPad } from 'react-native-headless-ui/pin-pad'
+import { PinPad } from '@madreir/react-native-headless-ui/pin-pad'
 
 export function PinPadRecipe() {
   const [pin, setPin] = useState('')
@@ -303,7 +307,7 @@ export function PinPadRecipe() {
 
 Edit a number or step through a bounded range. Drafts commit on blur or submit. The default parser accepts a point or comma decimal and no thousands separators. step affects the buttons. Override format and parse for your units.
 
-Import from `react-native-headless-ui/number-field`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/number-field`. Requires only React and React Native.
 
 - Named exports include `NumberField`.
 - Named parts in this module and its dependencies include `NumberField.button`, `NumberField.buttonLabel`, `NumberField.input`, `NumberField.root`.
@@ -311,7 +315,7 @@ Import from `react-native-headless-ui/number-field`. Requires only React and Rea
 
 ```tsx
 import { useState } from 'react'
-import { NumberField } from 'react-native-headless-ui/number-field'
+import { NumberField } from '@madreir/react-native-headless-ui/number-field'
 
 export function NumberFieldRecipe() {
   const [guests, setGuests] = useState(2)
@@ -326,7 +330,7 @@ export function NumberFieldRecipe() {
 
 Turn text and pasted lists into removable tags. Enter commits the draft. Comma, semicolon and newline are separators by default. Override separators and validate. onReject distinguishes duplicate, invalid and limit. Backspace on an empty draft removes the final tag.
 
-Import from `react-native-headless-ui/tags-input`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/tags-input`. Requires only React and React Native.
 
 - Named exports include `TagsInput`.
 - Named parts in this module and its dependencies include `TagsInput.input`, `TagsInput.label`, `TagsInput.root`, `TagsInput.tag`.
@@ -335,7 +339,7 @@ Import from `react-native-headless-ui/tags-input`. Requires only React and React
 ```tsx
 import { useState } from 'react'
 import { Text } from 'react-native'
-import { TagsInput } from 'react-native-headless-ui/tags-input'
+import { TagsInput } from '@madreir/react-native-headless-ui/tags-input'
 
 export function TagsInputRecipe() {
   const [tags, setTags] = useState<readonly string[]>(['Design'])
@@ -351,7 +355,7 @@ export function TagsInputRecipe() {
 
 Rename an item in place with validation and cancellation. Tap a value to begin editing. A validation message keeps the draft open. Providing renderActions makes saving explicit by default. Override commitOnBlur if needed.
 
-Import from `react-native-headless-ui/editable-text`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/editable-text`. Requires only React and React Native.
 
 - Named exports include `EditableText`.
 - Named parts in this module and its dependencies include `EditableText.error`, `EditableText.input`, `EditableText.root`, `EditableText.trigger`, `EditableText.value`.
@@ -359,8 +363,8 @@ Import from `react-native-headless-ui/editable-text`. Requires only React and Re
 
 ```tsx
 import { Text, View } from 'react-native'
-import { EditableText } from 'react-native-headless-ui/editable-text'
-import { Pressable } from 'react-native-headless-ui/pressable'
+import { EditableText } from '@madreir/react-native-headless-ui/editable-text'
+import { Pressable } from '@madreir/react-native-headless-ui/pressable'
 
 export function EditableTextRecipe() {
   return (
@@ -380,7 +384,7 @@ export function EditableTextRecipe() {
 
 Search suggestions and commit one option. Supply unique string values. Blur discards a local draft. Pass query and onQueryChange to own the draft, open and onOpenChange to own visibility. For remote results use busy and a custom filterOption. Set keyboardShouldPersistTaps="handled" on the list. The useCombobox hook returns inputProps, filtered rows and optionProps.
 
-Import from `react-native-headless-ui/combobox`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/combobox`. Requires only React and React Native.
 
 - Named exports include `useCombobox`, `Combobox`.
 - Named parts in this module and its dependencies include `Combobox.empty`, `Combobox.input`, `Combobox.list`, `Combobox.option`, `Combobox.optionLabel`, `Combobox.root`.
@@ -388,7 +392,7 @@ Import from `react-native-headless-ui/combobox`. Requires only React and React N
 
 ```tsx
 import { useState } from 'react'
-import { Combobox } from 'react-native-headless-ui/combobox'
+import { Combobox } from '@madreir/react-native-headless-ui/combobox'
 
 export function ComboboxRecipe() {
   const [city, setCity] = useState<string | null>(null)
@@ -405,7 +409,7 @@ Bring your own native components with `useCombobox`.
 
 ```tsx
 import { FlatList, Pressable as NativePressable, Text, TextInput, View } from 'react-native'
-import { useCombobox } from 'react-native-headless-ui/combobox'
+import { useCombobox } from '@madreir/react-native-headless-ui/combobox'
 
 export function ComboboxHookRecipe() {
   const cities = useCombobox({
@@ -434,7 +438,7 @@ export function ComboboxHookRecipe() {
 
 Toggle a choice with a mixed state. checked and defaultChecked accept true, false or mixed. A press on mixed chooses true. Give the group an accessibilityLabel so Android announces its name with the mixed state. Read checked and interaction state in style or children.
 
-Import from `react-native-headless-ui/checkbox`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/checkbox`. Requires only React and React Native.
 
 - Named exports include `useCheckbox`, `Checkbox`.
 - Named parts in this module and its dependencies include `Checkbox.root`.
@@ -442,7 +446,7 @@ Import from `react-native-headless-ui/checkbox`. Requires only React and React N
 
 ```tsx
 import { Text } from 'react-native'
-import { Checkbox } from 'react-native-headless-ui/checkbox'
+import { Checkbox } from '@madreir/react-native-headless-ui/checkbox'
 
 export function CheckboxRecipe() {
   return (
@@ -459,7 +463,7 @@ Bring your own native components with `useCheckbox`.
 
 ```tsx
 import { Pressable as NativePressable, Text } from 'react-native'
-import { useCheckbox } from 'react-native-headless-ui/checkbox'
+import { useCheckbox } from '@madreir/react-native-headless-ui/checkbox'
 
 export function CheckboxHookRecipe() {
   const box = useCheckbox({ defaultChecked: 'mixed' })
@@ -476,7 +480,7 @@ export function CheckboxHookRecipe() {
 
 Flip a binary preference with a custom track and thumb. Use checked or defaultChecked. Track and thumb styles can read checked, pressed and disabled. Place labels in children.
 
-Import from `react-native-headless-ui/switch`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/switch`. Requires only React and React Native.
 
 - Named exports include `useSwitch`, `Switch`.
 - Named parts in this module and its dependencies include `Switch.root`, `Switch.thumb`, `Switch.track`.
@@ -484,7 +488,7 @@ Import from `react-native-headless-ui/switch`. Requires only React and React Nat
 
 ```tsx
 import { useState } from 'react'
-import { Switch } from 'react-native-headless-ui/switch'
+import { Switch } from '@madreir/react-native-headless-ui/switch'
 
 export function SwitchRecipe() {
   const [alerts, setAlerts] = useState(false)
@@ -505,7 +509,7 @@ Bring your own native components with `useSwitch`.
 
 ```tsx
 import { Pressable as NativePressable, Text } from 'react-native'
-import { useSwitch } from 'react-native-headless-ui/switch'
+import { useSwitch } from '@madreir/react-native-headless-ui/switch'
 
 export function SwitchHookRecipe() {
   const alerts = useSwitch({ defaultChecked: true })
@@ -521,7 +525,7 @@ export function SwitchHookRecipe() {
 
 Pick exactly one available option from a group. Use a Radio for each string value. Supply the selected value on RadioGroup. Both group and item can be disabled. Provide an accessible name for each control.
 
-Import from `react-native-headless-ui/radio-group`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/radio-group`. Requires only React and React Native.
 
 - Named exports include `useRadioGroup`, `RadioGroup`, `Radio`.
 - Named parts in this module and its dependencies include `RadioGroup.item`, `RadioGroup.root`.
@@ -529,7 +533,7 @@ Import from `react-native-headless-ui/radio-group`. Requires only React and Reac
 
 ```tsx
 import { Text } from 'react-native'
-import { RadioGroup, Radio } from 'react-native-headless-ui/radio-group'
+import { RadioGroup, Radio } from '@madreir/react-native-headless-ui/radio-group'
 
 export function RadioGroupRecipe() {
   return (
@@ -550,7 +554,7 @@ Bring your own native components with `useRadioGroup`.
 
 ```tsx
 import { Pressable as NativePressable, Text, View } from 'react-native'
-import { useRadioGroup } from 'react-native-headless-ui/radio-group'
+import { useRadioGroup } from '@madreir/react-native-headless-ui/radio-group'
 
 export function RadioGroupHookRecipe() {
   const group = useRadioGroup({ defaultValue: 'Window' })
@@ -570,7 +574,7 @@ export function RadioGroupHookRecipe() {
 
 Select one or several independent toggles. Values are arrays, including single-selection mode. required prevents removing the last value. maxSelected applies in multiple mode. Already supplied values are not silently discarded to meet the cap.
 
-Import from `react-native-headless-ui/toggle-group`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/toggle-group`. Requires only React and React Native.
 
 - Named exports include `useToggleGroup`, `ToggleGroup`, `ToggleGroupItem`.
 - Named parts in this module and its dependencies include `ToggleGroup.item`, `ToggleGroup.root`.
@@ -578,7 +582,7 @@ Import from `react-native-headless-ui/toggle-group`. Requires only React and Rea
 
 ```tsx
 import { Text } from 'react-native'
-import { ToggleGroup, ToggleGroupItem } from 'react-native-headless-ui/toggle-group'
+import { ToggleGroup, ToggleGroupItem } from '@madreir/react-native-headless-ui/toggle-group'
 
 export function ToggleGroupRecipe() {
   return (
@@ -599,7 +603,7 @@ Bring your own native components with `useToggleGroup`.
 
 ```tsx
 import { Pressable as NativePressable, Text, View } from 'react-native'
-import { useToggleGroup } from 'react-native-headless-ui/toggle-group'
+import { useToggleGroup } from '@madreir/react-native-headless-ui/toggle-group'
 
 export function ToggleGroupHookRecipe() {
   const filters = useToggleGroup({ multiple: true, maxSelected: 2 })
@@ -622,14 +626,14 @@ export function ToggleGroupHookRecipe() {
 
 Choose an option from a scrollable modal list. Use value with onValueChange or defaultValue. null displays the placeholder. The open state can also be controlled. Disabled rows remain visible. Set cancelLabel for your locale. For an inline list or your own sheet, connect triggerProps and optionProps from useSelect.
 
-Import from `react-native-headless-ui/select`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/select`. Requires only React and React Native.
 
 - Named exports include `useSelect`, `Select`.
 - Named parts in this module and its dependencies include `Dialog.backdrop`, `Dialog.close`, `Dialog.content`, `Dialog.root`, `Dialog.trigger`, `Select.cancelLabel`, `Select.content`, `Select.list`, `Select.option`, `Select.optionLabel`, `Select.trigger`, `Select.value`, `Select.webBackdrop`.
 - Use `import type` for `SelectOption`, `SelectTriggerState`, `SelectOptionState`, `SelectOptions`, `SelectProps`.
 
 ```tsx
-import { Select } from 'react-native-headless-ui/select'
+import { Select } from '@madreir/react-native-headless-ui/select'
 
 export function SelectRecipe() {
   return (
@@ -646,7 +650,7 @@ Bring your own native components with `useSelect`.
 
 ```tsx
 import { Pressable as NativePressable, Text, View } from 'react-native'
-import { useSelect } from 'react-native-headless-ui/select'
+import { useSelect } from '@madreir/react-native-headless-ui/select'
 
 export function SelectHookRecipe() {
   const options = [{ label: 'Standard', value: 's' }, { label: 'Express', value: 'e' }]
@@ -675,7 +679,7 @@ export function SelectHookRecipe() {
 
 Filter options and keep a set of selections. Enable searchable to filter by labels and keywords. Limits apply across filters. Clearing preserves disabled and unknown selections and honors minSelected. Use renderSummary to expose a reset button. The useMultiSelect hook provides rows, inputProps and optionProps for a virtual list.
 
-Import from `react-native-headless-ui/multi-select`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/multi-select`. Requires only React and React Native.
 
 - Named exports include `useMultiSelect`, `MultiSelect`.
 - Named parts in this module and its dependencies include `MultiSelect.label`, `MultiSelect.list`, `MultiSelect.option`, `MultiSelect.root`, `SearchField.clear`, `SearchField.clearLabel`, `SearchField.input`, `SearchField.root`.
@@ -684,7 +688,7 @@ Import from `react-native-headless-ui/multi-select`. Requires only React and Rea
 ```tsx
 import { useState } from 'react'
 import { Text } from 'react-native'
-import { MultiSelect } from 'react-native-headless-ui/multi-select'
+import { MultiSelect } from '@madreir/react-native-headless-ui/multi-select'
 
 export function MultiSelectRecipe() {
   const [selected, setSelected] = useState<readonly string[]>([])
@@ -702,7 +706,7 @@ Bring your own native components with `useMultiSelect`.
 
 ```tsx
 import { FlatList, Pressable as NativePressable, Text, TextInput, View } from 'react-native'
-import { useMultiSelect } from 'react-native-headless-ui/multi-select'
+import { useMultiSelect } from '@madreir/react-native-headless-ui/multi-select'
 
 export function MultiSelectHookRecipe() {
   const stops = useMultiSelect({
@@ -732,7 +736,7 @@ export function MultiSelectHookRecipe() {
 
 Set a score by touch or accessibility adjustment. Items use 1-based values. The control is one adjustable element. Use allowClear to return to zero, readOnly to present a result, and renderItem to supply icons.
 
-Import from `react-native-headless-ui/rating`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/rating`. Requires only React and React Native.
 
 - Named exports include `useRating`, `Rating`.
 - Named parts in this module and its dependencies include `Rating.item`, `Rating.label`, `Rating.root`.
@@ -740,7 +744,7 @@ Import from `react-native-headless-ui/rating`. Requires only React and React Nat
 
 ```tsx
 import { Text } from 'react-native'
-import { Rating } from 'react-native-headless-ui/rating'
+import { Rating } from '@madreir/react-native-headless-ui/rating'
 
 export function RatingRecipe() {
   return (
@@ -756,7 +760,7 @@ Bring your own native components with `useRating`.
 
 ```tsx
 import { Pressable as NativePressable, Text, View } from 'react-native'
-import { useRating } from 'react-native-headless-ui/rating'
+import { useRating } from '@madreir/react-native-headless-ui/rating'
 
 export function RatingHookRecipe() {
   const rating = useRating({ accessibilityLabel: 'Trip rating', defaultValue: 3, allowClear: true })
@@ -776,16 +780,16 @@ export function RatingHookRecipe() {
 
 Compose a palette and edit individual color channels. Pass a hex value with 3, 4, 6 or 8 digits. Use swatch(color, label) for radio props or channel(name) to bind a slider or numeric field. Hue uses degrees. Saturation, brightness and alpha use percentages. Bring your own gradients and labels.
 
-Import from `react-native-headless-ui/color-picker`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/color-picker`. Requires only React and React Native.
 
 - Named exports include `colorToHex`, `parseHexColor`, `useColorPicker`, `ColorPicker`.
 - Use `import type` for `ColorChannels`, `ColorChannel`, `ColorPickerState`, `ColorPickerOptions`, `ColorPickerProps`.
 
 ```tsx
 import { Text, View } from 'react-native'
-import { ColorPicker } from 'react-native-headless-ui/color-picker'
-import { NumberField } from 'react-native-headless-ui/number-field'
-import { Pressable } from 'react-native-headless-ui/pressable'
+import { ColorPicker } from '@madreir/react-native-headless-ui/color-picker'
+import { NumberField } from '@madreir/react-native-headless-ui/number-field'
+import { Pressable } from '@madreir/react-native-headless-ui/pressable'
 
 export function ColorPickerRecipe() {
   return (
@@ -813,7 +817,7 @@ Bring your own native components with `useColorPicker`.
 
 ```tsx
 import { Pressable as NativePressable, Text, View } from 'react-native'
-import { useColorPicker } from 'react-native-headless-ui/color-picker'
+import { useColorPicker } from '@madreir/react-native-headless-ui/color-picker'
 
 export function ColorPickerHookRecipe() {
   const color = useColorPicker({ defaultValue: '#3255D8' })
@@ -833,7 +837,7 @@ export function ColorPickerHookRecipe() {
 
 Tap or drag to choose one stepped value. Value changes commit on release. animatedPosition exposes the live fraction without rerendering. The maximum remains reachable even with a shorter final step. Center your custom thumb on the track endpoint.
 
-Import from `react-native-headless-ui/slider`. Additional peers include `react-native-reanimated`, `react-native-worklets`, `react-native-gesture-handler`.
+Import from `@madreir/react-native-headless-ui/slider`. Additional peers include `react-native-reanimated`, `react-native-worklets`, `react-native-gesture-handler`.
 
 - Named exports include `Slider`.
 - Named parts in this module and its dependencies include `Slider.fill`, `Slider.handle`, `Slider.root`, `Slider.thumb`, `Slider.track`.
@@ -841,7 +845,7 @@ Import from `react-native-headless-ui/slider`. Additional peers include `react-n
 
 ```tsx
 import { useState } from 'react'
-import { Slider } from 'react-native-headless-ui/slider'
+import { Slider } from '@madreir/react-native-headless-ui/slider'
 
 export function SliderRecipe() {
   const [volume, setVolume] = useState(40)
@@ -857,7 +861,7 @@ export function SliderRecipe() {
 
 Choose a lower and upper bound with two thumbs. Supply a pair in value or defaultValue. minDistance separates the thumbs. Style each thumb without a centering offset. Each has a 44 × 44 adjustable target and a separate label in thumbLabels. animatedValue receives the live pair.
 
-Import from `react-native-headless-ui/range-slider`. Additional peers include `react-native-reanimated`, `react-native-worklets`, `react-native-gesture-handler`.
+Import from `@madreir/react-native-headless-ui/range-slider`. Additional peers include `react-native-reanimated`, `react-native-worklets`, `react-native-gesture-handler`.
 
 - Named exports include `RangeSlider`.
 - Named parts in this module and its dependencies include `RangeSlider.fill`, `RangeSlider.handle`, `RangeSlider.root`, `RangeSlider.thumb`, `RangeSlider.track`.
@@ -865,7 +869,7 @@ Import from `react-native-headless-ui/range-slider`. Additional peers include `r
 
 ```tsx
 import { useState } from 'react'
-import { RangeSlider } from 'react-native-headless-ui/range-slider'
+import { RangeSlider } from '@madreir/react-native-headless-ui/range-slider'
 
 export function RangeSliderRecipe() {
   const [price, setPrice] = useState<readonly [number, number]>([25, 70])
@@ -882,7 +886,7 @@ export function RangeSliderRecipe() {
 
 Snap a scrolling column to the nearest enabled item. Give options unique string values and fixed itemHeight. Press a row, scroll, or use accessibility actions. visibleItems rounds to an odd row count. Best for short option sets.
 
-Import from `react-native-headless-ui/wheel-picker`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/wheel-picker`. Requires only React and React Native.
 
 - Named exports include `WheelPicker`.
 - Named parts in this module and its dependencies include `WheelPicker.indicator`, `WheelPicker.item`, `WheelPicker.label`, `WheelPicker.list`, `WheelPicker.root`.
@@ -890,7 +894,7 @@ Import from `react-native-headless-ui/wheel-picker`. Requires only React and Rea
 
 ```tsx
 import { Text } from 'react-native'
-import { WheelPicker } from 'react-native-headless-ui/wheel-picker'
+import { WheelPicker } from '@madreir/react-native-headless-ui/wheel-picker'
 
 export function WheelPickerRecipe() {
   return (
@@ -905,7 +909,7 @@ export function WheelPickerRecipe() {
 
 Browse months and select a calendar day. Dates use YYYY-MM-DD. Month props use YYYY-MM. Monday is the default first weekday. min, max and isDateDisabled restrict choices. The useCalendar hook returns a header with goTo, localized weekdays and weeks with null cells for hidden days. Apply dayProps to your own buttons.
 
-Import from `react-native-headless-ui/calendar`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/calendar`. Requires only React and React Native.
 
 - Named exports include `useCalendar`, `Calendar`, `CalendarGrid`.
 - Named parts in this module and its dependencies include `Calendar.day`, `Calendar.dayLabel`, `Calendar.header`, `Calendar.next`, `Calendar.nextLabel`, `Calendar.previous`, `Calendar.previousLabel`, `Calendar.root`, `Calendar.spacer`, `Calendar.title`, `Calendar.week`, `Calendar.weekday`, `Calendar.weekdayLabel`, `Calendar.weekdays`.
@@ -913,7 +917,7 @@ Import from `react-native-headless-ui/calendar`. Requires only React and React N
 
 ```tsx
 import { useState } from 'react'
-import { Calendar } from 'react-native-headless-ui/calendar'
+import { Calendar } from '@madreir/react-native-headless-ui/calendar'
 
 export function CalendarRecipe() {
   const [date, setDate] = useState<string | null>(null)
@@ -930,7 +934,7 @@ Bring your own native components with `useCalendar`.
 
 ```tsx
 import { Pressable as NativePressable, Text, View } from 'react-native'
-import { useCalendar } from 'react-native-headless-ui/calendar'
+import { useCalendar } from '@madreir/react-native-headless-ui/calendar'
 
 export function CalendarHookRecipe() {
   const calendar = useCalendar({ fixedWeeks: true })
@@ -965,7 +969,7 @@ export function CalendarHookRecipe() {
 
 Preview a date in a modal before applying it. Selection is staged until confirmed. Cancel discards the draft. Pass limits, locale, weekStartsOn and day renderers in calendarProps. Style the trigger and footer separately.
 
-Import from `react-native-headless-ui/date-picker`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/date-picker`. Requires only React and React Native.
 
 - Named exports include `DatePicker`.
 - Named parts in this module and its dependencies include `Calendar.day`, `Calendar.dayLabel`, `Calendar.header`, `Calendar.next`, `Calendar.nextLabel`, `Calendar.previous`, `Calendar.previousLabel`, `Calendar.root`, `Calendar.spacer`, `Calendar.title`, `Calendar.week`, `Calendar.weekday`, `Calendar.weekdayLabel`, `Calendar.weekdays`, `DatePicker.cancel`, `DatePicker.cancelLabel`, `DatePicker.confirm`, `DatePicker.confirmLabel`, `DatePicker.footer`, `DatePicker.list`, `DatePicker.trigger`, `DatePicker.value`, `Dialog.backdrop`, `Dialog.close`, `Dialog.content`, `Dialog.root`, `Dialog.trigger`.
@@ -973,7 +977,7 @@ Import from `react-native-headless-ui/date-picker`. Requires only React and Reac
 
 ```tsx
 import { useState } from 'react'
-import { DatePicker } from 'react-native-headless-ui/date-picker'
+import { DatePicker } from '@madreir/react-native-headless-ui/date-picker'
 
 export function DatePickerRecipe() {
   const [arrival, setArrival] = useState<string | null>(null)
@@ -989,7 +993,7 @@ export function DatePickerRecipe() {
 
 Select an inclusive interval without crossing blocked days. The first pick supplies start and a null end. A second pick orders the endpoints. minDays and maxDays include both ends. onInvalidRange reports tooShort, tooLong or disabled and preserves the first pick.
 
-Import from `react-native-headless-ui/date-range-picker`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/date-range-picker`. Requires only React and React Native.
 
 - Named exports include `DateRangePicker`.
 - Named parts in this module and its dependencies include `Calendar.day`, `Calendar.dayLabel`, `Calendar.header`, `Calendar.next`, `Calendar.nextLabel`, `Calendar.previous`, `Calendar.previousLabel`, `Calendar.root`, `Calendar.spacer`, `Calendar.title`, `Calendar.week`, `Calendar.weekday`, `Calendar.weekdayLabel`, `Calendar.weekdays`.
@@ -997,7 +1001,7 @@ Import from `react-native-headless-ui/date-range-picker`. Requires only React an
 
 ```tsx
 import { Text } from 'react-native'
-import { DateRangePicker } from 'react-native-headless-ui/date-range-picker'
+import { DateRangePicker } from '@madreir/react-native-headless-ui/date-range-picker'
 
 export function DateRangePickerRecipe() {
   return (
@@ -1014,7 +1018,7 @@ export function DateRangePickerRecipe() {
 
 Choose hours and minutes on synchronized wheels. Values are 24-hour HH:mm strings. Set hour12 to display an AM/PM column. Minutes round down to the requested minuteStep. Localize labels and use wheelProps to style every column.
 
-Import from `react-native-headless-ui/time-picker`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/time-picker`. Requires only React and React Native.
 
 - Named exports include `TimePicker`.
 - Named parts in this module and its dependencies include `TimePicker.root`, `WheelPicker.indicator`, `WheelPicker.item`, `WheelPicker.label`, `WheelPicker.list`, `WheelPicker.root`.
@@ -1022,7 +1026,7 @@ Import from `react-native-headless-ui/time-picker`. Requires only React and Reac
 
 ```tsx
 import { useState } from 'react'
-import { TimePicker } from 'react-native-headless-ui/time-picker'
+import { TimePicker } from '@madreir/react-native-headless-ui/time-picker'
 
 export function TimePickerRecipe() {
   const [time, setTime] = useState('08:15')
@@ -1037,7 +1041,7 @@ export function TimePickerRecipe() {
 
 Open modal content with an optional trigger. Compose DialogContent with DialogBackdrop and DialogClose. A trigger can own opening, or use open and onOpenChange. Set dismissible to false to ignore backdrop, accessibility escape and Android Back while keeping explicit close controls.
 
-Import from `react-native-headless-ui/dialog`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/dialog`. Requires only React and React Native.
 
 - Named exports include `useDialog`, `Dialog`, `DialogBackdrop`, `DialogContent`, `DialogClose`.
 - Named parts in this module and its dependencies include `Dialog.backdrop`, `Dialog.close`, `Dialog.content`, `Dialog.root`, `Dialog.trigger`.
@@ -1045,7 +1049,7 @@ Import from `react-native-headless-ui/dialog`. Requires only React and React Nat
 
 ```tsx
 import { Text } from 'react-native'
-import { Dialog, DialogContent, DialogClose, DialogBackdrop } from 'react-native-headless-ui/dialog'
+import { Dialog, DialogContent, DialogClose, DialogBackdrop } from '@madreir/react-native-headless-ui/dialog'
 
 export function DialogRecipe() {
   return (
@@ -1066,7 +1070,7 @@ Bring your own native components with `useDialog`.
 
 ```tsx
 import { Modal, Pressable as NativePressable, Text, View } from 'react-native'
-import { useDialog } from 'react-native-headless-ui/dialog'
+import { useDialog } from '@madreir/react-native-headless-ui/dialog'
 
 export function DialogHookRecipe() {
   const dialog = useDialog()
@@ -1090,7 +1094,7 @@ export function DialogHookRecipe() {
 
 Confirm an action and wait for an asynchronous result. Return false or reject to stay open. The dialog blocks duplicate confirmations. Pass the AbortSignal from onConfirm to your request so an external close or unmount can cancel it. Use children to display pending and error states. Dismissal is explicit by default.
 
-Import from `react-native-headless-ui/alert-dialog`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/alert-dialog`. Requires only React and React Native.
 
 - Named exports include `AlertDialog`.
 - Named parts in this module and its dependencies include `AlertDialog.cancel`, `AlertDialog.cancelLabel`, `AlertDialog.confirm`, `AlertDialog.confirmLabel`, `AlertDialog.description`, `AlertDialog.title`, `Dialog.backdrop`, `Dialog.close`, `Dialog.content`, `Dialog.root`, `Dialog.trigger`.
@@ -1099,7 +1103,7 @@ Import from `react-native-headless-ui/alert-dialog`. Requires only React and Rea
 ```tsx
 import { useState } from 'react'
 import { Text } from 'react-native'
-import { AlertDialog } from 'react-native-headless-ui/alert-dialog'
+import { AlertDialog } from '@madreir/react-native-headless-ui/alert-dialog'
 
 export function AlertDialogRecipe() {
   const [saved, setSaved] = useState(false)
@@ -1114,7 +1118,7 @@ export function AlertDialogRecipe() {
 
 Offer contextual actions, including checkable items. Items expose id and label. Use closeOnSelect=false for repeated actions. The menu inherits Popover placement, sheet presentation, long press and insets. A checked value switches an item to checkbox semantics.
 
-Import from `react-native-headless-ui/menu`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/menu`. Requires only React and React Native.
 
 - Named exports include `Menu`.
 - Named parts in this module and its dependencies include `Menu.item`, `Menu.label`, `Menu.list`, `Popover.backdrop`, `Popover.content`, `Popover.trigger`, `Popover.viewport`.
@@ -1123,7 +1127,7 @@ Import from `react-native-headless-ui/menu`. Requires only React and React Nativ
 ```tsx
 import { useState } from 'react'
 import { Text } from 'react-native'
-import { Menu } from 'react-native-headless-ui/menu'
+import { Menu } from '@madreir/react-native-headless-ui/menu'
 
 export function MenuRecipe() {
   const [pinned, setPinned] = useState(false)
@@ -1142,7 +1146,7 @@ export function MenuRecipe() {
 
 Position floating content relative to a trigger. Pick top or bottom and logical start, center or end. The panel flips when space is limited. Supply safe insets and scroll long content. Use presentation="sheet" for a bottom-aligned panel. Children receive close and measured anchorWidth.
 
-Import from `react-native-headless-ui/popover`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/popover`. Requires only React and React Native.
 
 - Named exports include `Popover`.
 - Named parts in this module and its dependencies include `Popover.backdrop`, `Popover.content`, `Popover.trigger`, `Popover.viewport`.
@@ -1150,8 +1154,8 @@ Import from `react-native-headless-ui/popover`. Requires only React and React Na
 
 ```tsx
 import { Text } from 'react-native'
-import { Popover } from 'react-native-headless-ui/popover'
-import { Pressable } from 'react-native-headless-ui/pressable'
+import { Popover } from '@madreir/react-native-headless-ui/popover'
+import { Pressable } from '@madreir/react-native-headless-ui/pressable'
 
 export function PopoverRecipe() {
   return (
@@ -1166,7 +1170,7 @@ export function PopoverRecipe() {
 
 Show a timed hint on long press or tap. The trigger exposes the label as its accessibility hint. Use openOn="press" for a dedicated help button. A nonpositive duration keeps the hint visible until dismissed.
 
-Import from `react-native-headless-ui/tooltip`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/tooltip`. Requires only React and React Native.
 
 - Named exports include `Tooltip`.
 - Named parts in this module and its dependencies include `Popover.backdrop`, `Popover.content`, `Popover.trigger`, `Popover.viewport`, `Tooltip.label`.
@@ -1174,7 +1178,7 @@ Import from `react-native-headless-ui/tooltip`. Requires only React and React Na
 
 ```tsx
 import { Text } from 'react-native'
-import { Tooltip } from 'react-native-headless-ui/tooltip'
+import { Tooltip } from '@madreir/react-native-headless-ui/tooltip'
 
 export function TooltipRecipe() {
   return (
@@ -1188,7 +1192,7 @@ export function TooltipRecipe() {
 
 Present a side panel with a draggable edge. side is start or end in the current layout direction. A fraction in percent or a numeric width controls the panel. Set dismissible and swipeToClose independently. Children can call close.
 
-Import from `react-native-headless-ui/drawer`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/drawer`. Requires only React and React Native.
 
 - Named exports include `Drawer`.
 - Named parts in this module and its dependencies include `Drawer.dismiss`, `Drawer.root`.
@@ -1197,8 +1201,8 @@ Import from `react-native-headless-ui/drawer`. Requires only React and React Nat
 ```tsx
 import { useState } from 'react'
 import { Text, View } from 'react-native'
-import { Drawer } from 'react-native-headless-ui/drawer'
-import { Pressable } from 'react-native-headless-ui/pressable'
+import { Drawer } from '@madreir/react-native-headless-ui/drawer'
+import { Pressable } from '@madreir/react-native-headless-ui/pressable'
 
 export function DrawerRecipe() {
   const [open, setOpen] = useState(false)
@@ -1217,7 +1221,7 @@ export function DrawerRecipe() {
 
 Queue dismissible messages with pause and resume. Mount ToastProvider around the relevant content and call useToast inside it. show returns an ID. Reusing an explicit ID replaces that entry. A duration of zero disables the timer. Render actions inside renderToast. A separate modal needs its own host.
 
-Import from `react-native-headless-ui/toast`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/toast`. Requires only React and React Native.
 
 - Named exports include `Toast`, `useToast`, `ToastProvider`.
 - Named parts in this module and its dependencies include `Toast.root`.
@@ -1225,8 +1229,8 @@ Import from `react-native-headless-ui/toast`. Requires only React and React Nati
 
 ```tsx
 import { Text, View } from 'react-native'
-import { ToastProvider, useToast } from 'react-native-headless-ui/toast'
-import { Pressable } from 'react-native-headless-ui/pressable'
+import { ToastProvider, useToast } from '@madreir/react-native-headless-ui/toast'
+import { Pressable } from '@madreir/react-native-headless-ui/pressable'
 
 export function ToastRecipe() {
   function Save() {
@@ -1246,7 +1250,7 @@ export function ToastRecipe() {
 
 Snap a panel between heights and scroll its content. Snap points are visible heights. Use index=-1 for a closed sheet and a ref to present or dismiss it. Pair an integrated scrollable with the sheet. Use BottomSheetModal for a native modal host.
 
-Import from `react-native-headless-ui/bottom-sheet`. Additional peers include `react-native-reanimated`, `react-native-worklets`, `react-native-gesture-handler`.
+Import from `@madreir/react-native-headless-ui/bottom-sheet`. Additional peers include `react-native-reanimated`, `react-native-worklets`, `react-native-gesture-handler`.
 
 - Named exports include `BottomSheet`, `BottomSheetBackdrop`, `useBottomSheet`, `BottomSheetView`, `BottomSheetScrollView`, `BottomSheetFlatList`, `BottomSheetSectionList`, `BottomSheetTextInput`, `BottomSheetModal`, `BottomSheetModalProvider`, `useBottomSheetModal`.
 - Named parts in this module and its dependencies include `BottomSheet.backdrop`, `BottomSheet.background`, `BottomSheet.content`, `BottomSheet.dismiss`, `BottomSheet.handle`, `BottomSheet.indicator`, `BottomSheet.input`, `BottomSheet.panel`, `BottomSheet.root`, `BottomSheet.view`.
@@ -1254,7 +1258,7 @@ Import from `react-native-headless-ui/bottom-sheet`. Additional peers include `r
 
 ```tsx
 import { Text, View } from 'react-native'
-import { BottomSheet, BottomSheetView } from 'react-native-headless-ui/bottom-sheet'
+import { BottomSheet, BottomSheetView } from '@madreir/react-native-headless-ui/bottom-sheet'
 
 export function BottomSheetRecipe() {
   return (
@@ -1271,7 +1275,7 @@ export function BottomSheetRecipe() {
 
 Run an action from a sheet and handle failure. Supply actions with unique IDs. An asynchronous action locks other actions while pending. Use onActionError and renderItem to show the outcome. Set closeOnSelect=false for repeated actions.
 
-Import from `react-native-headless-ui/action-sheet`. Additional peers include `react-native-reanimated`, `react-native-worklets`, `react-native-gesture-handler`.
+Import from `@madreir/react-native-headless-ui/action-sheet`. Additional peers include `react-native-reanimated`, `react-native-worklets`, `react-native-gesture-handler`.
 
 - Named exports include `ActionSheet`.
 - Named parts in this module and its dependencies include `ActionSheet.item`, `ActionSheet.itemLabel`, `ActionSheet.message`, `ActionSheet.root`, `ActionSheet.title`, `BottomSheet.backdrop`, `BottomSheet.background`, `BottomSheet.content`, `BottomSheet.dismiss`, `BottomSheet.handle`, `BottomSheet.indicator`, `BottomSheet.input`, `BottomSheet.panel`, `BottomSheet.root`, `BottomSheet.view`.
@@ -1280,8 +1284,8 @@ Import from `react-native-headless-ui/action-sheet`. Additional peers include `r
 ```tsx
 import { useState } from 'react'
 import { Text, View } from 'react-native'
-import { ActionSheet } from 'react-native-headless-ui/action-sheet'
-import { Pressable } from 'react-native-headless-ui/pressable'
+import { ActionSheet } from '@madreir/react-native-headless-ui/action-sheet'
+import { Pressable } from '@madreir/react-native-headless-ui/pressable'
 
 export function ActionSheetRecipe() {
   const [open, setOpen] = useState(false)
@@ -1301,7 +1305,7 @@ export function ActionSheetRecipe() {
 
 Run a grouped action by name or keyboard search. Commands rank exact, prefix and keyword matches. Submitting selects the first enabled result. Use filter=false for external results and renderEmpty when there are no matches.
 
-Import from `react-native-headless-ui/command`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/command`. Requires only React and React Native.
 
 - Named exports include `Command`.
 - Named parts in this module and its dependencies include `Command.group`, `Command.heading`, `Command.item`, `Command.label`, `Command.list`, `Command.root`, `SearchField.clear`, `SearchField.clearLabel`, `SearchField.input`, `SearchField.root`.
@@ -1310,7 +1314,7 @@ Import from `react-native-headless-ui/command`. Requires only React and React Na
 ```tsx
 import { useState } from 'react'
 import { Text, View } from 'react-native'
-import { Command } from 'react-native-headless-ui/command'
+import { Command } from '@madreir/react-native-headless-ui/command'
 
 export function CommandRecipe() {
   const [destination, setDestination] = useState('')
@@ -1329,7 +1333,7 @@ export function CommandRecipe() {
 
 Browse media with swipe, zoom and dismissal. Use a stable id and accessible label for each image. Provide source or a renderImage function. Horizontal swipes change pages at base scale, a downward swipe dismisses, and a new page resets zoom. Provide safe-area padding on style.
 
-Import from `react-native-headless-ui/image-viewer`. Additional peers include `react-native-reanimated`, `react-native-worklets`, `react-native-gesture-handler`.
+Import from `@madreir/react-native-headless-ui/image-viewer`. Additional peers include `react-native-reanimated`, `react-native-worklets`, `react-native-gesture-handler`.
 
 - Named exports include `ImageViewer`.
 - Named parts in this module and its dependencies include `ImageViewer.close`, `ImageViewer.closeLabel`, `ImageViewer.controls`, `ImageViewer.counter`, `ImageViewer.image`, `ImageViewer.next`, `ImageViewer.nextLabel`, `ImageViewer.previous`, `ImageViewer.previousLabel`, `ImageViewer.viewport`, `ZoomView.content`, `ZoomView.root`.
@@ -1338,8 +1342,8 @@ Import from `react-native-headless-ui/image-viewer`. Additional peers include `r
 ```tsx
 import { useState } from 'react'
 import { Text, View } from 'react-native'
-import { ImageViewer } from 'react-native-headless-ui/image-viewer'
-import { Pressable } from 'react-native-headless-ui/pressable'
+import { ImageViewer } from '@madreir/react-native-headless-ui/image-viewer'
+import { Pressable } from '@madreir/react-native-headless-ui/pressable'
 
 export function ImageViewerRecipe() {
   const [open, setOpen] = useState(false)
@@ -1358,7 +1362,7 @@ export function ImageViewerRecipe() {
 
 Switch panels and keep optional inactive content mounted. Match Tab and TabPanel string values. Put a TabIndicator inside TabList for measured animation. Hidden kept panels are excluded from accessibility traversal.
 
-Import from `react-native-headless-ui/tabs`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/tabs`. Requires only React and React Native.
 
 - Named exports include `useTabs`, `Tabs`, `TabList`, `Tab`, `TabPanel`, `useTabIndicatorLayout`, `TabIndicator`.
 - Named parts in this module and its dependencies include `Tabs.list`, `Tabs.panel`, `Tabs.root`, `Tabs.tab`.
@@ -1366,7 +1370,7 @@ Import from `react-native-headless-ui/tabs`. Requires only React and React Nativ
 
 ```tsx
 import { Text } from 'react-native'
-import { Tabs, Tab, TabList, TabPanel } from 'react-native-headless-ui/tabs'
+import { Tabs, Tab, TabList, TabPanel } from '@madreir/react-native-headless-ui/tabs'
 
 export function TabsRecipe() {
   return (
@@ -1388,7 +1392,7 @@ Bring your own native components with `useTabs`.
 
 ```tsx
 import { Pressable as NativePressable, Text, View } from 'react-native'
-import { useTabs } from 'react-native-headless-ui/tabs'
+import { useTabs } from '@madreir/react-native-headless-ui/tabs'
 
 export function TabsHookRecipe() {
   const tabs = useTabs({ defaultValue: 'Today' })
@@ -1412,7 +1416,7 @@ export function TabsHookRecipe() {
 
 Switch modes using mutually exclusive segments. A compact Tabs variant using radio semantics. Put Segment and an optional SegmentIndicator inside SegmentList. Render the associated content separately.
 
-Import from `react-native-headless-ui/segmented-control`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/segmented-control`. Requires only React and React Native.
 
 - Named exports include `SegmentedControl`, `SegmentList`, `Segment`, `SegmentIndicator`.
 - Named parts in this module and its dependencies include `Tabs.list`, `Tabs.panel`, `Tabs.root`, `Tabs.tab`.
@@ -1420,7 +1424,7 @@ Import from `react-native-headless-ui/segmented-control`. Requires only React an
 
 ```tsx
 import { Text } from 'react-native'
-import { SegmentedControl, SegmentList, Segment } from 'react-native-headless-ui/segmented-control'
+import { SegmentedControl, SegmentList, Segment } from '@madreir/react-native-headless-ui/segmented-control'
 
 export function SegmentedControlRecipe() {
   return (
@@ -1441,7 +1445,7 @@ export function SegmentedControlRecipe() {
 
 Expand or collapse one or several sections. Values are arrays of item IDs. Pair AccordionTrigger and AccordionContent inside each AccordionItem. Set multiple to allow simultaneous sections and collapsible=false for a persistent single section.
 
-Import from `react-native-headless-ui/accordion`. Additional peers include `react-native-reanimated`, `react-native-worklets`.
+Import from `@madreir/react-native-headless-ui/accordion`. Additional peers include `react-native-reanimated`, `react-native-worklets`.
 
 - Named exports include `useAccordion`, `Accordion`, `AccordionItem`, `AccordionTrigger`, `AccordionContent`.
 - Named parts in this module and its dependencies include `Accordion.item`, `Accordion.root`, `Accordion.trigger`, `Collapse.content`, `Collapse.root`.
@@ -1449,7 +1453,7 @@ Import from `react-native-headless-ui/accordion`. Additional peers include `reac
 
 ```tsx
 import { Text } from 'react-native'
-import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from 'react-native-headless-ui/accordion'
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@madreir/react-native-headless-ui/accordion'
 
 export function AccordionRecipe() {
   return (
@@ -1469,7 +1473,7 @@ Bring your own native components with `useAccordion`.
 
 ```tsx
 import { Pressable as NativePressable, Text, View } from 'react-native'
-import { useAccordion } from 'react-native-headless-ui/accordion'
+import { useAccordion } from '@madreir/react-native-headless-ui/accordion'
 
 export function AccordionHookRecipe() {
   const details = useAccordion({ multiple: true })
@@ -1492,7 +1496,7 @@ export function AccordionHookRecipe() {
 
 Navigate a path and expand hidden ancestors. The last item is the current destination. maxItems collapses the middle of the path. onSelect receives the item and its original index even in the shortened view.
 
-Import from `react-native-headless-ui/breadcrumb`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/breadcrumb`. Requires only React and React Native.
 
 - Named exports include `Breadcrumb`.
 - Named parts in this module and its dependencies include `Breadcrumb.item`, `Breadcrumb.label`, `Breadcrumb.root`, `Breadcrumb.separator`, `Breadcrumb.toggle`, `Breadcrumb.toggleLabel`.
@@ -1500,7 +1504,7 @@ Import from `react-native-headless-ui/breadcrumb`. Requires only React and React
 
 ```tsx
 import { useState } from 'react'
-import { Breadcrumb } from 'react-native-headless-ui/breadcrumb'
+import { Breadcrumb } from '@madreir/react-native-headless-ui/breadcrumb'
 
 export function BreadcrumbRecipe() {
   const [path, setPath] = useState(['Home', 'Books', 'Fiction', 'New'])
@@ -1515,7 +1519,7 @@ export function BreadcrumbRecipe() {
 
 Jump through large datasets using a bounded page window. Page numbers start at 1. count is the page count. Use siblings and boundaries to control the window or pageModel for custom layouts. Zero pages render nothing.
 
-Import from `react-native-headless-ui/pagination`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/pagination`. Requires only React and React Native.
 
 - Named exports include `pageModel`, `usePagination`, `Pagination`.
 - Named parts in this module and its dependencies include `Pagination.ellipsis`, `Pagination.ellipsisLabel`, `Pagination.item`, `Pagination.label`, `Pagination.root`.
@@ -1523,7 +1527,7 @@ Import from `react-native-headless-ui/pagination`. Requires only React and React
 
 ```tsx
 import { useState } from 'react'
-import { Pagination } from 'react-native-headless-ui/pagination'
+import { Pagination } from '@madreir/react-native-headless-ui/pagination'
 
 export function PaginationRecipe() {
   const [page, setPage] = useState(1)
@@ -1540,7 +1544,7 @@ Bring your own native components with `usePagination`.
 
 ```tsx
 import { Pressable as NativePressable, Text, View } from 'react-native'
-import { usePagination } from 'react-native-headless-ui/pagination'
+import { usePagination } from '@madreir/react-native-headless-ui/pagination'
 
 export function PaginationHookRecipe() {
   const pages = usePagination({ count: 15, defaultPage: 3 })
@@ -1563,7 +1567,7 @@ export function PaginationHookRecipe() {
 
 Move through a flow with optional asynchronous checks. Use unique string values. Linear navigation skips disabled steps and prevents jumping ahead. Return false from beforeChange(from, to, signal) to stay put. Pass the signal to fetch to cancel validation when steps or navigation rules change. The useStepper hook adds stepProps and returns null if no step is enabled.
 
-Import from `react-native-headless-ui/stepper`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/stepper`. Requires only React and React Native.
 
 - Named exports include `useStepper`, `Stepper`.
 - Named parts in this module and its dependencies include `Stepper.label`, `Stepper.list`, `Stepper.root`, `Stepper.step`.
@@ -1571,8 +1575,8 @@ Import from `react-native-headless-ui/stepper`. Requires only React and React Na
 
 ```tsx
 import { Text, View } from 'react-native'
-import { Stepper } from 'react-native-headless-ui/stepper'
-import { Pressable } from 'react-native-headless-ui/pressable'
+import { Stepper } from '@madreir/react-native-headless-ui/stepper'
+import { Pressable } from '@madreir/react-native-headless-ui/pressable'
 
 export function StepperRecipe() {
   return (
@@ -1594,7 +1598,7 @@ Bring your own native components with `useStepper`.
 
 ```tsx
 import { Pressable as NativePressable, Text, View } from 'react-native'
-import { useStepper } from 'react-native-headless-ui/stepper'
+import { useStepper } from '@madreir/react-native-headless-ui/stepper'
 
 export function StepperHookRecipe() {
   const steps = [{ label: 'Cart', value: 'cart' }, { label: 'Payment', value: 'pay' }]
@@ -1620,7 +1624,7 @@ export function StepperHookRecipe() {
 
 Swipe through snapping cards with optional looping. Set itemWidth and gap or fill the viewport. The ref offers next, previous and scrollToIndex. Use renderPagination for a custom progress view. Auto-play respects reduced motion.
 
-Import from `react-native-headless-ui/carousel`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/carousel`. Requires only React and React Native.
 
 - Named exports include `Carousel`.
 - Named parts in this module and its dependencies include `Carousel.gap`, `Carousel.item`, `Carousel.pagination`, `Carousel.root`, `Carousel.viewport`.
@@ -1628,7 +1632,7 @@ Import from `react-native-headless-ui/carousel`. Requires only React and React N
 
 ```tsx
 import { Text } from 'react-native'
-import { Carousel } from 'react-native-headless-ui/carousel'
+import { Carousel } from '@madreir/react-native-headless-ui/carousel'
 
 export function CarouselRecipe() {
   return (
@@ -1642,7 +1646,7 @@ export function CarouselRecipe() {
 
 Collapse a scrolling header into a pinned strip. height includes the persistent collapsedHeight. Header content translates upward. Place pinned controls at the bottom of the header. Scroll offset and normalized progress are native Animated values.
 
-Import from `react-native-headless-ui/collapsible-header`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/collapsible-header`. Requires only React and React Native.
 
 - Named exports include `CollapsibleHeader`.
 - Named parts in this module and its dependencies include `CollapsibleHeader.root`.
@@ -1650,7 +1654,7 @@ Import from `react-native-headless-ui/collapsible-header`. Requires only React a
 
 ```tsx
 import { Text } from 'react-native'
-import { CollapsibleHeader } from 'react-native-headless-ui/collapsible-header'
+import { CollapsibleHeader } from '@madreir/react-native-headless-ui/collapsible-header'
 
 export function CollapsibleHeaderRecipe() {
   return (
@@ -1667,7 +1671,7 @@ export function CollapsibleHeaderRecipe() {
 
 Sort rows and track selection by stable identifiers. Cycle between ascending, descending and unsorted. Use manualSort for server sorting. A stable keyExtractor preserves selection. For large tables use useDataTable with your own FlatList, applying headerProps and rowProps to the controls.
 
-Import from `react-native-headless-ui/data-table`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/data-table`. Requires only React and React Native.
 
 - Named exports include `sortRows`, `useDataTable`, `DataTable`.
 - Named parts in this module and its dependencies include `DataTable.cell`, `DataTable.column`, `DataTable.columnLabel`, `DataTable.header`, `DataTable.root`, `DataTable.row`, `DataTable.selectableRow`.
@@ -1675,7 +1679,7 @@ Import from `react-native-headless-ui/data-table`. Requires only React and React
 
 ```tsx
 import { Text } from 'react-native'
-import { DataTable } from 'react-native-headless-ui/data-table'
+import { DataTable } from '@madreir/react-native-headless-ui/data-table'
 
 export function DataTableRecipe() {
   const rows = [{ name: 'Tea', price: 4 }, { name: 'Coffee', price: 3 }]
@@ -1695,7 +1699,7 @@ Bring your own native components with `useDataTable`.
 
 ```tsx
 import { FlatList, Pressable as NativePressable, Text } from 'react-native'
-import { useDataTable } from 'react-native-headless-ui/data-table'
+import { useDataTable } from '@madreir/react-native-headless-ui/data-table'
 
 export function DataTableHookRecipe() {
   const price = { id: 'price', label: 'Price', compare: (a: number, b: number) => a - b }
@@ -1724,7 +1728,7 @@ export function DataTableHookRecipe() {
 
 Load pages on demand and refresh a virtualized list. Use a bounded parent and a stable keyExtractor. Return items and an optional nextCursor from loadPage. The initial cursor is null. Changing queryKey aborts older requests. renderError receives retry. Set autoLoadMore to false for an explicit button. useInfiniteList exposes the same behavior for custom views.
 
-Import from `react-native-headless-ui/infinite-list`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/infinite-list`. Requires only React and React Native.
 
 - Named exports include `useInfiniteList`, `InfiniteList`.
 - Named parts in this module and its dependencies include `InfiniteList.root`.
@@ -1732,8 +1736,8 @@ Import from `react-native-headless-ui/infinite-list`. Requires only React and Re
 
 ```tsx
 import { Text } from 'react-native'
-import { InfiniteList } from 'react-native-headless-ui/infinite-list'
-import { Pressable } from 'react-native-headless-ui/pressable'
+import { InfiniteList } from '@madreir/react-native-headless-ui/infinite-list'
+import { Pressable } from '@madreir/react-native-headless-ui/pressable'
 
 export function InfiniteListRecipe() {
   const cities = ['Tokyo', 'Kyoto', 'Osaka', 'Nara']
@@ -1758,7 +1762,7 @@ Bring your own native components with `useInfiniteList`.
 
 ```tsx
 import { FlatList, Pressable as NativePressable, Text } from 'react-native'
-import { useInfiniteList } from 'react-native-headless-ui/infinite-list'
+import { useInfiniteList } from '@madreir/react-native-headless-ui/infinite-list'
 
 export function InfiniteListHookRecipe() {
   const list = useInfiniteList<string, number>({
@@ -1783,7 +1787,7 @@ export function InfiniteListHookRecipe() {
 
 Expand a nested hierarchy and select a leaf. Use unique IDs across the tree. Branches toggle expansion. Leaves update value. Descendants retain their state when an ancestor collapses. Pass typed metadata in data to renderItem and itemLabel. The useTree hook exposes visible rows and rowProps for a custom virtualized list.
 
-Import from `react-native-headless-ui/tree`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/tree`. Requires only React and React Native.
 
 - Named exports include `visibleTree`, `useTree`, `Tree`.
 - Named parts in this module and its dependencies include `Tree.item`, `Tree.label`, `Tree.root`.
@@ -1791,7 +1795,7 @@ Import from `react-native-headless-ui/tree`. Requires only React and React Nativ
 
 ```tsx
 import { Text } from 'react-native'
-import { Tree } from 'react-native-headless-ui/tree'
+import { Tree } from '@madreir/react-native-headless-ui/tree'
 
 export function TreeRecipe() {
   return (
@@ -1808,7 +1812,7 @@ Bring your own native components with `useTree`.
 
 ```tsx
 import { FlatList, Pressable as NativePressable, Text } from 'react-native'
-import { useTree } from 'react-native-headless-ui/tree'
+import { useTree } from '@madreir/react-native-headless-ui/tree'
 
 export function TreeHookRecipe() {
   const tree = useTree({
@@ -1834,7 +1838,7 @@ export function TreeHookRecipe() {
 
 Fall back to initials while a portrait loads or fails. Supply a name and a sized style. Use imageProps to style or observe the image. renderFallback receives initials and the loading, empty or error state. A new source URI resets the fallback.
 
-Import from `react-native-headless-ui/avatar`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/avatar`. Requires only React and React Native.
 
 - Named exports include `initialsFor`, `Avatar`.
 - Named parts in this module and its dependencies include `Avatar.fallback`, `Avatar.image`, `Avatar.root`.
@@ -1842,7 +1846,7 @@ Import from `react-native-headless-ui/avatar`. Requires only React and React Nat
 
 ```tsx
 import { Text } from 'react-native'
-import { Avatar } from 'react-native-headless-ui/avatar'
+import { Avatar } from '@madreir/react-native-headless-ui/avatar'
 
 export function AvatarRecipe() {
   return (
@@ -1856,14 +1860,14 @@ export function AvatarRecipe() {
 
 Emphasize text matches without changing the source label. Pass one query or an array. Matching ignores case and Latin combining accents. The longest literal match wins at a given position. Use highlightParts to render the spans yourself.
 
-Import from `react-native-headless-ui/highlight`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/highlight`. Requires only React and React Native.
 
 - Named exports include `highlightParts`, `Highlight`.
 - Named parts in this module and its dependencies include `Highlight.root`, `Highlight.segment`.
 - Use `import type` for `HighlightPart`, `HighlightProps`.
 
 ```tsx
-import { Highlight } from 'react-native-headless-ui/highlight'
+import { Highlight } from '@madreir/react-native-headless-ui/highlight'
 
 export function HighlightRecipe() {
   return <Highlight text="São Paulo, Brazil" query="sao" matchStyle={{ fontWeight: '700' }} />
@@ -1874,14 +1878,14 @@ export function HighlightRecipe() {
 
 Present a bounded value or indeterminate activity. Provide a fillStyle or render a bar, ring or label from fraction. Passing null sets the busy state and returns a null fraction. Supply an accessible name for the operation.
 
-Import from `react-native-headless-ui/progress`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/progress`. Requires only React and React Native.
 
 - Named exports include `Progress`.
 - Named parts in this module and its dependencies include `Progress.fill`, `Progress.root`.
 - Use `import type` for `ProgressState`, `ProgressProps`.
 
 ```tsx
-import { Progress } from 'react-native-headless-ui/progress'
+import { Progress } from '@madreir/react-native-headless-ui/progress'
 
 export function ProgressRecipe() {
   return (
@@ -1895,7 +1899,7 @@ export function ProgressRecipe() {
 
 Reserve space while hiding content that is still loading. Mount children to keep their layout and state. During loading they cannot receive touches or accessibility focus. Supply a placeholder or placeholderStyle. The optional pulse respects reduced motion.
 
-Import from `react-native-headless-ui/skeleton`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/skeleton`. Requires only React and React Native.
 
 - Named exports include `Skeleton`.
 - Named parts in this module and its dependencies include `Skeleton.content`, `Skeleton.root`.
@@ -1904,8 +1908,8 @@ Import from `react-native-headless-ui/skeleton`. Requires only React and React N
 ```tsx
 import { useState } from 'react'
 import { Text } from 'react-native'
-import { Skeleton } from 'react-native-headless-ui/skeleton'
-import { Pressable } from 'react-native-headless-ui/pressable'
+import { Skeleton } from '@madreir/react-native-headless-ui/skeleton'
+import { Pressable } from '@madreir/react-native-headless-ui/pressable'
 
 export function SkeletonRecipe() {
   const [loading, setLoading] = useState(true)
@@ -1923,15 +1927,15 @@ export function SkeletonRecipe() {
 
 Count down to a deadline with pause and restart. duration and interval are in milliseconds. Use seconds for display, remaining for calculations and reset(false) to rewind in a paused state. The clock resynchronizes after backgrounding.
 
-Import from `react-native-headless-ui/countdown`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/countdown`. Requires only React and React Native.
 
 - Named exports include `Countdown`.
 - Use `import type` for `CountdownState`, `CountdownProps`.
 
 ```tsx
 import { Text } from 'react-native'
-import { Countdown } from 'react-native-headless-ui/countdown'
-import { Pressable } from 'react-native-headless-ui/pressable'
+import { Countdown } from '@madreir/react-native-headless-ui/countdown'
+import { Pressable } from '@madreir/react-native-headless-ui/pressable'
 
 export function CountdownRecipe() {
   return (
@@ -1950,7 +1954,7 @@ export function CountdownRecipe() {
 
 Style a touch target from its interaction state. Children and style may be functions of pressed, disabled, focused and hovered. Native props and the host ref pass through. The default role is button.
 
-Import from `react-native-headless-ui/pressable`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/pressable`. Requires only React and React Native.
 
 - Named exports include `Pressable`, `StatefulPressable`.
 - Named parts in this module and its dependencies include `Pressable.root`.
@@ -1959,7 +1963,7 @@ Import from `react-native-headless-ui/pressable`. Requires only React and React 
 ```tsx
 import { useState } from 'react'
 import { Text } from 'react-native'
-import { Pressable } from 'react-native-headless-ui/pressable'
+import { Pressable } from '@madreir/react-native-headless-ui/pressable'
 
 export function PressableRecipe() {
   const [count, setCount] = useState(0)
@@ -1975,7 +1979,7 @@ export function PressableRecipe() {
 
 Run an action once and expose its pending and error states. Return a promise from onPress. While pending the target is disabled and reports busy. Customize idle, pending, success and error states in the render function. Changing resetKey or unmounting aborts the signal and ignores late results.
 
-Import from `react-native-headless-ui/async-button`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/async-button`. Requires only React and React Native.
 
 - Named exports include `AsyncButton`.
 - Named parts in this module and its dependencies include `AsyncButton.root`.
@@ -1983,7 +1987,7 @@ Import from `react-native-headless-ui/async-button`. Requires only React and Rea
 
 ```tsx
 import { Text } from 'react-native'
-import { AsyncButton } from 'react-native-headless-ui/async-button'
+import { AsyncButton } from '@madreir/react-native-headless-ui/async-button'
 
 export function AsyncButtonRecipe() {
   return (
@@ -1998,7 +2002,7 @@ export function AsyncButtonRecipe() {
 
 Commit only after a sustained press. Render an Animated transform from the progress value. Releasing early cancels. An explicit confirm accessibility action is available without holding. Adjust duration in milliseconds.
 
-Import from `react-native-headless-ui/hold-to-confirm`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/hold-to-confirm`. Requires only React and React Native.
 
 - Named exports include `HoldToConfirm`.
 - Named parts in this module and its dependencies include `HoldToConfirm.root`.
@@ -2007,7 +2011,7 @@ Import from `react-native-headless-ui/hold-to-confirm`. Requires only React and 
 ```tsx
 import { useState } from 'react'
 import { Animated, Text, View } from 'react-native'
-import { HoldToConfirm } from 'react-native-headless-ui/hold-to-confirm'
+import { HoldToConfirm } from '@madreir/react-native-headless-ui/hold-to-confirm'
 
 export function HoldToConfirmRecipe() {
   const [done, setDone] = useState(false)
@@ -2028,7 +2032,7 @@ export function HoldToConfirmRecipe() {
 
 Reveal row actions by dragging sideways. This is the Gesture Handler Reanimated primitive. Supply renderLeftActions or renderRightActions. Make sure a revealed action remains reachable and has an accessible alternative.
 
-Import from `react-native-headless-ui/swipeable`. Additional peers include `react-native-reanimated`, `react-native-worklets`, `react-native-gesture-handler`.
+Import from `@madreir/react-native-headless-ui/swipeable`. Additional peers include `react-native-reanimated`, `react-native-worklets`, `react-native-gesture-handler`.
 
 - Named exports include `Swipeable`.
 - Use `import type` for `SwipeableMethods`, `SwipeableProps`.
@@ -2036,8 +2040,8 @@ Import from `react-native-headless-ui/swipeable`. Additional peers include `reac
 ```tsx
 import { useState } from 'react'
 import { Text, View } from 'react-native'
-import { Pressable } from 'react-native-headless-ui/pressable'
-import { Swipeable } from 'react-native-headless-ui/swipeable'
+import { Pressable } from '@madreir/react-native-headless-ui/pressable'
+import { Swipeable } from '@madreir/react-native-headless-ui/swipeable'
 
 export function SwipeableRecipe() {
   const [saved, setSaved] = useState(false)
@@ -2055,7 +2059,7 @@ export function SwipeableRecipe() {
 
 Rearrange fixed-height rows with a long press. Supply data and onReorder or use defaultData. Rows need stable keys and itemLabel. Move up and down actions also work without dragging. Designed for short lists that fit the available viewport.
 
-Import from `react-native-headless-ui/reorderable-list`. Additional peers include `react-native-reanimated`, `react-native-worklets`, `react-native-gesture-handler`.
+Import from `@madreir/react-native-headless-ui/reorderable-list`. Additional peers include `react-native-reanimated`, `react-native-worklets`, `react-native-gesture-handler`.
 
 - Named exports include `moveItem`, `ReorderableList`.
 - Named parts in this module and its dependencies include `ReorderableList.root`, `ReorderableList.row`.
@@ -2064,7 +2068,7 @@ Import from `react-native-headless-ui/reorderable-list`. Additional peers includ
 ```tsx
 import { useState } from 'react'
 import { Text } from 'react-native'
-import { ReorderableList } from 'react-native-headless-ui/reorderable-list'
+import { ReorderableList } from '@madreir/react-native-headless-ui/reorderable-list'
 
 export function ReorderableListRecipe() {
   const [items, setItems] = useState<readonly string[]>(['Milk', 'Bread', 'Peaches'])
@@ -2080,7 +2084,7 @@ export function ReorderableListRecipe() {
 
 Resize two panels while preserving their minimum sizes. value is the first pane fraction excluding the handle. minFirst and minSecond use layout units. If both cannot fit, their proportions are preserved. Set vertical to stack the panes.
 
-Import from `react-native-headless-ui/split-view`. Additional peers include `react-native-reanimated`, `react-native-worklets`, `react-native-gesture-handler`.
+Import from `@madreir/react-native-headless-ui/split-view`. Additional peers include `react-native-reanimated`, `react-native-worklets`, `react-native-gesture-handler`.
 
 - Named exports include `SplitView`.
 - Named parts in this module and its dependencies include `SplitView.first`, `SplitView.handle`, `SplitView.root`, `SplitView.second`.
@@ -2088,7 +2092,7 @@ Import from `react-native-headless-ui/split-view`. Additional peers include `rea
 
 ```tsx
 import { Text, View } from 'react-native'
-import { SplitView } from 'react-native-headless-ui/split-view'
+import { SplitView } from '@madreir/react-native-headless-ui/split-view'
 
 export function SplitViewRecipe() {
   return (
@@ -2103,7 +2107,7 @@ export function SplitViewRecipe() {
 
 Zoom around a pinch point and pan inside bounds. Provide a sized container. Pinch or double-tap to zoom, drag to pan, or use ref.zoomTo and ref.reset. An accessibilityLabel enables adjustable zoom actions.
 
-Import from `react-native-headless-ui/zoom-view`. Additional peers include `react-native-reanimated`, `react-native-worklets`, `react-native-gesture-handler`.
+Import from `@madreir/react-native-headless-ui/zoom-view`. Additional peers include `react-native-reanimated`, `react-native-worklets`, `react-native-gesture-handler`.
 
 - Named exports include `ZoomView`.
 - Named parts in this module and its dependencies include `ZoomView.content`, `ZoomView.root`.
@@ -2111,7 +2115,7 @@ Import from `react-native-headless-ui/zoom-view`. Additional peers include `reac
 
 ```tsx
 import { Text, View } from 'react-native'
-import { ZoomView } from 'react-native-headless-ui/zoom-view'
+import { ZoomView } from '@madreir/react-native-headless-ui/zoom-view'
 
 export function ZoomViewRecipe() {
   return (
@@ -2128,7 +2132,7 @@ export function ZoomViewRecipe() {
 
 Snap a gesture-driven view to custom stops. Pass points in layout units and optionally an axis. Attach gesture to GestureDetector and apply animatedStyle to its child. onSnap receives the committed position.
 
-Import from `react-native-headless-ui/drag-to-snap`. Additional peers include `react-native-reanimated`, `react-native-worklets`, `react-native-gesture-handler`.
+Import from `@madreir/react-native-headless-ui/drag-to-snap`. Additional peers include `react-native-reanimated`, `react-native-worklets`, `react-native-gesture-handler`.
 
 - Named exports include `useDragToSnap`.
 - Use `import type` for `DragToSnapOptions`, `DragToSnapResult`.
@@ -2136,7 +2140,7 @@ Import from `react-native-headless-ui/drag-to-snap`. Additional peers include `r
 ```tsx
 import { GestureDetector } from 'react-native-gesture-handler'
 import Reanimated from 'react-native-reanimated'
-import { useDragToSnap } from 'react-native-headless-ui/drag-to-snap'
+import { useDragToSnap } from '@madreir/react-native-headless-ui/drag-to-snap'
 
 export function DragToSnapRecipe() {
   const { gesture, animatedStyle } = useDragToSnap({ points: [0, 100, 200] })
@@ -2152,7 +2156,7 @@ export function DragToSnapRecipe() {
 
 Animate changes to localized numeric labels. Choose roll or count. The formatOptions and locale follow Intl.NumberFormat. Set lineHeight in unscaled layout units. Digits follow system text scaling. Match the rest of your text with allowFontScaling and maxFontSizeMultiplier.
 
-Import from `react-native-headless-ui/animated-number`. Additional peers include `react-native-reanimated`, `react-native-worklets`.
+Import from `@madreir/react-native-headless-ui/animated-number`. Additional peers include `react-native-reanimated`, `react-native-worklets`.
 
 - Named exports include `AnimatedNumber`.
 - Named parts in this module and its dependencies include `AnimatedNumber.count`, `AnimatedNumber.countLabel`, `AnimatedNumber.digit`, `AnimatedNumber.input`, `AnimatedNumber.literal`, `AnimatedNumber.measure`, `AnimatedNumber.root`, `AnimatedNumber.row`, `AnimatedNumber.stack`, `AnimatedNumber.viewport`.
@@ -2160,8 +2164,8 @@ Import from `react-native-headless-ui/animated-number`. Additional peers include
 
 ```tsx
 import { useState } from 'react'
-import { Pressable } from 'react-native-headless-ui/pressable'
-import { AnimatedNumber } from 'react-native-headless-ui/animated-number'
+import { Pressable } from '@madreir/react-native-headless-ui/pressable'
+import { AnimatedNumber } from '@madreir/react-native-headless-ui/animated-number'
 
 export function AnimatedNumberRecipe() {
   const [total, setTotal] = useState(10)
@@ -2178,7 +2182,7 @@ export function AnimatedNumberRecipe() {
 
 Animate the scale of a pressed control. Use pressedScale and animatedStyle for the outer animated container. Regular pressable styles apply to the touch target. Reduced motion disables the scale effect.
 
-Import from `react-native-headless-ui/press-feedback`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/press-feedback`. Requires only React and React Native.
 
 - Named exports include `PressFeedback`.
 - Named parts in this module and its dependencies include `PressFeedback.button`.
@@ -2187,7 +2191,7 @@ Import from `react-native-headless-ui/press-feedback`. Requires only React and R
 ```tsx
 import { useState } from 'react'
 import { Text } from 'react-native'
-import { PressFeedback } from 'react-native-headless-ui/press-feedback'
+import { PressFeedback } from '@madreir/react-native-headless-ui/press-feedback'
 
 export function PressFeedbackRecipe() {
   const [saved, setSaved] = useState(false)
@@ -2203,7 +2207,7 @@ export function PressFeedbackRecipe() {
 
 Animate entry and exit without leaving an invisible target. Pass visible. Content stays mounted through exit and ignores touches while hidden. Use fromOpacity, fromScale and fromTranslateY to configure the transition.
 
-Import from `react-native-headless-ui/presence`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/presence`. Requires only React and React Native.
 
 - Named exports include `Presence`.
 - Use `import type` for `PresenceProps`.
@@ -2211,8 +2215,8 @@ Import from `react-native-headless-ui/presence`. Requires only React and React N
 ```tsx
 import { useState } from 'react'
 import { Text, View } from 'react-native'
-import { Pressable } from 'react-native-headless-ui/pressable'
-import { Presence } from 'react-native-headless-ui/presence'
+import { Pressable } from '@madreir/react-native-headless-ui/pressable'
+import { Presence } from '@madreir/react-native-headless-ui/presence'
 
 export function PresenceRecipe() {
   const [visible, setVisible] = useState(true)
@@ -2229,7 +2233,7 @@ export function PresenceRecipe() {
 
 Animate content to its measured height. Set open to reveal content. The inner wrapper accepts contentStyle. A closed panel remains mounted but is excluded from interaction and accessibility.
 
-Import from `react-native-headless-ui/collapse`. Additional peers include `react-native-reanimated`, `react-native-worklets`.
+Import from `@madreir/react-native-headless-ui/collapse`. Additional peers include `react-native-reanimated`, `react-native-worklets`.
 
 - Named exports include `Collapse`.
 - Named parts in this module and its dependencies include `Collapse.content`, `Collapse.root`.
@@ -2238,8 +2242,8 @@ Import from `react-native-headless-ui/collapse`. Additional peers include `react
 ```tsx
 import { useState } from 'react'
 import { Text, View } from 'react-native'
-import { Pressable } from 'react-native-headless-ui/pressable'
-import { Collapse } from 'react-native-headless-ui/collapse'
+import { Pressable } from '@madreir/react-native-headless-ui/pressable'
+import { Collapse } from '@madreir/react-native-headless-ui/collapse'
 
 export function CollapseRecipe() {
   const [open, setOpen] = useState(false)
@@ -2256,7 +2260,7 @@ export function CollapseRecipe() {
 
 Offset a layer using animated scroll progress. Pass a normalized Animated interpolation. distance sets travel in layout units. Set horizontal for horizontal movement.
 
-Import from `react-native-headless-ui/parallax`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/parallax`. Requires only React and React Native.
 
 - Named exports include `Parallax`.
 - Use `import type` for `ParallaxProps`.
@@ -2264,8 +2268,8 @@ Import from `react-native-headless-ui/parallax`. Requires only React and React N
 ```tsx
 import { useRef } from 'react'
 import { Animated, Text } from 'react-native'
-import { Pressable } from 'react-native-headless-ui/pressable'
-import { Parallax } from 'react-native-headless-ui/parallax'
+import { Pressable } from '@madreir/react-native-headless-ui/pressable'
+import { Parallax } from '@madreir/react-native-headless-ui/parallax'
 
 export function ParallaxRecipe() {
   const progress = useRef(new Animated.Value(0)).current
@@ -2284,14 +2288,14 @@ export function ParallaxRecipe() {
 
 Measure normalized scroll progress without JS frame updates. Spread scrollProps on an Animated.ScrollView. The hook calculates the available scroll extent. Use true for horizontal scrolling.
 
-Import from `react-native-headless-ui/scroll-progress`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/scroll-progress`. Requires only React and React Native.
 
 - Named exports include `useScrollProgress`.
 - Use `import type` for `ScrollProgressResult`.
 
 ```tsx
 import { Animated, Text, View } from 'react-native'
-import { useScrollProgress } from 'react-native-headless-ui/scroll-progress'
+import { useScrollProgress } from '@madreir/react-native-headless-ui/scroll-progress'
 
 export function ScrollProgressRecipe() {
   const { scrollProps, progress } = useScrollProgress(true)
@@ -2310,14 +2314,14 @@ export function ScrollProgressRecipe() {
 
 Style or replace named native parts inside a subtree. Pass styles or components keyed by PartName. Forward native props and refs in custom components. Nested scopes inherit other keys. For worklet styles use AnimatedParts from the reanimated subpath.
 
-Import from `react-native-headless-ui/parts`. Requires only React and React Native.
+Import from `@madreir/react-native-headless-ui/parts`. Requires only React and React Native.
 
 - Named exports include `usePressableState`, `Parts`.
 - Use `import type` for `PressablePartState`, `PartName`, `PartProps`, `PartStyles`, `PartComponents`, `PartsProps`.
 
 ```tsx
-import { Rating } from 'react-native-headless-ui/rating'
-import { Parts } from 'react-native-headless-ui/parts'
+import { Rating } from '@madreir/react-native-headless-ui/rating'
+import { Parts } from '@madreir/react-native-headless-ui/parts'
 
 export function PartsRecipe() {
   return (
@@ -2332,7 +2336,7 @@ export function PartsRecipe() {
 
 Expose ordinary component state to Reanimated worklets. AnimatedParts enables Reanimated styles on named parts. For a state binding, initialize the full state and pass the result to animation. Read the shared snapshot in a worklet. Keep one binding per instance and update controlled values using their React callbacks.
 
-Import from `react-native-headless-ui/reanimated`. Additional peers include `react-native-reanimated`, `react-native-worklets`.
+Import from `@madreir/react-native-headless-ui/reanimated`. Additional peers include `react-native-reanimated`, `react-native-worklets`.
 
 - Named exports include `useAnimatedState`, `useAnimatedStyle`, `AnimatedParts`.
 - Use `import type` for `StateAnimation`, `AnimatedPartStyles`, `AnimatedPartsProps`.
@@ -2340,8 +2344,8 @@ Import from `react-native-headless-ui/reanimated`. Additional peers include `rea
 ```tsx
 import { Text } from 'react-native'
 import { withTiming } from 'react-native-reanimated'
-import { Pressable } from 'react-native-headless-ui/pressable'
-import { AnimatedParts, useAnimatedState, useAnimatedStyle } from 'react-native-headless-ui/reanimated'
+import { Pressable } from '@madreir/react-native-headless-ui/pressable'
+import { AnimatedParts, useAnimatedState, useAnimatedStyle } from '@madreir/react-native-headless-ui/reanimated'
 
 export function ReanimatedRecipe() {
   const animation = useAnimatedState({ pressed: false, disabled: false, focused: false, hovered: false })
@@ -2362,7 +2366,7 @@ export function ReanimatedRecipe() {
 
 Drag a modal drawer on the UI thread and share its progress. Use the same props as Drawer. A progress shared value follows the pan and transition. Keep a close button for keyboard and screen reader access. A controlled drawer restores its position when dismissal is declined.
 
-Import from `react-native-headless-ui/reanimated/drawer`. Additional peers include `react-native-reanimated`, `react-native-worklets`, `react-native-gesture-handler`.
+Import from `@madreir/react-native-headless-ui/reanimated/drawer`. Additional peers include `react-native-reanimated`, `react-native-worklets`, `react-native-gesture-handler`.
 
 - Named exports include `ReanimatedDrawer`.
 - Named parts in this module and its dependencies include `Drawer.backdrop`, `Drawer.dismiss`, `Drawer.panel`, `Drawer.root`.
@@ -2371,8 +2375,8 @@ Import from `react-native-headless-ui/reanimated/drawer`. Additional peers inclu
 ```tsx
 import { useState } from 'react'
 import { Text, View } from 'react-native'
-import { Pressable } from 'react-native-headless-ui/pressable'
-import { ReanimatedDrawer } from 'react-native-headless-ui/reanimated/drawer'
+import { Pressable } from '@madreir/react-native-headless-ui/pressable'
+import { ReanimatedDrawer } from '@madreir/react-native-headless-ui/reanimated/drawer'
 
 export function ReanimatedDrawerRecipe() {
   const [open, setOpen] = useState(false)
@@ -2391,7 +2395,7 @@ export function ReanimatedDrawerRecipe() {
 
 Drive scroll and transitions with Reanimated. Use the dedicated motion subpath for ReanimatedPresence, ReanimatedParallax, tab indicators, collapsible headers, press feedback, skeletons and progress hooks. Connect useReanimatedHold().motion to HoldToConfirm. Use Reanimated hosts for your own animated children.
 
-Import from `react-native-headless-ui/reanimated/motion`. Additional peers include `react-native-reanimated`, `react-native-worklets`.
+Import from `@madreir/react-native-headless-ui/reanimated/motion`. Additional peers include `react-native-reanimated`, `react-native-worklets`.
 
 - Named exports include `useReanimatedScrollProgress`, `useReanimatedCarousel`, `ReanimatedParallax`, `ReanimatedPresence`, `ReanimatedTabIndicator`, `ReanimatedPressFeedback`, `useReanimatedHold`, `ReanimatedSkeleton`, `ReanimatedCollapsibleHeader`.
 - Named parts in this module and its dependencies include `CollapsibleHeader.header`, `CollapsibleHeader.root`, `CollapsibleHeader.scroll`, `PressFeedback.button`, `PressFeedback.root`, `ReanimatedMotion.indicator`, `ReanimatedMotion.parallax`, `ReanimatedMotion.presence`, `Skeleton.content`, `Skeleton.placeholder`, `Skeleton.root`, `Tabs.list`, `Tabs.panel`, `Tabs.root`, `Tabs.tab`.
@@ -2400,8 +2404,8 @@ Import from `react-native-headless-ui/reanimated/motion`. Additional peers inclu
 ```tsx
 import { useState } from 'react'
 import { Text, View } from 'react-native'
-import { Pressable } from 'react-native-headless-ui/pressable'
-import { ReanimatedPresence } from 'react-native-headless-ui/reanimated/motion'
+import { Pressable } from '@madreir/react-native-headless-ui/pressable'
+import { ReanimatedPresence } from '@madreir/react-native-headless-ui/reanimated/motion'
 
 export function ReanimatedMotionRecipe() {
   const [shown, setShown] = useState(false)
