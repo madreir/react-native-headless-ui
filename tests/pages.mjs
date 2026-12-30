@@ -15,6 +15,8 @@ const problems = new Set()
 const links = []
 for (const language of ['en', 'ru', 'de']) {
   assert.equal(search.languages[language].page_count, paths.length, 'Search index for ' + language)
+  const searchLabels = language === 'en' ? {} : JSON.parse(readFileSync(
+    new URL('../docs/guide/src/content/i18n/' + language + '.json', import.meta.url), 'utf8'))
   for (const id of paths) {
     const path = (language === 'en' ? '' : language + '/') + (id ? id + '/' : '')
     const address = host + base + '/' + path
@@ -22,6 +24,14 @@ for (const language of ['en', 'ru', 'de']) {
     assert.ok(source.includes('lang="' + language + '"'), path)
     assert.ok(source.includes('rel="canonical" href="' + address + '"'), 'Canonical URL ' + path)
     assert.ok(!source.includes('>undefined</p>') && !source.includes('localhost:'), path)
+    if (language !== 'en') {
+      const translations = source.match(/<site-search [^>]*data-translations="([^"]+)"/)
+      assert.ok(translations, 'Search translations on ' + path)
+      const labels = JSON.parse(translations[1].replaceAll('&quot;', '"'))
+      for (const [key, label] of Object.entries(searchLabels)) {
+        assert.equal(labels[key.replace('pagefind.', '')], label, key + ' on ' + path)
+      }
+    }
     if (downloads.has(id)) {
       const archive = 'react-native-headless-ui' + downloads.get(id) + '-' + registry.version + '.tgz'
       const command = 'npm install ' + repository + '/releases/download/v' + registry.version + '/' + archive
